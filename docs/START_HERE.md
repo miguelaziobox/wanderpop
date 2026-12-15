@@ -33,11 +33,11 @@ Start with this and the wanderpop-city skill. Read only the matching row's files
 Bare filenames are under src/world. Quick checks are npm.cmd run typecheck, npm.cmd test and npm.cmd run build. Close out with the skill before finishing.
 
 ## Latest checkpoint
-<!-- task phase41-publish-prep -->
-2026-12-15 · all · done · Prepare GitHub and Vercel release
+<!-- task phase42-github-upload -->
+2026-12-15 · all · done · Publish the app to GitHub
 
-Configured Vercel and Node 24, documented the first Git push, and excluded local files, backups and the unused HDRI.
+Initialized Git on main and uploaded the validated source and both city datasets to miguelaziobox/wanderpop. Vercel deployment remains pending.
 
-**Checks** Remote returned no refs. Clean copy built and passed 180 tests and 551 HTTP checks. Vite still warns about large JS bundles.
+**Checks** Initial commit 47e3a62 created the remote main branch. Audited all 976 staged files against the clean release copy.
 
-**Next** Push to GitHub and import into Vercel when publication is requested.
+**Next** Import the GitHub repository into Vercel when requested.

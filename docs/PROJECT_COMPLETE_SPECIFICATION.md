@@ -734,3 +734,14 @@ Configured Vercel and Node 24, documented the first Git push, and excluded local
 **Next** Push to GitHub and import into Vercel when publication is requested.
 
 **Files** .gitignore, package.json, package-lock.json, vercel.json, README.md, docs
+
+<!-- task phase42-github-upload -->
+### 2026-12-15 · all · done · Publish the app to GitHub
+
+Initialized Git on main and uploaded the validated source and both city datasets to miguelaziobox/wanderpop. Vercel deployment remains pending.
+
+**Checks** Initial commit 47e3a62 created the remote main branch. Audited all 976 staged files against the clean release copy.
+
+**Next** Import the GitHub repository into Vercel when requested.
+
+**Files** Application source, public assets, tests, project docs and release configuration

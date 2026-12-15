@@ -266,3 +266,6 @@ Old-dataset backup (Phase 10): `C:\Users\b550xe\AppData\Local\Temp\claude\s\3928
 
 <!-- task phase41-publish-prep -->
 - 2026-12-15 · all · done · Prepare GitHub and Vercel release — Configured Vercel and Node 24, documented the first Git push, and excluded local files, backups and the unused HDRI. — Remote returned no refs. Clean copy built and passed 180 tests and 551 HTTP checks. Vite still warns about large JS bundles.
+
+<!-- task phase42-github-upload -->
+- 2026-12-15 · all · done · Publish the app to GitHub — Initialized Git on main and uploaded the validated source and both city datasets to miguelaziobox/wanderpop. Vercel deployment remains pending. — Initial commit 47e3a62 created the remote main branch. Audited all 976 staged files against the clean release copy.

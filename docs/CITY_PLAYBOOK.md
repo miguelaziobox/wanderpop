@@ -321,3 +321,13 @@ Configured Vercel and Node 24, documented the first Git push, and excluded local
 - Commands — git ls-remote, git ls-files, npm.cmd ci --offline --no-audit --no-fund, npm.cmd run build, npm.cmd test, Vite preview HTTP checks
 - Outcome — Remote returned no refs. Clean copy built and passed 180 tests and 551 HTTP checks. Vite still warns about large JS bundles.
 - Next — Push to GitHub and import into Vercel when publication is requested.
+
+<!-- task phase42-github-upload -->
+### 2026-12-15 · all · done · Publish the app to GitHub
+
+Initialized Git on main and uploaded the validated source and both city datasets to miguelaziobox/wanderpop. Vercel deployment remains pending.
+
+- Files — Application source, public assets, tests, project docs and release configuration
+- Commands — git init -b main, git remote add origin, git add --all, git commit, git push --set-upstream origin main
+- Outcome — Initial commit 47e3a62 created the remote main branch. Audited all 976 staged files against the clean release copy.
+- Next — Import the GitHub repository into Vercel when requested.
