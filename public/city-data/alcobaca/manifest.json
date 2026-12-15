@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.0.0",
+  "cityId": "alcobaca",
+  "cityName": "Alcobaça",
+  "regionalLabel": "Oeste",
+  "countryCode": "PT",
+  "isSyntheticSample": false,
+  "dataDisclaimer": {
+    "pt-PT": "Interpretação 3D estilizada baseada em dados OpenStreetMap (ODbL); alturas sem registo oficial são estimadas.",
+    "en": "Stylized 3D interpretation based on OpenStreetMap (ODbL) data; unmeasured building heights are estimated."
+  },
+  "bounds": [
+    -8.995,
+    39.535,
+    -8.965,
+    39.565
+  ],
+  "regionalBounds": [
+    -9.35,
+    39.28,
+    -8.65,
+    39.74
+  ],
+  "sourceCrs": "EPSG:4326",
+  "mapOrigin": {
+    "lat": 39.548594,
+    "lon": -8.978628
+  },
+  "regionalCamera": {
+    "center": {
+      "lat": 39.525,
+      "lon": -8.995
+    },
+    "zoom": 10.6,
+    "pitch": 0,
+    "bearing": 0
+  },
+  "cityEntryCamera": {
+    "center": {
+      "lat": 39.54815,
+      "lon": -8.9813
+    },
+    "zoom": 19.2,
+    "pitch": 65,
+    "bearing": 34
+  },
+  "geographyVersion": "osm-2026-12-11",
+  "acquiredAt": "2026-12-11",
+  "chunkIndexUrl": "/city-data/alcobaca/chunk_index.json",
+  "walkGraphUrl": "/city-data/alcobaca/pedestrian_graph.json",
+  "landmarkManifestUrl": "/city-data/alcobaca/landmarks.json",
+  "osmFootprintsUrl": "/city-data/alcobaca/footprints.geojson",
+  "regionalOverlayUrl": "/city-data/alcobaca/regional_oeste.geojson",
+  "overridesUrl": "/city-data/alcobaca/overrides.json",
+  "sourceCredits": [
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL",
+      "acquiredAt": "2026-12-11",
+      "usageRightsVerified": false,
+      "notes": "Building footprints, pedestrian ways, parks, and municipal boundary extracted via Overpass API."
+    },
+    {
+      "name": "Direção-Geral do Território (DGT)",
+      "url": "https://www.dgterritorio.gov.pt/dados-abertos",
+      "license": "CC BY 4.0 (verify per dataset)",
+      "acquiredAt": null,
+      "usageRightsVerified": false,
+      "notes": "Pipeline ready for EPSG:3763 LiDAR DTM/DSM elevation integration via tools/geo/import_terrain.py."
+    },
+    {
+      "name": "Património Cultural — Mosteiro de Alcobaça",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=70185",
+      "license": "Public heritage reference (images not redistributed)",
+      "acquiredAt": "2026-12-11",
+      "usageRightsVerified": false,
+      "notes": "Architectural proportion reference only."
+    },
+    {
+      "name": "Overture Maps Foundation — Buildings",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "license": "ODbL (OSM-derived) / CDLA-Permissive-2.0 (ML-derived)",
+      "acquiredAt": "2026-12-11",
+      "usageRightsVerified": false,
+      "notes": "Used only for buildings missing from OpenStreetMap (gap-fill, non-overlapping)."
+    },
+    {
+      "name": "Direção-Geral do Território (DGT) — LiDAR MDS/MDT 2 m and Ortos 2018",
+      "url": "https://www.dgterritorio.gov.pt/dados-abertos",
+      "license": "CC BY 4.0 (verify per dataset)",
+      "acquiredAt": "2026-12-11",
+      "usageRightsVerified": false,
+      "notes": "Footprints of buildings missing from OSM and Overture, measured from the LiDAR surface model. The orthophoto informs vegetation, tile colours and public space details."
+    },
+    {
+      "name": "Mapillary contributors",
+      "url": "https://www.mapillary.com/",
+      "license": "CC BY-SA 4.0",
+      "acquiredAt": "2026-12-11",
+      "usageRightsVerified": false,
+      "notes": "Street-level photos used only to derive facade/roof colours per street (house_styles.json); no photos are redistributed."
+    },
+    {
+      "name": "Copernicus DEM GLO-30",
+      "url": "https://registry.opendata.aws/copernicus-dem/",
+      "license": "Copernicus DEM public licence",
+      "acquiredAt": "2026-12-11",
+      "usageRightsVerified": false,
+      "notes": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Outer terrain only."
+    }
+  ],
+  "stats": {
+    "buildingCount": 2244,
+    "walkNodeCount": 5325,
+    "walkEdgeCount": 5730,
+    "treeCount": 152,
+    "chunkCount": 503,
+    "osmBuildingCount": 690,
+    "overtureBuildingCount": 1339,
+    "lidarBuildingCount": 215,
+    "footprintOnlyParents": 0,
+    "droppedOvertureNoLidarSurface": 184
+  },
+  "terrainGridUrl": "/city-data/alcobaca/urban_grid.json"
+}

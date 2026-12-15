@@ -1,0 +1,455 @@
+{
+  "schemaVersion": "1.0.0",
+  "cityId": "obidos",
+  "chunkSizeM": 100.0,
+  "chunks": [
+    {
+      "chunkId": "c_-1_-1",
+      "url": "/city-data/obidos/chunks/c_-1_-1.json",
+      "bounds": [
+        -9.1582338,
+        39.3598464,
+        -9.1572095,
+        39.3606714
+      ],
+      "center": [
+        -9.1577216,
+        39.3602589
+      ],
+      "buildingCount": 34,
+      "treeCount": 3
+    },
+    {
+      "chunkId": "c_-1_-2",
+      "url": "/city-data/obidos/chunks/c_-1_-2.json",
+      "bounds": [
+        -9.1581597,
+        39.3589528,
+        -9.1571904,
+        39.3597722
+      ],
+      "center": [
+        -9.157675,
+        39.3593625
+      ],
+      "buildingCount": 16,
+      "treeCount": 5
+    },
+    {
+      "chunkId": "c_-1_-3",
+      "url": "/city-data/obidos/chunks/c_-1_-3.json",
+      "bounds": [
+        -9.1581397,
+        39.3582066,
+        -9.1571973,
+        39.3588854
+      ],
+      "center": [
+        -9.1576685,
+        39.358546
+      ],
+      "buildingCount": 9,
+      "treeCount": 3
+    },
+    {
+      "chunkId": "c_-1_-4",
+      "url": "/city-data/obidos/chunks/c_-1_-4.json",
+      "bounds": [
+        -9.1576041,
+        39.3578811,
+        -9.1576041,
+        39.3578811
+      ],
+      "center": [
+        -9.1576041,
+        39.3578811
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-1_0",
+      "url": "/city-data/obidos/chunks/c_-1_0.json",
+      "bounds": [
+        -9.1580714,
+        39.3607622,
+        -9.1572398,
+        39.3615486
+      ],
+      "center": [
+        -9.1576556,
+        39.3611554
+      ],
+      "buildingCount": 21,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-1_1",
+      "url": "/city-data/obidos/chunks/c_-1_1.json",
+      "bounds": [
+        -9.1579547,
+        39.3616271,
+        -9.1572311,
+        39.3624787
+      ],
+      "center": [
+        -9.1575929,
+        39.3620529
+      ],
+      "buildingCount": 19,
+      "treeCount": 4
+    },
+    {
+      "chunkId": "c_-1_2",
+      "url": "/city-data/obidos/chunks/c_-1_2.json",
+      "bounds": [
+        -9.1580321,
+        39.3625128,
+        -9.1571068,
+        39.3633226
+      ],
+      "center": [
+        -9.1575695,
+        39.3629177
+      ],
+      "buildingCount": 16,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-1_3",
+      "url": "/city-data/obidos/chunks/c_-1_3.json",
+      "bounds": [
+        -9.157841,
+        39.3634765,
+        -9.1571805,
+        39.3637045
+      ],
+      "center": [
+        -9.1575108,
+        39.3635905
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_-1",
+      "url": "/city-data/obidos/chunks/c_-2_-1.json",
+      "bounds": [
+        -9.1582906,
+        39.3600136,
+        -9.1582906,
+        39.3600136
+      ],
+      "center": [
+        -9.1582906,
+        39.3600136
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_-2",
+      "url": "/city-data/obidos/chunks/c_-2_-2.json",
+      "bounds": [
+        -9.1585863,
+        39.3592181,
+        -9.1583793,
+        39.3597785
+      ],
+      "center": [
+        -9.1584828,
+        39.3594983
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_-3",
+      "url": "/city-data/obidos/chunks/c_-2_-3.json",
+      "bounds": [
+        -9.1589685,
+        39.3581337,
+        -9.1588328,
+        39.3586611
+      ],
+      "center": [
+        -9.1589006,
+        39.3583974
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_-1",
+      "url": "/city-data/obidos/chunks/c_0_-1.json",
+      "bounds": [
+        -9.1569872,
+        39.3599627,
+        -9.1560567,
+        39.3606763
+      ],
+      "center": [
+        -9.156522,
+        39.3603195
+      ],
+      "buildingCount": 16,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_-2",
+      "url": "/city-data/obidos/chunks/c_0_-2.json",
+      "bounds": [
+        -9.1570924,
+        39.358936,
+        -9.1560648,
+        39.3595625
+      ],
+      "center": [
+        -9.1565786,
+        39.3592493
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_-3",
+      "url": "/city-data/obidos/chunks/c_0_-3.json",
+      "bounds": [
+        -9.156855,
+        39.3587353,
+        -9.156855,
+        39.3587353
+      ],
+      "center": [
+        -9.156855,
+        39.3587353
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_-7",
+      "url": "/city-data/obidos/chunks/c_0_-7.json",
+      "bounds": [
+        -9.1560439,
+        39.3550049,
+        -9.1560439,
+        39.3550049
+      ],
+      "center": [
+        -9.1560439,
+        39.3550049
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_0",
+      "url": "/city-data/obidos/chunks/c_0_0.json",
+      "bounds": [
+        -9.1570497,
+        39.3608198,
+        -9.1559622,
+        39.3615689
+      ],
+      "center": [
+        -9.1565059,
+        39.3611944
+      ],
+      "buildingCount": 16,
+      "treeCount": 1
+    },
+    {
+      "chunkId": "c_0_1",
+      "url": "/city-data/obidos/chunks/c_0_1.json",
+      "bounds": [
+        -9.1570573,
+        39.361619,
+        -9.1559454,
+        39.3624556
+      ],
+      "center": [
+        -9.1565013,
+        39.3620373
+      ],
+      "buildingCount": 35,
+      "treeCount": 1
+    },
+    {
+      "chunkId": "c_0_2",
+      "url": "/city-data/obidos/chunks/c_0_2.json",
+      "bounds": [
+        -9.15705,
+        39.3625134,
+        -9.1561138,
+        39.3629744
+      ],
+      "center": [
+        -9.1565819,
+        39.3627439
+      ],
+      "buildingCount": 16,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_3",
+      "url": "/city-data/obidos/chunks/c_0_3.json",
+      "bounds": [
+        -9.1569315,
+        39.363404,
+        -9.1566884,
+        39.3636271
+      ],
+      "center": [
+        -9.1568099,
+        39.3635156
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_-1",
+      "url": "/city-data/obidos/chunks/c_1_-1.json",
+      "bounds": [
+        -9.1559356,
+        39.3598166,
+        -9.1548135,
+        39.3606598
+      ],
+      "center": [
+        -9.1553745,
+        39.3602382
+      ],
+      "buildingCount": 36,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_-2",
+      "url": "/city-data/obidos/chunks/c_1_-2.json",
+      "bounds": [
+        -9.155567,
+        39.3594001,
+        -9.154955,
+        39.3598009
+      ],
+      "center": [
+        -9.155261,
+        39.3596005
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_-3",
+      "url": "/city-data/obidos/chunks/c_1_-3.json",
+      "bounds": [
+        -9.1555032,
+        39.3587808,
+        -9.1555032,
+        39.3587808
+      ],
+      "center": [
+        -9.1555032,
+        39.3587808
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_0",
+      "url": "/city-data/obidos/chunks/c_1_0.json",
+      "bounds": [
+        -9.1559003,
+        39.3607018,
+        -9.1548572,
+        39.3615742
+      ],
+      "center": [
+        -9.1553788,
+        39.361138
+      ],
+      "buildingCount": 26,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_1",
+      "url": "/city-data/obidos/chunks/c_1_1.json",
+      "bounds": [
+        -9.1559381,
+        39.361649,
+        -9.154802,
+        39.3624792
+      ],
+      "center": [
+        -9.1553701,
+        39.3620641
+      ],
+      "buildingCount": 9,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_2",
+      "url": "/city-data/obidos/chunks/c_1_2.json",
+      "bounds": [
+        -9.1555307,
+        39.3626254,
+        -9.1555307,
+        39.3626254
+      ],
+      "center": [
+        -9.1555307,
+        39.3626254
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_-1",
+      "url": "/city-data/obidos/chunks/c_2_-1.json",
+      "bounds": [
+        -9.1547654,
+        39.3598086,
+        -9.1537804,
+        39.3605423
+      ],
+      "center": [
+        -9.1542729,
+        39.3601754
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_1",
+      "url": "/city-data/obidos/chunks/c_2_1.json",
+      "bounds": [
+        -9.1547293,
+        39.3617207,
+        -9.1542987,
+        39.3624605
+      ],
+      "center": [
+        -9.154514,
+        39.3620906
+      ],
+      "buildingCount": 10,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_2",
+      "url": "/city-data/obidos/chunks/c_2_2.json",
+      "bounds": [
+        -9.1546425,
+        39.3625243,
+        -9.1545163,
+        39.3627903
+      ],
+      "center": [
+        -9.1545794,
+        39.3626573
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    }
+  ]
+}

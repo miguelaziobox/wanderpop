@@ -1,0 +1,819 @@
+{
+  "lid_133": {
+    "paint": "#ebdfce",
+    "trim": "#596e60",
+    "shutters": false,
+    "pitch": 3.07,
+    "tile": "#9b6952"
+  },
+  "lid_213": {
+    "paint": "#ebdfce",
+    "trim": "#814c3c",
+    "shutters": false,
+    "pitch": 2.85,
+    "tile": "#b2735a",
+    "kind": "utility",
+    "floors": 1
+  },
+  "lid_214": {
+    "paint": "#f2e3cf",
+    "trim": "#ede1c5",
+    "shutters": true,
+    "pitch": 3.51,
+    "tile": "#b87358"
+  },
+  "lid_53": {
+    "paint": "#ebdfce",
+    "trim": "#814c3c",
+    "shutters": false,
+    "pitch": 3.29,
+    "tile": "#b57959"
+  },
+  "osm_way_1119710869": {
+    "paint": "#f2d5b9",
+    "trim": "#984637",
+    "shutters": false,
+    "pitch": 3.48,
+    "tile": "#a57056",
+    "band": "c6a889",
+    "roof": "gable",
+    "panels": true,
+    "lights": 3
+  },
+  "osm_way_1192751067": {
+    "paint": "#f7edd6",
+    "trim": "#596e60",
+    "shutters": false,
+    "pitch": 3.07,
+    "tile": "#b57959"
+  },
+  "osm_way_1192751068": {
+    "paint": "#f2e3cf",
+    "trim": "#547789",
+    "shutters": false,
+    "pitch": 3.51,
+    "tile": "#c97959"
+  },
+  "osm_way_1192751074": {
+    "paint": "#ebdfce",
+    "trim": "#ede1c5",
+    "shutters": false,
+    "pitch": 2.85,
+    "tile": "#70655c"
+  },
+  "osm_way_1192751075": {
+    "paint": "#eac3a1",
+    "trim": "#596e60",
+    "shutters": true,
+    "pitch": 2.85,
+    "tile": "#c97959"
+  },
+  "osm_way_1192751076": {
+    "paint": "#f2e3cf",
+    "trim": "#547789",
+    "shutters": false,
+    "pitch": 3.73,
+    "tile": "#9c6a53"
+  },
+  "osm_way_1192751077": {
+    "paint": "#fff5e3",
+    "trim": "#547789",
+    "shutters": true,
+    "pitch": 3.51,
+    "tile": "#b56f55"
+  },
+  "osm_way_1192751079": {
+    "paint": "#f2e3cf",
+    "trim": "#6a6457",
+    "shutters": true,
+    "pitch": 3.51,
+    "tile": "#bdb09d"
+  },
+  "osm_way_1192751080": {
+    "paint": "#f2dfb6",
+    "trim": "#596e60",
+    "shutters": false,
+    "pitch": 3.29,
+    "tile": "#9c6c55"
+  },
+  "osm_way_1192751081": {
+    "paint": "#f7edd6",
+    "trim": "#ede1c5",
+    "shutters": true,
+    "pitch": 3.73,
+    "tile": "#70655c"
+  },
+  "osm_way_1192751082": {
+    "paint": "#f2dfb6",
+    "trim": "#6a6457",
+    "shutters": true,
+    "pitch": 2.85,
+    "tile": "#9c6a53"
+  },
+  "osm_way_1192751083": {
+    "paint": "#ebdfce",
+    "trim": "#ede1c5",
+    "shutters": true,
+    "pitch": 2.85,
+    "tile": "#b56f55"
+  },
+  "osm_way_1192751084": {
+    "paint": "#fff5e3",
+    "trim": "#ede1c5",
+    "shutters": true,
+    "pitch": 2.85,
+    "tile": "#b27959"
+  },
+  "osm_way_1192751085": {
+    "paint": "#f2dfb6",
+    "trim": "#814c3c",
+    "shutters": true,
+    "pitch": 3.51,
+    "tile": "#9c6c55"
+  },
+  "osm_way_1192751086": {
+    "paint": "#f2dfb6",
+    "trim": "#596e60",
+    "shutters": true,
+    "pitch": 3.51,
+    "tile": "#c97959"
+  },
+  "osm_way_1192751087": {
+    "paint": "#f7edd6",
+    "trim": "#547789",
+    "shutters": false,
+    "pitch": 3.29,
+    "tile": "#9c634f"
+  },
+  "osm_way_1192751088": {
+    "paint": "#f7edd6",
+    "trim": "#ede1c5",
+    "shutters": true,
+    "pitch": 3.73,
+    "tile": "#c97959"
+  },
+  "osm_way_1192751094": {
+    "paint": "#eac3a1",
+    "trim": "#ede1c5",
+    "shutters": true,
+    "pitch": 3.07,
+    "tile": "#c97959"
+  },
+  "osm_way_1192751095": {
+    "paint": "#f2e3cf",
+    "trim": "#596e60",
+    "shutters": false,
+    "pitch": 3.73,
+    "tile": "#c97959"
+  },
+  "osm_way_1192751096": {
+    "paint": "#eac3a1",
+    "trim": "#547789",
+    "shutters": true,
+    "pitch": 3.07,
+    "tile": "#c97959"
+  },
+  "osm_way_1192751097": {
+    "paint": "#eac3a1",
+    "trim": "#ede1c5",
+    "shutters": true,
+    "pitch": 3.29,
+    "tile": "#c1866c"
+  },
+  "osm_way_1192751098": {
+    "paint": "#ebdfce",
+    "trim": "#596e60",
+    "shutters": true,
+    "pitch": 3.29,
+    "tile": "#c17959"
+  },
+  "osm_way_1192751100": {
+    "paint": "#eac3a1",
+    "trim": "#6a6457",
+    "shutters": true,
+    "pitch": 3.29,
+    "tile": "#b57959"
+  },
+  "osm_way_1192751102": {
+    "paint": "#fff5e3",
+    "trim": "#814c3c",
+    "shutters": false,
+    "pitch": 3.07,
+    "tile": "#8a5f4e"
+  },
+  "osm_way_603342668": {
+    "paint": "#f2d5b9",
+    "trim": "#984637",
+    "shutters": false,
+    "pitch": 3.48,
+    "tile": "#b97357",
+    "band": "c6a889",
+    "roof": "hip",
+    "panels": true
+  },
+  "osm_way_603342670": {
+    "paint": "#f2d5b9",
+    "trim": "#984637",
+    "shutters": false,
+    "pitch": 3.48,
+    "tile": "#b87357",
+    "band": "c6a889",
+    "roof": "hip",
+    "panels": true
+  },
+  "osm_way_603346141": {
+    "paint": "#f2d5b9",
+    "trim": "#984637",
+    "shutters": false,
+    "pitch": 3.48,
+    "tile": "#b57056",
+    "band": "c6a889",
+    "roof": "hip",
+    "panels": true
+  },
+  "osm_way_819609669": {
+    "paint": "#f2e3cf",
+    "trim": "#6a6457",
+    "shutters": false,
+    "pitch": 3.51,
+    "tile": "#986954",
+    "floors": 3
+  },
+  "osm_way_819609681": {
+    "paint": "#eac3a1",
+    "trim": "#547789",
+    "shutters": false,
+    "pitch": 3.29,
+    "tile": "#bb7355",
+    "floors": 2
+  },
+  "osm_way_819609682": {
+    "paint": "#f7edd6",
+    "trim": "#547789",
+    "shutters": false,
+    "pitch": 3.07,
+    "tile": "#986954",
+    "floors": 3
+  },
+  "osm_way_819609683": {
+    "paint": "#ebdfce",
+    "trim": "#547789",
+    "shutters": false,
+    "pitch": 3.73,
+    "tile": "#70655c",
+    "floors": 2
+  },
+  "osm_way_819609684": {
+    "paint": "#f2dfb6",
+    "trim": "#814c3c",
+    "shutters": false,
+    "pitch": 3.73,
+    "tile": "#a37058",
+    "floors": 2
+  },
+  "osm_way_863759124": {
+    "paint": "#f8eaca",
+    "trim": "#6a6457",
+    "shutters": false,
+    "pitch": 3.07,
+    "tile": "#bdb09d"
+  },
+  "osm_way_863821740": {
+    "paint": "#f2dfb6",
+    "trim": "#547789",
+    "shutters": true,
+    "pitch": 3.29,
+    "tile": "#c17a5c"
+  },
+  "ovt_00abae2cfbaa4b3ea983aa4715a891c9": {
+    "paint": "#fff5e3",
+    "trim": "#814c3c",
+    "shutters": true,
+    "pitch": 3.07,
+    "tile": "#b06b4f",
+    "roof": "cross"
+  },
+  "ovt_05a11b54c3884fd2957d73da626c62c1": {
+    "paint": "#f7edd6",
+    "trim": "#6a6457",
+    "shutters": false,
+    "pitch": 3.51,
+    "tile": "#70655c",
+    "roof": "cross"
+  },
+  "ovt_064b9e14405247de8267a9b25a3a0a1a": {
+    "paint": "#f2dfb6",
+    "trim": "#6a6457",
+    "shutters": true,
+    "pitch": 3.07,
+    "roof": "gable"
+  },
+  "ovt_0a4b2d9a44a8462a82265ca9e28f7a5d": {
+    "paint": "#eac3a1",
+    "trim": "#ede1c5",
+    "shutters": true,
+    "pitch": 3.73,
+    "tile": "#be775d",
+    "roof": "gable"
+  },
+  "ovt_0d8702e0753e4500b9625a52d69accf8": {
+    "paint": "#f7edd6",
+    "trim": "#596e60",
+    "shutters": false,
+    "pitch": 2.85,
+    "tile": "#a37058"
+  },
+  "ovt_11d704a49ecd46cb9bd7c6ebf463cbe5": {
+    "paint": "#eac3a1",
+    "trim": "#596e60",
+    "shutters": false,
+    "pitch": 2.85,
+    "tile": "#b8775b",
+    "roof": "gable"
+  },
+  "ovt_1a37680eaca44238a9a5c7ff674c6184": {
+    "paint": "#ebdfce",
+    "trim": "#596e60",
+    "shutters": false,
+    "pitch": 2.85,
+    "tile": "#c6775b",
+    "roof": "gable"
+  },
+  "ovt_1e351b624ed0491baf1a853288a5cab7": {
+    "paint": "#f2dfb6",
+    "trim": "#ede1c5",
+    "shutters": true,
+    "pitch": 2.85,
+    "tile": "#c47a5e",
+    "roof": "gable"
+  },
+  "ovt_26e4c1443d90416a93a397b7e71d8a49": {
+    "paint": "#f2e3cf",
+    "trim": "#596e60",
+    "shutters": false,
+    "pitch": 3.73,
+    "tile": "#aa6b58",
+    "roof": "gable"
+  },
+  "ovt_27653cd91561453f80efd05110fbd740": {
+    "paint": "#f2e3cf",
+    "trim": "#ede1c5",
+    "shutters": true,
+    "pitch": 3.51,
+    "tile": "#9c624e",
+    "kind": "utility",
+    "floors": 1
+  },
+  "ovt_2f8d8b06a4604486a05059368db934df": {
+    "paint": "#f2e3cf",
+    "trim": "#547789",
+    "shutters": false,
+    "pitch": 3.07,
+    "tile": "#c6775b",
+    "roof": "cross"
+  },
+  "ovt_4882590522f34f9bba406b6967dcc285": {
+    "paint": "#f8eaca",
+    "trim": "#547789",
+    "shutters": true,
+    "pitch": 3.29,
+    "tile": "#9c6b55",
+    "roof": "cross"
+  },
+  "ovt_4b78121ce60c4e42bdfe3673616fbfff": {
+    "paint": "#f8eaca",
+    "trim": "#ede1c5",
+    "shutters": true,
+    "pitch": 3.29,
+    "tile": "#70655c",
+    "roof": "gable"
+  },
+  "ovt_4bbb8b8e55a94b43ab2b638565e77834": {
+    "paint": "#f2e3cf",
+    "trim": "#6a6457",
+    "shutters": false,
+    "pitch": 2.85,
+    "tile": "#70655c",
+    "kind": "utility",
+    "floors": 1
+  },
+  "ovt_4d4386df9e67420bbce77ff3730a5d68": {
+    "paint": "#f8eaca",
+    "trim": "#ede1c5",
+    "shutters": false,
+    "pitch": 3.07,
+    "tile": "#cf7f5d",
+    "roof": "gable"
+  },
+  "ovt_5349f660d2784373a28ea235882bb51f": {
+    "paint": "#fff5e3",
+    "trim": "#547789",
+    "shutters": true,
+    "pitch": 3.29,
+    "roof": "gable"
+  },
+  "ovt_568af4062e514971b2642e1c8a811e9a": {
+    "paint": "#f7edd6",
+    "trim": "#6a6457",
+    "shutters": true,
+    "pitch": 3.51,
+    "roof": "gable"
+  },
+  "ovt_5ab1f2d54ccd4a7c8efe0c9b80c289a3": {
+    "paint": "#f2dfb6",
+    "trim": "#596e60",
+    "shutters": true,
+    "pitch": 3.51,
+    "tile": "#cf7f5d",
+    "roof": "gable"
+  },
+  "ovt_5cb8c923a8e34898b0b7e19cc90a1e76": {
+    "paint": "#f2dfb6",
+    "trim": "#ede1c5",
+    "shutters": false,
+    "pitch": 3.73,
+    "tile": "#70655c",
+    "roof": "cross"
+  },
+  "ovt_5cba3e81c99647fbb1e37ace94b49855": {
+    "paint": "#f2dfb6",
+    "trim": "#6a6457",
+    "shutters": false,
+    "pitch": 3.51,
+    "tile": "#70655c",
+    "roof": "gable"
+  },
+  "ovt_636859fb48b246fbb6146f23cf9b3b44": {
+    "paint": "#fff5e3",
+    "trim": "#ede1c5",
+    "shutters": true,
+    "pitch": 3.29,
+    "tile": "#98634c",
+    "kind": "utility",
+    "floors": 1
+  },
+  "ovt_663c354a9a9c4235bcaede711db34ace": {
+    "paint": "#fff5e3",
+    "trim": "#ede1c5",
+    "shutters": false,
+    "pitch": 2.85,
+    "tile": "#b8775b",
+    "roof": "gable"
+  },
+  "ovt_69519a24881b41acbfd2b79541f72ba1": {
+    "paint": "#fff5e3",
+    "trim": "#6a6457",
+    "shutters": false,
+    "pitch": 3.07,
+    "tile": "#b26c55"
+  },
+  "ovt_69d037af63694c4f976c98d575f39d87": {
+    "paint": "#fff5e3",
+    "trim": "#814c3c",
+    "shutters": false,
+    "pitch": 3.07,
+    "tile": "#c6775b",
+    "roof": "gable"
+  },
+  "ovt_6bb384e7865a421b9ca2e4fc76d99032": {
+    "paint": "#f8eaca",
+    "trim": "#6a6457",
+    "shutters": false,
+    "pitch": 3.29,
+    "tile": "#bdb09d",
+    "roof": "flat",
+    "floors": 1
+  },
+  "ovt_7160cc98a80540ac9018bf0c8c1d75aa": {
+    "paint": "#f8eaca",
+    "trim": "#ede1c5",
+    "shutters": true,
+    "pitch": 3.73,
+    "tile": "#c6775b",
+    "roof": "gable"
+  },
+  "ovt_735e4e3319514364b6f3c7c45e57e746": {
+    "paint": "#f7edd6",
+    "trim": "#814c3c",
+    "shutters": true,
+    "pitch": 3.07,
+    "tile": "#99624f",
+    "roof": "gable"
+  },
+  "ovt_7504b206cf9a4777a7faed6a2a0683b7": {
+    "paint": "#f8eaca",
+    "trim": "#596e60",
+    "shutters": true,
+    "pitch": 3.07,
+    "tile": "#bdb09d",
+    "roof": "cross"
+  },
+  "ovt_7bb484e5625948d6b781962cce4c427e": {
+    "paint": "#f8eaca",
+    "trim": "#596e60",
+    "shutters": true,
+    "pitch": 3.51,
+    "roof": "cross"
+  },
+  "ovt_7d90003522064d8baefca913a7a2d27b": {
+    "paint": "#f2dfb6",
+    "trim": "#ede1c5",
+    "shutters": true,
+    "pitch": 3.51,
+    "tile": "#c4735a"
+  },
+  "ovt_808b229578644588b2ebfa6b5538bc7b": {
+    "paint": "#f7edd6",
+    "trim": "#547789",
+    "shutters": false,
+    "pitch": 3.29,
+    "tile": "#70655c",
+    "roof": "gable"
+  },
+  "ovt_89f8cb606b58439ca33a7f7b6c40674d": {
+    "paint": "#f8eaca",
+    "trim": "#596e60",
+    "shutters": true,
+    "pitch": 3.51,
+    "tile": "#bdb09d",
+    "roof": "gable"
+  },
+  "ovt_9471114dcfff4c6fa4b114e82d9d8d7d": {
+    "paint": "#eac3a1",
+    "trim": "#6a6457",
+    "shutters": true,
+    "pitch": 3.73,
+    "tile": "#70655c",
+    "roof": "cross"
+  },
+  "ovt_9e4c6d9c66f140abb39a6107fcfb5b24": {
+    "paint": "#fff5e3",
+    "trim": "#814c3c",
+    "shutters": true,
+    "pitch": 2.85,
+    "tile": "#c47352",
+    "kind": "utility",
+    "floors": 1
+  },
+  "ovt_a10c671e433f4a62b0cc9e67cf2e9fb7": {
+    "paint": "#fff5e3",
+    "trim": "#547789",
+    "shutters": false,
+    "pitch": 2.85,
+    "tile": "#70655c",
+    "kind": "utility",
+    "floors": 1
+  },
+  "ovt_a19ad1fb56e24dfe8263b5f9db52b489": {
+    "paint": "#ebdfce",
+    "trim": "#ede1c5",
+    "shutters": true,
+    "pitch": 3.51,
+    "tile": "#b56e52",
+    "roof": "cross"
+  },
+  "ovt_a4acce8d9a8b408a81fa1dc6ff30df27": {
+    "paint": "#f7edd6",
+    "trim": "#ede1c5",
+    "shutters": true,
+    "pitch": 3.51,
+    "tile": "#c47358"
+  },
+  "ovt_a4be87f6e7da4905b6b169a7fce92759": {
+    "paint": "#f7edd6",
+    "trim": "#6a6457",
+    "shutters": true,
+    "pitch": 3.73,
+    "tile": "#c4775b",
+    "roof": "gable"
+  },
+  "ovt_a6d141700bbd40589bef0566ffd976ff": {
+    "paint": "#f2e3cf",
+    "trim": "#814c3c",
+    "shutters": false,
+    "pitch": 3.73,
+    "tile": "#be775b",
+    "roof": "gable"
+  },
+  "ovt_a77e0dab255647069448e5f4da2bdbcf": {
+    "paint": "#f7edd6",
+    "trim": "#814c3c",
+    "shutters": true,
+    "pitch": 3.07,
+    "tile": "#ad7058",
+    "roof": "cross"
+  },
+  "ovt_a7f73f4f0f434719a544d9a07aa0c865": {
+    "paint": "#f2e3cf",
+    "trim": "#547789",
+    "shutters": false,
+    "pitch": 2.85,
+    "tile": "#bb7358",
+    "units": 5,
+    "roof": "gable"
+  },
+  "ovt_ad80f83389764363b729d8dc92315614": {
+    "paint": "#f2e3cf",
+    "trim": "#596e60",
+    "shutters": true,
+    "pitch": 2.85,
+    "tile": "#70655c",
+    "roof": "gable"
+  },
+  "ovt_b2a1eabc96a24f1882b7200e39dc0e92": {
+    "paint": "#f2dfb6",
+    "trim": "#814c3c",
+    "shutters": true,
+    "pitch": 2.85,
+    "tile": "#bdb09d",
+    "kind": "utility",
+    "floors": 1
+  },
+  "ovt_be1fb2dce8da488fb18836c82fbc370e": {
+    "paint": "#f8eaca",
+    "trim": "#596e60",
+    "shutters": false,
+    "pitch": 3.73,
+    "tile": "#ad705b",
+    "roof": "gable"
+  },
+  "ovt_c49fca851cde43e98f6bdcdaf54c3134": {
+    "paint": "#eac3a1",
+    "trim": "#814c3c",
+    "shutters": true,
+    "pitch": 2.85,
+    "tile": "#bdb09d",
+    "kind": "utility",
+    "floors": 1
+  },
+  "ovt_c54d3c63d88e4422909f160652a8ed11": {
+    "paint": "#f2e3cf",
+    "trim": "#596e60",
+    "shutters": true,
+    "pitch": 3.73,
+    "tile": "#c57b5e",
+    "roof": "gable"
+  },
+  "ovt_c945a432943e40f0a8fd9861bf83c557": {
+    "paint": "#eac3a1",
+    "trim": "#814c3c",
+    "shutters": true,
+    "pitch": 3.51,
+    "tile": "#c4775b",
+    "roof": "cross"
+  },
+  "ovt_ca66f78b33e743bda116783431cccb33": {
+    "paint": "#ebdfce",
+    "trim": "#ede1c5",
+    "shutters": false,
+    "pitch": 2.85,
+    "roof": "gable"
+  },
+  "ovt_caf7dcc0172c431c85c259c3384e6aa2": {
+    "paint": "#f8eaca",
+    "trim": "#814c3c",
+    "shutters": true,
+    "pitch": 3.73,
+    "tile": "#c4735a",
+    "units": 5,
+    "roof": "gable",
+    "floors": 3
+  },
+  "ovt_cef30eea2c644ca6990e8b88fb61f83d": {
+    "paint": "#ebdfce",
+    "trim": "#6a6457",
+    "shutters": true,
+    "pitch": 3.29,
+    "tile": "#99684f",
+    "roof": "gable"
+  },
+  "ovt_d207f8b559c540df96eb4ded6ffc5b5b": {
+    "paint": "#f2e3cf",
+    "trim": "#ede1c5",
+    "shutters": true,
+    "pitch": 2.85,
+    "tile": "#be7f5d",
+    "roof": "gable"
+  },
+  "ovt_dbd8f461cc4d472c94cedcea8af4b1df": {
+    "paint": "#eac3a1",
+    "trim": "#ede1c5",
+    "shutters": false,
+    "pitch": 3.07,
+    "tile": "#b8775b",
+    "roof": "gable"
+  },
+  "ovt_de549c6f782b4fbc9ce6e35fb7c2ea67": {
+    "paint": "#f7edd6",
+    "trim": "#ede1c5",
+    "shutters": true,
+    "pitch": 3.51,
+    "tile": "#9a6450"
+  },
+  "ovt_e5b85111ed47493da45900286d2c3aa1": {
+    "paint": "#eac3a1",
+    "trim": "#6a6457",
+    "shutters": true,
+    "pitch": 3.07,
+    "tile": "#c6775d",
+    "roof": "cross"
+  },
+  "ovt_e8d35e071eee4c96adc2b621fb9d5d63": {
+    "paint": "#f7edd6",
+    "trim": "#547789",
+    "shutters": true,
+    "pitch": 3.07,
+    "tile": "#9f6d56"
+  },
+  "ovt_eb87c83dbbce4a05a9878acd7370bd14": {
+    "paint": "#ebdfce",
+    "trim": "#596e60",
+    "shutters": false,
+    "pitch": 3.73,
+    "tile": "#9c624c",
+    "roof": "cross"
+  },
+  "ovt_ed833aa416b6409da581fb7de1ce728c": {
+    "paint": "#f2dfb6",
+    "trim": "#6a6457",
+    "shutters": false,
+    "pitch": 3.51,
+    "tile": "#70655c",
+    "roof": "gable"
+  },
+  "ovt_ee097cdb13b64c05adaa08c7e875d105": {
+    "paint": "#f7edd6",
+    "trim": "#6a6457",
+    "shutters": false,
+    "pitch": 3.51,
+    "tile": "#936552",
+    "kind": "utility",
+    "floors": 1
+  },
+  "ovt_efd70e8e81784861a3a0d80ae48e0679": {
+    "paint": "#f8eaca",
+    "trim": "#6a6457",
+    "shutters": true,
+    "pitch": 2.85,
+    "tile": "#70655c",
+    "kind": "utility",
+    "floors": 1
+  },
+  "ovt_f243d40c7fc04618b5b9abab4a909c7b": {
+    "paint": "#f2dfb6",
+    "trim": "#547789",
+    "shutters": true,
+    "pitch": 3.29,
+    "roof": "cross"
+  },
+  "ovt_f57346b260e942119fd20069a8015943": {
+    "paint": "#eac3a1",
+    "trim": "#ede1c5",
+    "shutters": false,
+    "pitch": 3.29,
+    "tile": "#8d5f4a",
+    "kind": "utility",
+    "floors": 1
+  },
+  "ovt_f66d6367913641768c753fdb47aa6f46": {
+    "paint": "#eac3a1",
+    "trim": "#596e60",
+    "shutters": true,
+    "pitch": 2.85,
+    "tile": "#9c684f",
+    "roof": "cross"
+  },
+  "ovt_f850f5c705c24122b020ce6188a3f516": {
+    "paint": "#f7edd6",
+    "trim": "#6a6457",
+    "shutters": false,
+    "pitch": 3.73,
+    "tile": "#c47358",
+    "roof": "cross"
+  },
+  "ovt_f9484fc300304668b2dfdcc23483b184": {
+    "paint": "#f7edd6",
+    "trim": "#6a6457",
+    "shutters": true,
+    "pitch": 3.51,
+    "tile": "#be775b",
+    "roof": "gable"
+  },
+  "ovt_fdc27718a7bc4f32ab61336fe9698cc2": {
+    "paint": "#f2e3cf",
+    "trim": "#6a6457",
+    "shutters": false,
+    "pitch": 3.07,
+    "tile": "#aa6e52",
+    "roof": "gable"
+  },
+  "ovt_fed9c8efb92948888f21049d1377a8a2": {
+    "paint": "#ebdfce",
+    "trim": "#ede1c5",
+    "shutters": false,
+    "pitch": 3.07,
+    "tile": "#b26b55",
+    "kind": "utility",
+    "floors": 1
+  }
+}

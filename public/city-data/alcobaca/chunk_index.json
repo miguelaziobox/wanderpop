@@ -1,0 +1,8055 @@
+{
+  "schemaVersion": "1.0.0",
+  "cityId": "alcobaca",
+  "chunkSizeM": 100.0,
+  "chunks": [
+    {
+      "chunkId": "c_-10_-1",
+      "url": "/city-data/alcobaca/chunks/c_-10_-1.json",
+      "bounds": [
+        -8.9898315,
+        39.5477386,
+        -8.9892882,
+        39.5483088
+      ],
+      "center": [
+        -8.9895598,
+        39.5480237
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-10_-11",
+      "url": "/city-data/alcobaca/chunks/c_-10_-11.json",
+      "bounds": [
+        -8.9893791,
+        39.5390067,
+        -8.9892858,
+        39.5390566
+      ],
+      "center": [
+        -8.9893324,
+        39.5390316
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-10_-13",
+      "url": "/city-data/alcobaca/chunks/c_-10_-13.json",
+      "bounds": [
+        -8.9900537,
+        39.5372108,
+        -8.9892701,
+        39.5377529
+      ],
+      "center": [
+        -8.9896619,
+        39.5374818
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-10_-16",
+      "url": "/city-data/alcobaca/chunks/c_-10_-16.json",
+      "bounds": [
+        -8.9899557,
+        39.5349423,
+        -8.9892524,
+        39.5350257
+      ],
+      "center": [
+        -8.9896041,
+        39.534984
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-10_-2",
+      "url": "/city-data/alcobaca/chunks/c_-10_-2.json",
+      "bounds": [
+        -8.9898473,
+        39.5469284,
+        -8.9892309,
+        39.5471218
+      ],
+      "center": [
+        -8.9895391,
+        39.5470251
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-10_-3",
+      "url": "/city-data/alcobaca/chunks/c_-10_-3.json",
+      "bounds": [
+        -8.9897926,
+        39.5464467,
+        -8.9895145,
+        39.5467465
+      ],
+      "center": [
+        -8.9896535,
+        39.5465966
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-10_-4",
+      "url": "/city-data/alcobaca/chunks/c_-10_-4.json",
+      "bounds": [
+        -8.9900994,
+        39.5450623,
+        -8.9896329,
+        39.5455263
+      ],
+      "center": [
+        -8.9898662,
+        39.5452943
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-10_-5",
+      "url": "/city-data/alcobaca/chunks/c_-10_-5.json",
+      "bounds": [
+        -8.9902036,
+        39.5441473,
+        -8.9891909,
+        39.5448815
+      ],
+      "center": [
+        -8.9896972,
+        39.5445144
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-10_0",
+      "url": "/city-data/alcobaca/chunks/c_-10_0.json",
+      "bounds": [
+        -8.9897936,
+        39.5487336,
+        -8.9892074,
+        39.5493467
+      ],
+      "center": [
+        -8.9895005,
+        39.5490401
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-10_1",
+      "url": "/city-data/alcobaca/chunks/c_-10_1.json",
+      "bounds": [
+        -8.9900734,
+        39.5499542,
+        -8.9897884,
+        39.5502975
+      ],
+      "center": [
+        -8.9899309,
+        39.5501259
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-10_3",
+      "url": "/city-data/alcobaca/chunks/c_-10_3.json",
+      "bounds": [
+        -8.9901743,
+        39.5513569,
+        -8.9895949,
+        39.5519789
+      ],
+      "center": [
+        -8.9898846,
+        39.5516679
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-10_6",
+      "url": "/city-data/alcobaca/chunks/c_-10_6.json",
+      "bounds": [
+        -8.9891908,
+        39.554216,
+        -8.9891908,
+        39.554216
+      ],
+      "center": [
+        -8.9891908,
+        39.554216
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-11_-11",
+      "url": "/city-data/alcobaca/chunks/c_-11_-11.json",
+      "bounds": [
+        -8.9914071,
+        39.5393698,
+        -8.9911472,
+        39.5393892
+      ],
+      "center": [
+        -8.9912772,
+        39.5393795
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-11_-13",
+      "url": "/city-data/alcobaca/chunks/c_-11_-13.json",
+      "bounds": [
+        -8.9914201,
+        39.5369398,
+        -8.9905318,
+        39.5376363
+      ],
+      "center": [
+        -8.9909759,
+        39.5372881
+      ],
+      "buildingCount": 11,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-11_-14",
+      "url": "/city-data/alcobaca/chunks/c_-11_-14.json",
+      "bounds": [
+        -8.9914256,
+        39.5365649,
+        -8.9906007,
+        39.5369039
+      ],
+      "center": [
+        -8.9910132,
+        39.5367344
+      ],
+      "buildingCount": 8,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-11_-3",
+      "url": "/city-data/alcobaca/chunks/c_-11_-3.json",
+      "bounds": [
+        -8.9904069,
+        39.5463393,
+        -8.9904069,
+        39.5463393
+      ],
+      "center": [
+        -8.9904069,
+        39.5463393
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-11_-4",
+      "url": "/city-data/alcobaca/chunks/c_-11_-4.json",
+      "bounds": [
+        -8.9911378,
+        39.5455241,
+        -8.9910591,
+        39.5455806
+      ],
+      "center": [
+        -8.9910984,
+        39.5455524
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-11_-5",
+      "url": "/city-data/alcobaca/chunks/c_-11_-5.json",
+      "bounds": [
+        -8.9907618,
+        39.5441089,
+        -8.9907618,
+        39.5441089
+      ],
+      "center": [
+        -8.9907618,
+        39.5441089
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-11_-8",
+      "url": "/city-data/alcobaca/chunks/c_-11_-8.json",
+      "bounds": [
+        -8.9911743,
+        39.5418491,
+        -8.9907449,
+        39.542191
+      ],
+      "center": [
+        -8.9909596,
+        39.5420201
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-11_0",
+      "url": "/city-data/alcobaca/chunks/c_-11_0.json",
+      "bounds": [
+        -8.9913409,
+        39.5490333,
+        -8.9913409,
+        39.5490333
+      ],
+      "center": [
+        -8.9913409,
+        39.5490333
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-11_2",
+      "url": "/city-data/alcobaca/chunks/c_-11_2.json",
+      "bounds": [
+        -8.9910662,
+        39.5505497,
+        -8.9903768,
+        39.5511812
+      ],
+      "center": [
+        -8.9907215,
+        39.5508655
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-11_3",
+      "url": "/city-data/alcobaca/chunks/c_-11_3.json",
+      "bounds": [
+        -8.9912964,
+        39.5513715,
+        -8.9903388,
+        39.5521232
+      ],
+      "center": [
+        -8.9908176,
+        39.5517473
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-12_-10",
+      "url": "/city-data/alcobaca/chunks/c_-12_-10.json",
+      "bounds": [
+        -8.9923142,
+        39.5399178,
+        -8.9923025,
+        39.5399899
+      ],
+      "center": [
+        -8.9923083,
+        39.5399539
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-12_-13",
+      "url": "/city-data/alcobaca/chunks/c_-12_-13.json",
+      "bounds": [
+        -8.9925413,
+        39.5369284,
+        -8.9915165,
+        39.5373833
+      ],
+      "center": [
+        -8.9920289,
+        39.5371559
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-12_-14",
+      "url": "/city-data/alcobaca/chunks/c_-12_-14.json",
+      "bounds": [
+        -8.9924021,
+        39.5364761,
+        -8.9915359,
+        39.5366822
+      ],
+      "center": [
+        -8.991969,
+        39.5365792
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-12_-16",
+      "url": "/city-data/alcobaca/chunks/c_-12_-16.json",
+      "bounds": [
+        -8.9920235,
+        39.5350966,
+        -8.9920235,
+        39.5350966
+      ],
+      "center": [
+        -8.9920235,
+        39.5350966
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-12_0",
+      "url": "/city-data/alcobaca/chunks/c_-12_0.json",
+      "bounds": [
+        -8.9919275,
+        39.5488031,
+        -8.9915979,
+        39.5493223
+      ],
+      "center": [
+        -8.9917627,
+        39.5490627
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-12_1",
+      "url": "/city-data/alcobaca/chunks/c_-12_1.json",
+      "bounds": [
+        -8.9924813,
+        39.549845,
+        -8.9924813,
+        39.549845
+      ],
+      "center": [
+        -8.9924813,
+        39.549845
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-12_4",
+      "url": "/city-data/alcobaca/chunks/c_-12_4.json",
+      "bounds": [
+        -8.9925705,
+        39.5521952,
+        -8.991937,
+        39.5530632
+      ],
+      "center": [
+        -8.9922537,
+        39.5526292
+      ],
+      "buildingCount": 10,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-12_5",
+      "url": "/city-data/alcobaca/chunks/c_-12_5.json",
+      "bounds": [
+        -8.9925644,
+        39.5533297,
+        -8.9925068,
+        39.5539305
+      ],
+      "center": [
+        -8.9925356,
+        39.5536301
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-12_6",
+      "url": "/city-data/alcobaca/chunks/c_-12_6.json",
+      "bounds": [
+        -8.9925966,
+        39.5541137,
+        -8.9915913,
+        39.5548492
+      ],
+      "center": [
+        -8.992094,
+        39.5544814
+      ],
+      "buildingCount": 9,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-12_7",
+      "url": "/city-data/alcobaca/chunks/c_-12_7.json",
+      "bounds": [
+        -8.9923136,
+        39.5549292,
+        -8.9918021,
+        39.5551462
+      ],
+      "center": [
+        -8.9920578,
+        39.5550377
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-13_-13",
+      "url": "/city-data/alcobaca/chunks/c_-13_-13.json",
+      "bounds": [
+        -8.9926181,
+        39.5371071,
+        -8.9926181,
+        39.5371071
+      ],
+      "center": [
+        -8.9926181,
+        39.5371071
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-13_-14",
+      "url": "/city-data/alcobaca/chunks/c_-13_-14.json",
+      "bounds": [
+        -8.9928313,
+        39.5366136,
+        -8.9928313,
+        39.5366136
+      ],
+      "center": [
+        -8.9928313,
+        39.5366136
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-13_0",
+      "url": "/city-data/alcobaca/chunks/c_-13_0.json",
+      "bounds": [
+        -8.9936424,
+        39.5492525,
+        -8.9927973,
+        39.549389
+      ],
+      "center": [
+        -8.9932198,
+        39.5493207
+      ],
+      "buildingCount": 0,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-13_1",
+      "url": "/city-data/alcobaca/chunks/c_-13_1.json",
+      "bounds": [
+        -8.9930197,
+        39.5496222,
+        -8.992632,
+        39.5498179
+      ],
+      "center": [
+        -8.9928258,
+        39.5497201
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-13_4",
+      "url": "/city-data/alcobaca/chunks/c_-13_4.json",
+      "bounds": [
+        -8.9937345,
+        39.5524698,
+        -8.9926095,
+        39.5530544
+      ],
+      "center": [
+        -8.993172,
+        39.5527621
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-13_5",
+      "url": "/city-data/alcobaca/chunks/c_-13_5.json",
+      "bounds": [
+        -8.9935879,
+        39.5531889,
+        -8.9928057,
+        39.5538936
+      ],
+      "center": [
+        -8.9931968,
+        39.5535413
+      ],
+      "buildingCount": 10,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-13_6",
+      "url": "/city-data/alcobaca/chunks/c_-13_6.json",
+      "bounds": [
+        -8.993769,
+        39.5539932,
+        -8.9926151,
+        39.5548638
+      ],
+      "center": [
+        -8.9931921,
+        39.5544285
+      ],
+      "buildingCount": 11,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-13_7",
+      "url": "/city-data/alcobaca/chunks/c_-13_7.json",
+      "bounds": [
+        -8.9936889,
+        39.5549172,
+        -8.9927923,
+        39.5555957
+      ],
+      "center": [
+        -8.9932406,
+        39.5552565
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-14_-1",
+      "url": "/city-data/alcobaca/chunks/c_-14_-1.json",
+      "bounds": [
+        -8.9945263,
+        39.5477073,
+        -8.9945263,
+        39.5477073
+      ],
+      "center": [
+        -8.9945263,
+        39.5477073
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-14_-9",
+      "url": "/city-data/alcobaca/chunks/c_-14_-9.json",
+      "bounds": [
+        -8.9948899,
+        39.5409529,
+        -8.9948899,
+        39.5409529
+      ],
+      "center": [
+        -8.9948899,
+        39.5409529
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-14_2",
+      "url": "/city-data/alcobaca/chunks/c_-14_2.json",
+      "bounds": [
+        -8.9944105,
+        39.550569,
+        -8.9944105,
+        39.550569
+      ],
+      "center": [
+        -8.9944105,
+        39.550569
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-14_4",
+      "url": "/city-data/alcobaca/chunks/c_-14_4.json",
+      "bounds": [
+        -8.9948575,
+        39.5528936,
+        -8.9938328,
+        39.5530741
+      ],
+      "center": [
+        -8.9943452,
+        39.5529839
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-14_5",
+      "url": "/city-data/alcobaca/chunks/c_-14_5.json",
+      "bounds": [
+        -8.9948979,
+        39.5531164,
+        -8.9939152,
+        39.5539715
+      ],
+      "center": [
+        -8.9944066,
+        39.553544
+      ],
+      "buildingCount": 14,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-14_6",
+      "url": "/city-data/alcobaca/chunks/c_-14_6.json",
+      "bounds": [
+        -8.9946852,
+        39.5539841,
+        -8.9937851,
+        39.5548231
+      ],
+      "center": [
+        -8.9942351,
+        39.5544036
+      ],
+      "buildingCount": 12,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-14_7",
+      "url": "/city-data/alcobaca/chunks/c_-14_7.json",
+      "bounds": [
+        -8.9939035,
+        39.5550442,
+        -8.993844,
+        39.555183
+      ],
+      "center": [
+        -8.9938737,
+        39.5551136
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-14_8",
+      "url": "/city-data/alcobaca/chunks/c_-14_8.json",
+      "bounds": [
+        -8.9949132,
+        39.5560226,
+        -8.9944446,
+        39.5566742
+      ],
+      "center": [
+        -8.9946789,
+        39.5563484
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-14_9",
+      "url": "/city-data/alcobaca/chunks/c_-14_9.json",
+      "bounds": [
+        -8.994521,
+        39.5567331,
+        -8.9941197,
+        39.5574443
+      ],
+      "center": [
+        -8.9943204,
+        39.5570887
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-15_-1",
+      "url": "/city-data/alcobaca/chunks/c_-15_-1.json",
+      "bounds": [
+        -8.9949564,
+        39.5481083,
+        -8.9949564,
+        39.5481083
+      ],
+      "center": [
+        -8.9949564,
+        39.5481083
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-15_5",
+      "url": "/city-data/alcobaca/chunks/c_-15_5.json",
+      "bounds": [
+        -8.9950767,
+        39.553511,
+        -8.9950397,
+        39.5539624
+      ],
+      "center": [
+        -8.9950582,
+        39.5537367
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-1_-1",
+      "url": "/city-data/alcobaca/chunks/c_-1_-1.json",
+      "bounds": [
+        -8.9797844,
+        39.5478642,
+        -8.9787001,
+        39.5485792
+      ],
+      "center": [
+        -8.9792422,
+        39.5482217
+      ],
+      "buildingCount": 5,
+      "treeCount": 11
+    },
+    {
+      "chunkId": "c_-1_-13",
+      "url": "/city-data/alcobaca/chunks/c_-1_-13.json",
+      "bounds": [
+        -8.9796379,
+        39.5374567,
+        -8.9796379,
+        39.5374567
+      ],
+      "center": [
+        -8.9796379,
+        39.5374567
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-1_-15",
+      "url": "/city-data/alcobaca/chunks/c_-1_-15.json",
+      "bounds": [
+        -8.9797364,
+        39.5352837,
+        -8.9795172,
+        39.5354675
+      ],
+      "center": [
+        -8.9796268,
+        39.5353756
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-1_-16",
+      "url": "/city-data/alcobaca/chunks/c_-1_-16.json",
+      "bounds": [
+        -8.9796441,
+        39.5350586,
+        -8.9796441,
+        39.5350586
+      ],
+      "center": [
+        -8.9796441,
+        39.5350586
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-1_-2",
+      "url": "/city-data/alcobaca/chunks/c_-1_-2.json",
+      "bounds": [
+        -8.9797893,
+        39.546875,
+        -8.9791296,
+        39.5472769
+      ],
+      "center": [
+        -8.9794595,
+        39.5470759
+      ],
+      "buildingCount": 2,
+      "treeCount": 2
+    },
+    {
+      "chunkId": "c_-1_-3",
+      "url": "/city-data/alcobaca/chunks/c_-1_-3.json",
+      "bounds": [
+        -8.9795779,
+        39.546375,
+        -8.9788441,
+        39.5467449
+      ],
+      "center": [
+        -8.979211,
+        39.54656
+      ],
+      "buildingCount": 0,
+      "treeCount": 8
+    },
+    {
+      "chunkId": "c_-1_-4",
+      "url": "/city-data/alcobaca/chunks/c_-1_-4.json",
+      "bounds": [
+        -8.9793123,
+        39.5451077,
+        -8.9788927,
+        39.5453994
+      ],
+      "center": [
+        -8.9791025,
+        39.5452535
+      ],
+      "buildingCount": 1,
+      "treeCount": 4
+    },
+    {
+      "chunkId": "c_-1_-5",
+      "url": "/city-data/alcobaca/chunks/c_-1_-5.json",
+      "bounds": [
+        -8.9797724,
+        39.5442432,
+        -8.9787342,
+        39.5449601
+      ],
+      "center": [
+        -8.9792533,
+        39.5446016
+      ],
+      "buildingCount": 8,
+      "treeCount": 4
+    },
+    {
+      "chunkId": "c_-1_-6",
+      "url": "/city-data/alcobaca/chunks/c_-1_-6.json",
+      "bounds": [
+        -8.97974,
+        39.5439229,
+        -8.9791285,
+        39.5440173
+      ],
+      "center": [
+        -8.9794343,
+        39.5439701
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-1_-7",
+      "url": "/city-data/alcobaca/chunks/c_-1_-7.json",
+      "bounds": [
+        -8.9788521,
+        39.542602,
+        -8.9788521,
+        39.542602
+      ],
+      "center": [
+        -8.9788521,
+        39.542602
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-1_0",
+      "url": "/city-data/alcobaca/chunks/c_-1_0.json",
+      "bounds": [
+        -8.9796803,
+        39.5486003,
+        -8.9786623,
+        39.5494652
+      ],
+      "center": [
+        -8.9791713,
+        39.5490327
+      ],
+      "buildingCount": 10,
+      "treeCount": 4
+    },
+    {
+      "chunkId": "c_-1_1",
+      "url": "/city-data/alcobaca/chunks/c_-1_1.json",
+      "bounds": [
+        -8.9797604,
+        39.5494935,
+        -8.9786389,
+        39.5503649
+      ],
+      "center": [
+        -8.9791996,
+        39.5499292
+      ],
+      "buildingCount": 30,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-1_10",
+      "url": "/city-data/alcobaca/chunks/c_-1_10.json",
+      "bounds": [
+        -8.9792773,
+        39.55819,
+        -8.9786414,
+        39.5584127
+      ],
+      "center": [
+        -8.9789594,
+        39.5583014
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-1_17",
+      "url": "/city-data/alcobaca/chunks/c_-1_17.json",
+      "bounds": [
+        -8.9796281,
+        39.5643629,
+        -8.9786525,
+        39.5647532
+      ],
+      "center": [
+        -8.9791403,
+        39.5645581
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-1_18",
+      "url": "/city-data/alcobaca/chunks/c_-1_18.json",
+      "bounds": [
+        -8.9795137,
+        39.5648548,
+        -8.9787674,
+        39.5650219
+      ],
+      "center": [
+        -8.9791406,
+        39.5649383
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-1_2",
+      "url": "/city-data/alcobaca/chunks/c_-1_2.json",
+      "bounds": [
+        -8.9797769,
+        39.5504051,
+        -8.9786745,
+        39.5511498
+      ],
+      "center": [
+        -8.9792257,
+        39.5507774
+      ],
+      "buildingCount": 8,
+      "treeCount": 3
+    },
+    {
+      "chunkId": "c_-1_3",
+      "url": "/city-data/alcobaca/chunks/c_-1_3.json",
+      "bounds": [
+        -8.9797494,
+        39.5513544,
+        -8.9787275,
+        39.5520898
+      ],
+      "center": [
+        -8.9792385,
+        39.5517221
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-1_4",
+      "url": "/city-data/alcobaca/chunks/c_-1_4.json",
+      "bounds": [
+        -8.9790461,
+        39.5523785,
+        -8.9787116,
+        39.5529114
+      ],
+      "center": [
+        -8.9788789,
+        39.552645
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-1_5",
+      "url": "/city-data/alcobaca/chunks/c_-1_5.json",
+      "bounds": [
+        -8.9788947,
+        39.5538218,
+        -8.9788947,
+        39.5538218
+      ],
+      "center": [
+        -8.9788947,
+        39.5538218
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-1_6",
+      "url": "/city-data/alcobaca/chunks/c_-1_6.json",
+      "bounds": [
+        -8.9795777,
+        39.5540603,
+        -8.9788187,
+        39.5547513
+      ],
+      "center": [
+        -8.9791982,
+        39.5544058
+      ],
+      "buildingCount": 8,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-1_7",
+      "url": "/city-data/alcobaca/chunks/c_-1_7.json",
+      "bounds": [
+        -8.9793842,
+        39.5548829,
+        -8.9791986,
+        39.5555729
+      ],
+      "center": [
+        -8.9792914,
+        39.5552279
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_-11",
+      "url": "/city-data/alcobaca/chunks/c_-2_-11.json",
+      "bounds": [
+        -8.9807412,
+        39.5388142,
+        -8.9798461,
+        39.5392001
+      ],
+      "center": [
+        -8.9802937,
+        39.5390072
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_-12",
+      "url": "/city-data/alcobaca/chunks/c_-2_-12.json",
+      "bounds": [
+        -8.9807028,
+        39.5379318,
+        -8.9799327,
+        39.5385981
+      ],
+      "center": [
+        -8.9803178,
+        39.5382649
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_-13",
+      "url": "/city-data/alcobaca/chunks/c_-2_-13.json",
+      "bounds": [
+        -8.9808757,
+        39.5370255,
+        -8.9798748,
+        39.5377613
+      ],
+      "center": [
+        -8.9803752,
+        39.5373934
+      ],
+      "buildingCount": 9,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_-15",
+      "url": "/city-data/alcobaca/chunks/c_-2_-15.json",
+      "bounds": [
+        -8.9801664,
+        39.5352293,
+        -8.9800832,
+        39.5352771
+      ],
+      "center": [
+        -8.9801248,
+        39.5352532
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_-2",
+      "url": "/city-data/alcobaca/chunks/c_-2_-2.json",
+      "bounds": [
+        -8.9809242,
+        39.5468223,
+        -8.9800205,
+        39.5476808
+      ],
+      "center": [
+        -8.9804723,
+        39.5472515
+      ],
+      "buildingCount": 7,
+      "treeCount": 3
+    },
+    {
+      "chunkId": "c_-2_-3",
+      "url": "/city-data/alcobaca/chunks/c_-2_-3.json",
+      "bounds": [
+        -8.9801212,
+        39.5459361,
+        -8.9797934,
+        39.5466451
+      ],
+      "center": [
+        -8.9799573,
+        39.5462906
+      ],
+      "buildingCount": 3,
+      "treeCount": 5
+    },
+    {
+      "chunkId": "c_-2_-4",
+      "url": "/city-data/alcobaca/chunks/c_-2_-4.json",
+      "bounds": [
+        -8.9809545,
+        39.5451178,
+        -8.9798801,
+        39.5456684
+      ],
+      "center": [
+        -8.9804173,
+        39.5453931
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_-5",
+      "url": "/city-data/alcobaca/chunks/c_-2_-5.json",
+      "bounds": [
+        -8.9802814,
+        39.5445368,
+        -8.9798815,
+        39.5447964
+      ],
+      "center": [
+        -8.9800815,
+        39.5446666
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_-6",
+      "url": "/city-data/alcobaca/chunks/c_-2_-6.json",
+      "bounds": [
+        -8.9809228,
+        39.5433185,
+        -8.980245,
+        39.5439477
+      ],
+      "center": [
+        -8.9805839,
+        39.5436331
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_-7",
+      "url": "/city-data/alcobaca/chunks/c_-2_-7.json",
+      "bounds": [
+        -8.9809024,
+        39.5424328,
+        -8.9801706,
+        39.5427898
+      ],
+      "center": [
+        -8.9805365,
+        39.5426113
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_0",
+      "url": "/city-data/alcobaca/chunks/c_-2_0.json",
+      "bounds": [
+        -8.980952,
+        39.548597,
+        -8.9798408,
+        39.5494827
+      ],
+      "center": [
+        -8.9803964,
+        39.5490398
+      ],
+      "buildingCount": 22,
+      "treeCount": 8
+    },
+    {
+      "chunkId": "c_-2_1",
+      "url": "/city-data/alcobaca/chunks/c_-2_1.json",
+      "bounds": [
+        -8.9808796,
+        39.549556,
+        -8.9798003,
+        39.5503764
+      ],
+      "center": [
+        -8.98034,
+        39.5499662
+      ],
+      "buildingCount": 21,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_11",
+      "url": "/city-data/alcobaca/chunks/c_-2_11.json",
+      "bounds": [
+        -8.9809554,
+        39.5586505,
+        -8.9809554,
+        39.5586505
+      ],
+      "center": [
+        -8.9809554,
+        39.5586505
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_13",
+      "url": "/city-data/alcobaca/chunks/c_-2_13.json",
+      "bounds": [
+        -8.9802072,
+        39.5605405,
+        -8.979985,
+        39.5606018
+      ],
+      "center": [
+        -8.9800961,
+        39.5605712
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_14",
+      "url": "/city-data/alcobaca/chunks/c_-2_14.json",
+      "bounds": [
+        -8.9803536,
+        39.561227,
+        -8.9799371,
+        39.5612997
+      ],
+      "center": [
+        -8.9801454,
+        39.5612634
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_15",
+      "url": "/city-data/alcobaca/chunks/c_-2_15.json",
+      "bounds": [
+        -8.9805139,
+        39.5622853,
+        -8.9803133,
+        39.562382
+      ],
+      "center": [
+        -8.9804136,
+        39.5623336
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_16",
+      "url": "/city-data/alcobaca/chunks/c_-2_16.json",
+      "bounds": [
+        -8.9803339,
+        39.5630137,
+        -8.9798368,
+        39.5637764
+      ],
+      "center": [
+        -8.9800853,
+        39.563395
+      ],
+      "buildingCount": 8,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_17",
+      "url": "/city-data/alcobaca/chunks/c_-2_17.json",
+      "bounds": [
+        -8.9808816,
+        39.5638998,
+        -8.9803305,
+        39.5647231
+      ],
+      "center": [
+        -8.9806061,
+        39.5643115
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_2",
+      "url": "/city-data/alcobaca/chunks/c_-2_2.json",
+      "bounds": [
+        -8.9808887,
+        39.5504307,
+        -8.9799747,
+        39.5511487
+      ],
+      "center": [
+        -8.9804317,
+        39.5507897
+      ],
+      "buildingCount": 10,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_3",
+      "url": "/city-data/alcobaca/chunks/c_-2_3.json",
+      "bounds": [
+        -8.9807208,
+        39.5514243,
+        -8.9798011,
+        39.552091
+      ],
+      "center": [
+        -8.9802609,
+        39.5517576
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_4",
+      "url": "/city-data/alcobaca/chunks/c_-2_4.json",
+      "bounds": [
+        -8.9809208,
+        39.5522318,
+        -8.9798943,
+        39.5529405
+      ],
+      "center": [
+        -8.9804075,
+        39.5525861
+      ],
+      "buildingCount": 11,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_7",
+      "url": "/city-data/alcobaca/chunks/c_-2_7.json",
+      "bounds": [
+        -8.9800755,
+        39.555684,
+        -8.9800755,
+        39.555684
+      ],
+      "center": [
+        -8.9800755,
+        39.555684
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-2_8",
+      "url": "/city-data/alcobaca/chunks/c_-2_8.json",
+      "bounds": [
+        -8.9799888,
+        39.555781,
+        -8.9799888,
+        39.555781
+      ],
+      "center": [
+        -8.9799888,
+        39.555781
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_-1",
+      "url": "/city-data/alcobaca/chunks/c_-3_-1.json",
+      "bounds": [
+        -8.9820044,
+        39.5477312,
+        -8.9809669,
+        39.5485345
+      ],
+      "center": [
+        -8.9814856,
+        39.5481329
+      ],
+      "buildingCount": 13,
+      "treeCount": 12
+    },
+    {
+      "chunkId": "c_-3_-10",
+      "url": "/city-data/alcobaca/chunks/c_-3_-10.json",
+      "bounds": [
+        -8.981167,
+        39.54014,
+        -8.9811111,
+        39.5404713
+      ],
+      "center": [
+        -8.981139,
+        39.5403057
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_-11",
+      "url": "/city-data/alcobaca/chunks/c_-3_-11.json",
+      "bounds": [
+        -8.9820681,
+        39.5387405,
+        -8.9809889,
+        39.5392474
+      ],
+      "center": [
+        -8.9815285,
+        39.538994
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_-12",
+      "url": "/city-data/alcobaca/chunks/c_-3_-12.json",
+      "bounds": [
+        -8.9820608,
+        39.5382725,
+        -8.9811602,
+        39.5386558
+      ],
+      "center": [
+        -8.9816105,
+        39.5384641
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_-13",
+      "url": "/city-data/alcobaca/chunks/c_-3_-13.json",
+      "bounds": [
+        -8.9820253,
+        39.5369784,
+        -8.9820253,
+        39.5369784
+      ],
+      "center": [
+        -8.9820253,
+        39.5369784
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_-14",
+      "url": "/city-data/alcobaca/chunks/c_-3_-14.json",
+      "bounds": [
+        -8.9819227,
+        39.5360298,
+        -8.9812185,
+        39.5365547
+      ],
+      "center": [
+        -8.9815706,
+        39.5362923
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_-15",
+      "url": "/city-data/alcobaca/chunks/c_-3_-15.json",
+      "bounds": [
+        -8.9815276,
+        39.5359289,
+        -8.9815276,
+        39.5359289
+      ],
+      "center": [
+        -8.9815276,
+        39.5359289
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_-2",
+      "url": "/city-data/alcobaca/chunks/c_-3_-2.json",
+      "bounds": [
+        -8.9820772,
+        39.5469213,
+        -8.9809986,
+        39.5476698
+      ],
+      "center": [
+        -8.9815379,
+        39.5472956
+      ],
+      "buildingCount": 14,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_-3",
+      "url": "/city-data/alcobaca/chunks/c_-3_-3.json",
+      "bounds": [
+        -8.9816994,
+        39.5462814,
+        -8.9816994,
+        39.5462814
+      ],
+      "center": [
+        -8.9816994,
+        39.5462814
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_-4",
+      "url": "/city-data/alcobaca/chunks/c_-3_-4.json",
+      "bounds": [
+        -8.9817762,
+        39.5450413,
+        -8.9813772,
+        39.545636
+      ],
+      "center": [
+        -8.9815767,
+        39.5453387
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_-5",
+      "url": "/city-data/alcobaca/chunks/c_-3_-5.json",
+      "bounds": [
+        -8.9818105,
+        39.5442339,
+        -8.9811346,
+        39.5448767
+      ],
+      "center": [
+        -8.9814725,
+        39.5445553
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_-6",
+      "url": "/city-data/alcobaca/chunks/c_-3_-6.json",
+      "bounds": [
+        -8.9818232,
+        39.5432925,
+        -8.9809728,
+        39.5440553
+      ],
+      "center": [
+        -8.981398,
+        39.5436739
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_-7",
+      "url": "/city-data/alcobaca/chunks/c_-3_-7.json",
+      "bounds": [
+        -8.9817342,
+        39.5429577,
+        -8.9813808,
+        39.5430555
+      ],
+      "center": [
+        -8.9815575,
+        39.5430066
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_-8",
+      "url": "/city-data/alcobaca/chunks/c_-3_-8.json",
+      "bounds": [
+        -8.9820211,
+        39.5415033,
+        -8.9812246,
+        39.5422597
+      ],
+      "center": [
+        -8.9816229,
+        39.5418815
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_-9",
+      "url": "/city-data/alcobaca/chunks/c_-3_-9.json",
+      "bounds": [
+        -8.9819251,
+        39.5405137,
+        -8.9810198,
+        39.540943
+      ],
+      "center": [
+        -8.9814725,
+        39.5407283
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_0",
+      "url": "/city-data/alcobaca/chunks/c_-3_0.json",
+      "bounds": [
+        -8.9821219,
+        39.5486183,
+        -8.9809739,
+        39.5494822
+      ],
+      "center": [
+        -8.9815479,
+        39.5490503
+      ],
+      "buildingCount": 26,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_1",
+      "url": "/city-data/alcobaca/chunks/c_-3_1.json",
+      "bounds": [
+        -8.9821055,
+        39.5495015,
+        -8.9809813,
+        39.5502309
+      ],
+      "center": [
+        -8.9815434,
+        39.5498662
+      ],
+      "buildingCount": 22,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_10",
+      "url": "/city-data/alcobaca/chunks/c_-3_10.json",
+      "bounds": [
+        -8.9818176,
+        39.557833,
+        -8.9817475,
+        39.5579358
+      ],
+      "center": [
+        -8.9817826,
+        39.5578844
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_11",
+      "url": "/city-data/alcobaca/chunks/c_-3_11.json",
+      "bounds": [
+        -8.9820092,
+        39.5593555,
+        -8.9820092,
+        39.5593555
+      ],
+      "center": [
+        -8.9820092,
+        39.5593555
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_12",
+      "url": "/city-data/alcobaca/chunks/c_-3_12.json",
+      "bounds": [
+        -8.9819365,
+        39.5595012,
+        -8.9819365,
+        39.5595012
+      ],
+      "center": [
+        -8.9819365,
+        39.5595012
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_17",
+      "url": "/city-data/alcobaca/chunks/c_-3_17.json",
+      "bounds": [
+        -8.9809636,
+        39.5647535,
+        -8.9809636,
+        39.5647535
+      ],
+      "center": [
+        -8.9809636,
+        39.5647535
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_2",
+      "url": "/city-data/alcobaca/chunks/c_-3_2.json",
+      "bounds": [
+        -8.9820545,
+        39.5503987,
+        -8.9810527,
+        39.5511715
+      ],
+      "center": [
+        -8.9815536,
+        39.5507851
+      ],
+      "buildingCount": 9,
+      "treeCount": 5
+    },
+    {
+      "chunkId": "c_-3_3",
+      "url": "/city-data/alcobaca/chunks/c_-3_3.json",
+      "bounds": [
+        -8.9810216,
+        39.5518361,
+        -8.9810216,
+        39.5518361
+      ],
+      "center": [
+        -8.9810216,
+        39.5518361
+      ],
+      "buildingCount": 0,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_4",
+      "url": "/city-data/alcobaca/chunks/c_-3_4.json",
+      "bounds": [
+        -8.981578,
+        39.5526485,
+        -8.9809674,
+        39.5530542
+      ],
+      "center": [
+        -8.9812727,
+        39.5528513
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_5",
+      "url": "/city-data/alcobaca/chunks/c_-3_5.json",
+      "bounds": [
+        -8.9818736,
+        39.5531062,
+        -8.9810847,
+        39.5539051
+      ],
+      "center": [
+        -8.9814792,
+        39.5535057
+      ],
+      "buildingCount": 11,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_6",
+      "url": "/city-data/alcobaca/chunks/c_-3_6.json",
+      "bounds": [
+        -8.9820761,
+        39.5541505,
+        -8.9809943,
+        39.5548606
+      ],
+      "center": [
+        -8.9815352,
+        39.5545056
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_7",
+      "url": "/city-data/alcobaca/chunks/c_-3_7.json",
+      "bounds": [
+        -8.9821158,
+        39.5554546,
+        -8.9810699,
+        39.5557507
+      ],
+      "center": [
+        -8.9815929,
+        39.5556026
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_8",
+      "url": "/city-data/alcobaca/chunks/c_-3_8.json",
+      "bounds": [
+        -8.9820906,
+        39.5558165,
+        -8.9814555,
+        39.5566275
+      ],
+      "center": [
+        -8.981773,
+        39.556222
+      ],
+      "buildingCount": 10,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-3_9",
+      "url": "/city-data/alcobaca/chunks/c_-3_9.json",
+      "bounds": [
+        -8.981523,
+        39.5569523,
+        -8.9814606,
+        39.5571756
+      ],
+      "center": [
+        -8.9814918,
+        39.5570639
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_-1",
+      "url": "/city-data/alcobaca/chunks/c_-4_-1.json",
+      "bounds": [
+        -8.9832505,
+        39.5477357,
+        -8.982184,
+        39.5485705
+      ],
+      "center": [
+        -8.9827173,
+        39.5481531
+      ],
+      "buildingCount": 17,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_-10",
+      "url": "/city-data/alcobaca/chunks/c_-4_-10.json",
+      "bounds": [
+        -8.9829129,
+        39.5397644,
+        -8.9827859,
+        39.5399681
+      ],
+      "center": [
+        -8.9828494,
+        39.5398663
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_-11",
+      "url": "/city-data/alcobaca/chunks/c_-4_-11.json",
+      "bounds": [
+        -8.9828172,
+        39.5390129,
+        -8.9822888,
+        39.5395791
+      ],
+      "center": [
+        -8.982553,
+        39.539296
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_-12",
+      "url": "/city-data/alcobaca/chunks/c_-4_-12.json",
+      "bounds": [
+        -8.9831873,
+        39.5380154,
+        -8.9821906,
+        39.5384901
+      ],
+      "center": [
+        -8.982689,
+        39.5382527
+      ],
+      "buildingCount": 9,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_-13",
+      "url": "/city-data/alcobaca/chunks/c_-4_-13.json",
+      "bounds": [
+        -8.9824636,
+        39.537016,
+        -8.9821944,
+        39.5376847
+      ],
+      "center": [
+        -8.982329,
+        39.5373503
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_-14",
+      "url": "/city-data/alcobaca/chunks/c_-4_-14.json",
+      "bounds": [
+        -8.9829347,
+        39.5366587,
+        -8.9826965,
+        39.5367662
+      ],
+      "center": [
+        -8.9828156,
+        39.5367124
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_-15",
+      "url": "/city-data/alcobaca/chunks/c_-4_-15.json",
+      "bounds": [
+        -8.9826979,
+        39.5351607,
+        -8.9823555,
+        39.535603
+      ],
+      "center": [
+        -8.9825267,
+        39.5353819
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_-16",
+      "url": "/city-data/alcobaca/chunks/c_-4_-16.json",
+      "bounds": [
+        -8.9823712,
+        39.5350407,
+        -8.9822985,
+        39.5351059
+      ],
+      "center": [
+        -8.9823349,
+        39.5350733
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_-2",
+      "url": "/city-data/alcobaca/chunks/c_-4_-2.json",
+      "bounds": [
+        -8.9832544,
+        39.5468167,
+        -8.9821236,
+        39.5476856
+      ],
+      "center": [
+        -8.982689,
+        39.5472512
+      ],
+      "buildingCount": 26,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_-3",
+      "url": "/city-data/alcobaca/chunks/c_-4_-3.json",
+      "bounds": [
+        -8.9832233,
+        39.5466296,
+        -8.9829347,
+        39.5467695
+      ],
+      "center": [
+        -8.983079,
+        39.5466995
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_-5",
+      "url": "/city-data/alcobaca/chunks/c_-4_-5.json",
+      "bounds": [
+        -8.9829029,
+        39.5442114,
+        -8.9829029,
+        39.5442114
+      ],
+      "center": [
+        -8.9829029,
+        39.5442114
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_-6",
+      "url": "/city-data/alcobaca/chunks/c_-4_-6.json",
+      "bounds": [
+        -8.9830129,
+        39.5434344,
+        -8.9824605,
+        39.5439914
+      ],
+      "center": [
+        -8.9827367,
+        39.5437129
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_-8",
+      "url": "/city-data/alcobaca/chunks/c_-4_-8.json",
+      "bounds": [
+        -8.9821448,
+        39.5420028,
+        -8.9821448,
+        39.5420028
+      ],
+      "center": [
+        -8.9821448,
+        39.5420028
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_-9",
+      "url": "/city-data/alcobaca/chunks/c_-4_-9.json",
+      "bounds": [
+        -8.9832223,
+        39.5406532,
+        -8.9822767,
+        39.541003
+      ],
+      "center": [
+        -8.9827495,
+        39.5408281
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_0",
+      "url": "/city-data/alcobaca/chunks/c_-4_0.json",
+      "bounds": [
+        -8.9832212,
+        39.5486231,
+        -8.9823266,
+        39.5493558
+      ],
+      "center": [
+        -8.9827739,
+        39.5489895
+      ],
+      "buildingCount": 9,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_1",
+      "url": "/city-data/alcobaca/chunks/c_-4_1.json",
+      "bounds": [
+        -8.9832241,
+        39.5496056,
+        -8.9822115,
+        39.5503601
+      ],
+      "center": [
+        -8.9827178,
+        39.5499828
+      ],
+      "buildingCount": 7,
+      "treeCount": 9
+    },
+    {
+      "chunkId": "c_-4_10",
+      "url": "/city-data/alcobaca/chunks/c_-4_10.json",
+      "bounds": [
+        -8.9831596,
+        39.5580882,
+        -8.9825367,
+        39.5584498
+      ],
+      "center": [
+        -8.9828482,
+        39.558269
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_11",
+      "url": "/city-data/alcobaca/chunks/c_-4_11.json",
+      "bounds": [
+        -8.9828281,
+        39.5588382,
+        -8.982376,
+        39.5593256
+      ],
+      "center": [
+        -8.9826021,
+        39.5590819
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_12",
+      "url": "/city-data/alcobaca/chunks/c_-4_12.json",
+      "bounds": [
+        -8.9827145,
+        39.5594772,
+        -8.982127,
+        39.5600403
+      ],
+      "center": [
+        -8.9824207,
+        39.5597588
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_13",
+      "url": "/city-data/alcobaca/chunks/c_-4_13.json",
+      "bounds": [
+        -8.9825403,
+        39.5608858,
+        -8.9825403,
+        39.5608858
+      ],
+      "center": [
+        -8.9825403,
+        39.5608858
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_15",
+      "url": "/city-data/alcobaca/chunks/c_-4_15.json",
+      "bounds": [
+        -8.9828458,
+        39.5623396,
+        -8.9825064,
+        39.5627459
+      ],
+      "center": [
+        -8.9826761,
+        39.5625428
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_16",
+      "url": "/city-data/alcobaca/chunks/c_-4_16.json",
+      "bounds": [
+        -8.9831869,
+        39.5630533,
+        -8.9831869,
+        39.5630533
+      ],
+      "center": [
+        -8.9831869,
+        39.5630533
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_18",
+      "url": "/city-data/alcobaca/chunks/c_-4_18.json",
+      "bounds": [
+        -8.9829152,
+        39.5648501,
+        -8.9829152,
+        39.5648501
+      ],
+      "center": [
+        -8.9829152,
+        39.5648501
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_2",
+      "url": "/city-data/alcobaca/chunks/c_-4_2.json",
+      "bounds": [
+        -8.9829026,
+        39.5507757,
+        -8.9821528,
+        39.5512163
+      ],
+      "center": [
+        -8.9825277,
+        39.550996
+      ],
+      "buildingCount": 14,
+      "treeCount": 1
+    },
+    {
+      "chunkId": "c_-4_6",
+      "url": "/city-data/alcobaca/chunks/c_-4_6.json",
+      "bounds": [
+        -8.9832009,
+        39.5540184,
+        -8.9823408,
+        39.5544215
+      ],
+      "center": [
+        -8.9827708,
+        39.5542199
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_7",
+      "url": "/city-data/alcobaca/chunks/c_-4_7.json",
+      "bounds": [
+        -8.9822385,
+        39.5554605,
+        -8.9821397,
+        39.5557046
+      ],
+      "center": [
+        -8.9821891,
+        39.5555825
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-4_8",
+      "url": "/city-data/alcobaca/chunks/c_-4_8.json",
+      "bounds": [
+        -8.9824374,
+        39.556212,
+        -8.9824374,
+        39.556212
+      ],
+      "center": [
+        -8.9824374,
+        39.556212
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-5_-1",
+      "url": "/city-data/alcobaca/chunks/c_-5_-1.json",
+      "bounds": [
+        -8.9843743,
+        39.5479005,
+        -8.9833615,
+        39.548481
+      ],
+      "center": [
+        -8.9838679,
+        39.5481908
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-5_-11",
+      "url": "/city-data/alcobaca/chunks/c_-5_-11.json",
+      "bounds": [
+        -8.9842102,
+        39.5394113,
+        -8.9835814,
+        39.5395671
+      ],
+      "center": [
+        -8.9838958,
+        39.5394892
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-5_-12",
+      "url": "/city-data/alcobaca/chunks/c_-5_-12.json",
+      "bounds": [
+        -8.9837808,
+        39.5380913,
+        -8.9837808,
+        39.5380913
+      ],
+      "center": [
+        -8.9837808,
+        39.5380913
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-5_-2",
+      "url": "/city-data/alcobaca/chunks/c_-5_-2.json",
+      "bounds": [
+        -8.9843936,
+        39.5468099,
+        -8.9833173,
+        39.5476942
+      ],
+      "center": [
+        -8.9838555,
+        39.547252
+      ],
+      "buildingCount": 14,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-5_-3",
+      "url": "/city-data/alcobaca/chunks/c_-5_-3.json",
+      "bounds": [
+        -8.9839523,
+        39.5464928,
+        -8.983309,
+        39.5467705
+      ],
+      "center": [
+        -8.9836307,
+        39.5466317
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-5_-8",
+      "url": "/city-data/alcobaca/chunks/c_-5_-8.json",
+      "bounds": [
+        -8.9837125,
+        39.5415169,
+        -8.9836005,
+        39.5415899
+      ],
+      "center": [
+        -8.9836565,
+        39.5415534
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-5_0",
+      "url": "/city-data/alcobaca/chunks/c_-5_0.json",
+      "bounds": [
+        -8.9841009,
+        39.548653,
+        -8.9832891,
+        39.5491619
+      ],
+      "center": [
+        -8.983695,
+        39.5489075
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-5_1",
+      "url": "/city-data/alcobaca/chunks/c_-5_1.json",
+      "bounds": [
+        -8.9844203,
+        39.5495029,
+        -8.9832908,
+        39.5503905
+      ],
+      "center": [
+        -8.9838556,
+        39.5499467
+      ],
+      "buildingCount": 14,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-5_11",
+      "url": "/city-data/alcobaca/chunks/c_-5_11.json",
+      "bounds": [
+        -8.9839744,
+        39.5588585,
+        -8.9838237,
+        39.5590286
+      ],
+      "center": [
+        -8.983899,
+        39.5589435
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-5_17",
+      "url": "/city-data/alcobaca/chunks/c_-5_17.json",
+      "bounds": [
+        -8.984011,
+        39.5646984,
+        -8.984011,
+        39.5646984
+      ],
+      "center": [
+        -8.984011,
+        39.5646984
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-5_18",
+      "url": "/city-data/alcobaca/chunks/c_-5_18.json",
+      "bounds": [
+        -8.9842775,
+        39.5649651,
+        -8.9842775,
+        39.5649651
+      ],
+      "center": [
+        -8.9842775,
+        39.5649651
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-5_2",
+      "url": "/city-data/alcobaca/chunks/c_-5_2.json",
+      "bounds": [
+        -8.9843935,
+        39.5504606,
+        -8.983308,
+        39.5512359
+      ],
+      "center": [
+        -8.9838507,
+        39.5508483
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-5_3",
+      "url": "/city-data/alcobaca/chunks/c_-5_3.json",
+      "bounds": [
+        -8.9833979,
+        39.5513019,
+        -8.9833979,
+        39.5513019
+      ],
+      "center": [
+        -8.9833979,
+        39.5513019
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-5_7",
+      "url": "/city-data/alcobaca/chunks/c_-5_7.json",
+      "bounds": [
+        -8.9838048,
+        39.5551974,
+        -8.9838048,
+        39.5551974
+      ],
+      "center": [
+        -8.9838048,
+        39.5551974
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-6_-1",
+      "url": "/city-data/alcobaca/chunks/c_-6_-1.json",
+      "bounds": [
+        -8.9852425,
+        39.5477002,
+        -8.9845067,
+        39.5485135
+      ],
+      "center": [
+        -8.9848746,
+        39.5481068
+      ],
+      "buildingCount": 8,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-6_-10",
+      "url": "/city-data/alcobaca/chunks/c_-6_-10.json",
+      "bounds": [
+        -8.9850968,
+        39.5400237,
+        -8.9850968,
+        39.5400237
+      ],
+      "center": [
+        -8.9850968,
+        39.5400237
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-6_-15",
+      "url": "/city-data/alcobaca/chunks/c_-6_-15.json",
+      "bounds": [
+        -8.9852732,
+        39.5357413,
+        -8.9852193,
+        39.5358814
+      ],
+      "center": [
+        -8.9852462,
+        39.5358114
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-6_-2",
+      "url": "/city-data/alcobaca/chunks/c_-6_-2.json",
+      "bounds": [
+        -8.9854119,
+        39.546971,
+        -8.9846736,
+        39.5475592
+      ],
+      "center": [
+        -8.9850428,
+        39.5472651
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-6_-3",
+      "url": "/city-data/alcobaca/chunks/c_-6_-3.json",
+      "bounds": [
+        -8.9854799,
+        39.5461113,
+        -8.9845619,
+        39.546774
+      ],
+      "center": [
+        -8.9850209,
+        39.5464427
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-6_-4",
+      "url": "/city-data/alcobaca/chunks/c_-6_-4.json",
+      "bounds": [
+        -8.9853942,
+        39.5451155,
+        -8.9846961,
+        39.5456102
+      ],
+      "center": [
+        -8.9850452,
+        39.5453629
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-6_-5",
+      "url": "/city-data/alcobaca/chunks/c_-6_-5.json",
+      "bounds": [
+        -8.9855355,
+        39.5445076,
+        -8.9846096,
+        39.5449939
+      ],
+      "center": [
+        -8.9850725,
+        39.5447508
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-6_0",
+      "url": "/city-data/alcobaca/chunks/c_-6_0.json",
+      "bounds": [
+        -8.9854917,
+        39.5489008,
+        -8.9847125,
+        39.5494528
+      ],
+      "center": [
+        -8.9851021,
+        39.5491768
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-6_1",
+      "url": "/city-data/alcobaca/chunks/c_-6_1.json",
+      "bounds": [
+        -8.9854577,
+        39.5495042,
+        -8.9844674,
+        39.5503499
+      ],
+      "center": [
+        -8.9849625,
+        39.5499271
+      ],
+      "buildingCount": 12,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-6_11",
+      "url": "/city-data/alcobaca/chunks/c_-6_11.json",
+      "bounds": [
+        -8.9848152,
+        39.5590164,
+        -8.9845244,
+        39.559321
+      ],
+      "center": [
+        -8.9846698,
+        39.5591687
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-6_13",
+      "url": "/city-data/alcobaca/chunks/c_-6_13.json",
+      "bounds": [
+        -8.9848383,
+        39.5608886,
+        -8.9847239,
+        39.5611045
+      ],
+      "center": [
+        -8.9847811,
+        39.5609965
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-6_14",
+      "url": "/city-data/alcobaca/chunks/c_-6_14.json",
+      "bounds": [
+        -8.9854572,
+        39.5611886,
+        -8.9847454,
+        39.5619111
+      ],
+      "center": [
+        -8.9851013,
+        39.5615499
+      ],
+      "buildingCount": 11,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-6_15",
+      "url": "/city-data/alcobaca/chunks/c_-6_15.json",
+      "bounds": [
+        -8.9848085,
+        39.5620777,
+        -8.9845774,
+        39.5620812
+      ],
+      "center": [
+        -8.9846929,
+        39.5620794
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-6_2",
+      "url": "/city-data/alcobaca/chunks/c_-6_2.json",
+      "bounds": [
+        -8.9849049,
+        39.550398,
+        -8.9844938,
+        39.5509234
+      ],
+      "center": [
+        -8.9846993,
+        39.5506607
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-6_4",
+      "url": "/city-data/alcobaca/chunks/c_-6_4.json",
+      "bounds": [
+        -8.9849582,
+        39.5522325,
+        -8.9849582,
+        39.5522325
+      ],
+      "center": [
+        -8.9849582,
+        39.5522325
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-6_6",
+      "url": "/city-data/alcobaca/chunks/c_-6_6.json",
+      "bounds": [
+        -8.9844595,
+        39.5539925,
+        -8.9844595,
+        39.5539925
+      ],
+      "center": [
+        -8.9844595,
+        39.5539925
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-6_7",
+      "url": "/city-data/alcobaca/chunks/c_-6_7.json",
+      "bounds": [
+        -8.9851024,
+        39.5554575,
+        -8.9847765,
+        39.555729
+      ],
+      "center": [
+        -8.9849395,
+        39.5555933
+      ],
+      "buildingCount": 0,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-6_8",
+      "url": "/city-data/alcobaca/chunks/c_-6_8.json",
+      "bounds": [
+        -8.9849845,
+        39.5559021,
+        -8.9848703,
+        39.5559192
+      ],
+      "center": [
+        -8.9849274,
+        39.5559107
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-7_-1",
+      "url": "/city-data/alcobaca/chunks/c_-7_-1.json",
+      "bounds": [
+        -8.9856533,
+        39.5477837,
+        -8.9856533,
+        39.5477837
+      ],
+      "center": [
+        -8.9856533,
+        39.5477837
+      ],
+      "buildingCount": 0,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-7_-2",
+      "url": "/city-data/alcobaca/chunks/c_-7_-2.json",
+      "bounds": [
+        -8.9863597,
+        39.5469292,
+        -8.9856212,
+        39.5473953
+      ],
+      "center": [
+        -8.9859904,
+        39.5471622
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-7_-3",
+      "url": "/city-data/alcobaca/chunks/c_-7_-3.json",
+      "bounds": [
+        -8.9867148,
+        39.5460322,
+        -8.9866995,
+        39.5466246
+      ],
+      "center": [
+        -8.9867072,
+        39.5463284
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-7_-4",
+      "url": "/city-data/alcobaca/chunks/c_-7_-4.json",
+      "bounds": [
+        -8.9863455,
+        39.5450898,
+        -8.9860467,
+        39.5453801
+      ],
+      "center": [
+        -8.9861961,
+        39.545235
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-7_-5",
+      "url": "/city-data/alcobaca/chunks/c_-7_-5.json",
+      "bounds": [
+        -8.9867151,
+        39.5442115,
+        -8.9859253,
+        39.544698
+      ],
+      "center": [
+        -8.9863202,
+        39.5444547
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-7_-6",
+      "url": "/city-data/alcobaca/chunks/c_-7_-6.json",
+      "bounds": [
+        -8.98666,
+        39.5433784,
+        -8.9864462,
+        39.5436079
+      ],
+      "center": [
+        -8.9865531,
+        39.5434932
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-7_-7",
+      "url": "/city-data/alcobaca/chunks/c_-7_-7.json",
+      "bounds": [
+        -8.9865641,
+        39.5424794,
+        -8.9863825,
+        39.5432002
+      ],
+      "center": [
+        -8.9864733,
+        39.5428398
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-7_1",
+      "url": "/city-data/alcobaca/chunks/c_-7_1.json",
+      "bounds": [
+        -8.9859809,
+        39.549521,
+        -8.9859809,
+        39.549521
+      ],
+      "center": [
+        -8.9859809,
+        39.549521
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-7_2",
+      "url": "/city-data/alcobaca/chunks/c_-7_2.json",
+      "bounds": [
+        -8.9866885,
+        39.550805,
+        -8.9857662,
+        39.5512832
+      ],
+      "center": [
+        -8.9862274,
+        39.5510441
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-7_7",
+      "url": "/city-data/alcobaca/chunks/c_-7_7.json",
+      "bounds": [
+        -8.9862289,
+        39.5554041,
+        -8.9856967,
+        39.5557008
+      ],
+      "center": [
+        -8.9859628,
+        39.5555524
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-7_8",
+      "url": "/city-data/alcobaca/chunks/c_-7_8.json",
+      "bounds": [
+        -8.9860126,
+        39.555838,
+        -8.9857201,
+        39.5560075
+      ],
+      "center": [
+        -8.9858664,
+        39.5559228
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-7_9",
+      "url": "/city-data/alcobaca/chunks/c_-7_9.json",
+      "bounds": [
+        -8.9867349,
+        39.556783,
+        -8.9864028,
+        39.5569533
+      ],
+      "center": [
+        -8.9865689,
+        39.5568681
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-8_-1",
+      "url": "/city-data/alcobaca/chunks/c_-8_-1.json",
+      "bounds": [
+        -8.9878621,
+        39.5478657,
+        -8.9878621,
+        39.5478657
+      ],
+      "center": [
+        -8.9878621,
+        39.5478657
+      ],
+      "buildingCount": 0,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-8_-13",
+      "url": "/city-data/alcobaca/chunks/c_-8_-13.json",
+      "bounds": [
+        -8.9878147,
+        39.5372305,
+        -8.9876874,
+        39.5373965
+      ],
+      "center": [
+        -8.987751,
+        39.5373135
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-8_-3",
+      "url": "/city-data/alcobaca/chunks/c_-8_-3.json",
+      "bounds": [
+        -8.986996,
+        39.5460438,
+        -8.9868352,
+        39.5465882
+      ],
+      "center": [
+        -8.9869156,
+        39.546316
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-8_-4",
+      "url": "/city-data/alcobaca/chunks/c_-8_-4.json",
+      "bounds": [
+        -8.9874176,
+        39.5458571,
+        -8.9874176,
+        39.5458571
+      ],
+      "center": [
+        -8.9874176,
+        39.5458571
+      ],
+      "buildingCount": 0,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-8_-5",
+      "url": "/city-data/alcobaca/chunks/c_-8_-5.json",
+      "bounds": [
+        -8.9868828,
+        39.5443068,
+        -8.9868828,
+        39.5443068
+      ],
+      "center": [
+        -8.9868828,
+        39.5443068
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-8_-7",
+      "url": "/city-data/alcobaca/chunks/c_-8_-7.json",
+      "bounds": [
+        -8.9878827,
+        39.5423418,
+        -8.9875671,
+        39.5424999
+      ],
+      "center": [
+        -8.9877249,
+        39.5424208
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-8_-8",
+      "url": "/city-data/alcobaca/chunks/c_-8_-8.json",
+      "bounds": [
+        -8.9877744,
+        39.5418015,
+        -8.9870101,
+        39.5422999
+      ],
+      "center": [
+        -8.9873922,
+        39.5420507
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-8_-9",
+      "url": "/city-data/alcobaca/chunks/c_-8_-9.json",
+      "bounds": [
+        -8.9878901,
+        39.5413735,
+        -8.9878901,
+        39.5413735
+      ],
+      "center": [
+        -8.9878901,
+        39.5413735
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-8_15",
+      "url": "/city-data/alcobaca/chunks/c_-8_15.json",
+      "bounds": [
+        -8.9877718,
+        39.5628022,
+        -8.9876806,
+        39.5628152
+      ],
+      "center": [
+        -8.9877262,
+        39.5628087
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-8_2",
+      "url": "/city-data/alcobaca/chunks/c_-8_2.json",
+      "bounds": [
+        -8.9876561,
+        39.5508459,
+        -8.9876561,
+        39.5508459
+      ],
+      "center": [
+        -8.9876561,
+        39.5508459
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-9_-1",
+      "url": "/city-data/alcobaca/chunks/c_-9_-1.json",
+      "bounds": [
+        -8.9881769,
+        39.5477581,
+        -8.9879783,
+        39.5478958
+      ],
+      "center": [
+        -8.9880776,
+        39.547827
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-9_-10",
+      "url": "/city-data/alcobaca/chunks/c_-9_-10.json",
+      "bounds": [
+        -8.9889882,
+        39.5396584,
+        -8.9889882,
+        39.5396584
+      ],
+      "center": [
+        -8.9889882,
+        39.5396584
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-9_-11",
+      "url": "/city-data/alcobaca/chunks/c_-9_-11.json",
+      "bounds": [
+        -8.9889097,
+        39.5387974,
+        -8.9888453,
+        39.5390889
+      ],
+      "center": [
+        -8.9888775,
+        39.5389432
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-9_-12",
+      "url": "/city-data/alcobaca/chunks/c_-9_-12.json",
+      "bounds": [
+        -8.9890394,
+        39.5378693,
+        -8.98807,
+        39.5385093
+      ],
+      "center": [
+        -8.9885547,
+        39.5381893
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-9_-13",
+      "url": "/city-data/alcobaca/chunks/c_-9_-13.json",
+      "bounds": [
+        -8.9891029,
+        39.5372697,
+        -8.9880589,
+        39.5374257
+      ],
+      "center": [
+        -8.9885809,
+        39.5373477
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-9_-15",
+      "url": "/city-data/alcobaca/chunks/c_-9_-15.json",
+      "bounds": [
+        -8.9885732,
+        39.5356066,
+        -8.9885347,
+        39.5356968
+      ],
+      "center": [
+        -8.988554,
+        39.5356517
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-9_-2",
+      "url": "/city-data/alcobaca/chunks/c_-9_-2.json",
+      "bounds": [
+        -8.9885186,
+        39.5470356,
+        -8.9885186,
+        39.5470356
+      ],
+      "center": [
+        -8.9885186,
+        39.5470356
+      ],
+      "buildingCount": 0,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-9_-3",
+      "url": "/city-data/alcobaca/chunks/c_-9_-3.json",
+      "bounds": [
+        -8.9889841,
+        39.546385,
+        -8.9880601,
+        39.5467328
+      ],
+      "center": [
+        -8.9885221,
+        39.5465589
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-9_-4",
+      "url": "/city-data/alcobaca/chunks/c_-9_-4.json",
+      "bounds": [
+        -8.9881105,
+        39.5450883,
+        -8.9881105,
+        39.5450883
+      ],
+      "center": [
+        -8.9881105,
+        39.5450883
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-9_-5",
+      "url": "/city-data/alcobaca/chunks/c_-9_-5.json",
+      "bounds": [
+        -8.9886855,
+        39.5445833,
+        -8.9886855,
+        39.5445833
+      ],
+      "center": [
+        -8.9886855,
+        39.5445833
+      ],
+      "buildingCount": 0,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-9_-8",
+      "url": "/city-data/alcobaca/chunks/c_-9_-8.json",
+      "bounds": [
+        -8.9888879,
+        39.5414818,
+        -8.9880669,
+        39.5419179
+      ],
+      "center": [
+        -8.9884774,
+        39.5416999
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-9_1",
+      "url": "/city-data/alcobaca/chunks/c_-9_1.json",
+      "bounds": [
+        -8.9887656,
+        39.5503652,
+        -8.9887656,
+        39.5503652
+      ],
+      "center": [
+        -8.9887656,
+        39.5503652
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-9_2",
+      "url": "/city-data/alcobaca/chunks/c_-9_2.json",
+      "bounds": [
+        -8.9889835,
+        39.5503975,
+        -8.9881734,
+        39.5511491
+      ],
+      "center": [
+        -8.9885785,
+        39.5507733
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_-9_6",
+      "url": "/city-data/alcobaca/chunks/c_-9_6.json",
+      "bounds": [
+        -8.9889988,
+        39.5540081,
+        -8.9880098,
+        39.554798
+      ],
+      "center": [
+        -8.9885043,
+        39.554403
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_-1",
+      "url": "/city-data/alcobaca/chunks/c_0_-1.json",
+      "bounds": [
+        -8.9785584,
+        39.5478178,
+        -8.9774881,
+        39.5485729
+      ],
+      "center": [
+        -8.9780232,
+        39.5481954
+      ],
+      "buildingCount": 4,
+      "treeCount": 20
+    },
+    {
+      "chunkId": "c_0_-13",
+      "url": "/city-data/alcobaca/chunks/c_0_-13.json",
+      "bounds": [
+        -8.9774636,
+        39.5377609,
+        -8.9774636,
+        39.5377609
+      ],
+      "center": [
+        -8.9774636,
+        39.5377609
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_-2",
+      "url": "/city-data/alcobaca/chunks/c_0_-2.json",
+      "bounds": [
+        -8.9780169,
+        39.5468701,
+        -8.9779023,
+        39.5470095
+      ],
+      "center": [
+        -8.9779596,
+        39.5469398
+      ],
+      "buildingCount": 0,
+      "treeCount": 3
+    },
+    {
+      "chunkId": "c_0_-3",
+      "url": "/city-data/alcobaca/chunks/c_0_-3.json",
+      "bounds": [
+        -8.97823,
+        39.5460757,
+        -8.97823,
+        39.5460757
+      ],
+      "center": [
+        -8.97823,
+        39.5460757
+      ],
+      "buildingCount": 0,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_-4",
+      "url": "/city-data/alcobaca/chunks/c_0_-4.json",
+      "bounds": [
+        -8.9780606,
+        39.545248,
+        -8.9775654,
+        39.5454258
+      ],
+      "center": [
+        -8.977813,
+        39.5453369
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_-6",
+      "url": "/city-data/alcobaca/chunks/c_0_-6.json",
+      "bounds": [
+        -8.977588,
+        39.5435291,
+        -8.977588,
+        39.5435291
+      ],
+      "center": [
+        -8.977588,
+        39.5435291
+      ],
+      "buildingCount": 0,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_-7",
+      "url": "/city-data/alcobaca/chunks/c_0_-7.json",
+      "bounds": [
+        -8.9784822,
+        39.5424496,
+        -8.97758,
+        39.5430654
+      ],
+      "center": [
+        -8.9780311,
+        39.5427575
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_-8",
+      "url": "/city-data/alcobaca/chunks/c_0_-8.json",
+      "bounds": [
+        -8.9781369,
+        39.5421584,
+        -8.9781369,
+        39.5421584
+      ],
+      "center": [
+        -8.9781369,
+        39.5421584
+      ],
+      "buildingCount": 0,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_0",
+      "url": "/city-data/alcobaca/chunks/c_0_0.json",
+      "bounds": [
+        -8.9785309,
+        39.548624,
+        -8.9776412,
+        39.5494452
+      ],
+      "center": [
+        -8.9780861,
+        39.5490346
+      ],
+      "buildingCount": 15,
+      "treeCount": 11
+    },
+    {
+      "chunkId": "c_0_1",
+      "url": "/city-data/alcobaca/chunks/c_0_1.json",
+      "bounds": [
+        -8.9786045,
+        39.549524,
+        -8.9780155,
+        39.5503696
+      ],
+      "center": [
+        -8.97831,
+        39.5499468
+      ],
+      "buildingCount": 10,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_10",
+      "url": "/city-data/alcobaca/chunks/c_0_10.json",
+      "bounds": [
+        -8.9782331,
+        39.5581042,
+        -8.9776109,
+        39.5584304
+      ],
+      "center": [
+        -8.977922,
+        39.5582673
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_11",
+      "url": "/city-data/alcobaca/chunks/c_0_11.json",
+      "bounds": [
+        -8.9782467,
+        39.5585877,
+        -8.977679,
+        39.5591457
+      ],
+      "center": [
+        -8.9779629,
+        39.5588667
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_12",
+      "url": "/city-data/alcobaca/chunks/c_0_12.json",
+      "bounds": [
+        -8.9783703,
+        39.560029,
+        -8.9780366,
+        39.5601501
+      ],
+      "center": [
+        -8.9782034,
+        39.5600896
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_13",
+      "url": "/city-data/alcobaca/chunks/c_0_13.json",
+      "bounds": [
+        -8.9779274,
+        39.5603801,
+        -8.9778401,
+        39.560817
+      ],
+      "center": [
+        -8.9778838,
+        39.5605986
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_14",
+      "url": "/city-data/alcobaca/chunks/c_0_14.json",
+      "bounds": [
+        -8.9786185,
+        39.5618361,
+        -8.9783017,
+        39.5619917
+      ],
+      "center": [
+        -8.9784601,
+        39.5619139
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_16",
+      "url": "/city-data/alcobaca/chunks/c_0_16.json",
+      "bounds": [
+        -8.9776428,
+        39.56363,
+        -8.9775061,
+        39.5636723
+      ],
+      "center": [
+        -8.9775744,
+        39.5636511
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_17",
+      "url": "/city-data/alcobaca/chunks/c_0_17.json",
+      "bounds": [
+        -8.978618,
+        39.5639916,
+        -8.9776175,
+        39.5646472
+      ],
+      "center": [
+        -8.9781177,
+        39.5643194
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_18",
+      "url": "/city-data/alcobaca/chunks/c_0_18.json",
+      "bounds": [
+        -8.9784539,
+        39.5648231,
+        -8.9783534,
+        39.5648314
+      ],
+      "center": [
+        -8.9784037,
+        39.5648273
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_2",
+      "url": "/city-data/alcobaca/chunks/c_0_2.json",
+      "bounds": [
+        -8.9785142,
+        39.5504838,
+        -8.9777088,
+        39.5512464
+      ],
+      "center": [
+        -8.9781115,
+        39.5508651
+      ],
+      "buildingCount": 9,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_3",
+      "url": "/city-data/alcobaca/chunks/c_0_3.json",
+      "bounds": [
+        -8.9785482,
+        39.551314,
+        -8.9782225,
+        39.5517564
+      ],
+      "center": [
+        -8.9783853,
+        39.5515352
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_4",
+      "url": "/city-data/alcobaca/chunks/c_0_4.json",
+      "bounds": [
+        -8.978565,
+        39.5522627,
+        -8.9776404,
+        39.5530003
+      ],
+      "center": [
+        -8.9781027,
+        39.5526315
+      ],
+      "buildingCount": 3,
+      "treeCount": 3
+    },
+    {
+      "chunkId": "c_0_5",
+      "url": "/city-data/alcobaca/chunks/c_0_5.json",
+      "bounds": [
+        -8.9782249,
+        39.5535083,
+        -8.977485,
+        39.5538521
+      ],
+      "center": [
+        -8.977855,
+        39.5536802
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_6",
+      "url": "/city-data/alcobaca/chunks/c_0_6.json",
+      "bounds": [
+        -8.9786244,
+        39.5544301,
+        -8.9775123,
+        39.5548055
+      ],
+      "center": [
+        -8.9780684,
+        39.5546178
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_7",
+      "url": "/city-data/alcobaca/chunks/c_0_7.json",
+      "bounds": [
+        -8.9779947,
+        39.5550049,
+        -8.9779451,
+        39.5552028
+      ],
+      "center": [
+        -8.9779699,
+        39.5551039
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_8",
+      "url": "/city-data/alcobaca/chunks/c_0_8.json",
+      "bounds": [
+        -8.9777142,
+        39.5565799,
+        -8.9777142,
+        39.5565799
+      ],
+      "center": [
+        -8.9777142,
+        39.5565799
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_0_9",
+      "url": "/city-data/alcobaca/chunks/c_0_9.json",
+      "bounds": [
+        -8.9780822,
+        39.5567952,
+        -8.977621,
+        39.5573251
+      ],
+      "center": [
+        -8.9778516,
+        39.5570601
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_-1",
+      "url": "/city-data/alcobaca/chunks/c_10_-1.json",
+      "bounds": [
+        -8.9667199,
+        39.5477086,
+        -8.9658376,
+        39.5485534
+      ],
+      "center": [
+        -8.9662788,
+        39.548131
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_-10",
+      "url": "/city-data/alcobaca/chunks/c_10_-10.json",
+      "bounds": [
+        -8.9660174,
+        39.5398091,
+        -8.9660174,
+        39.5398091
+      ],
+      "center": [
+        -8.9660174,
+        39.5398091
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_-11",
+      "url": "/city-data/alcobaca/chunks/c_10_-11.json",
+      "bounds": [
+        -8.966423,
+        39.5389716,
+        -8.966423,
+        39.5389716
+      ],
+      "center": [
+        -8.966423,
+        39.5389716
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_-12",
+      "url": "/city-data/alcobaca/chunks/c_10_-12.json",
+      "bounds": [
+        -8.9666982,
+        39.537891,
+        -8.9661586,
+        39.5386872
+      ],
+      "center": [
+        -8.9664284,
+        39.5382891
+      ],
+      "buildingCount": 11,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_-13",
+      "url": "/city-data/alcobaca/chunks/c_10_-13.json",
+      "bounds": [
+        -8.9660757,
+        39.5375835,
+        -8.9660377,
+        39.5377745
+      ],
+      "center": [
+        -8.9660567,
+        39.537679
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_-16",
+      "url": "/city-data/alcobaca/chunks/c_10_-16.json",
+      "bounds": [
+        -8.9668962,
+        39.5350599,
+        -8.9668962,
+        39.5350599
+      ],
+      "center": [
+        -8.9668962,
+        39.5350599
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_-2",
+      "url": "/city-data/alcobaca/chunks/c_10_-2.json",
+      "bounds": [
+        -8.9668908,
+        39.5470119,
+        -8.96591,
+        39.5475861
+      ],
+      "center": [
+        -8.9664004,
+        39.547299
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_0",
+      "url": "/city-data/alcobaca/chunks/c_10_0.json",
+      "bounds": [
+        -8.9667369,
+        39.5486251,
+        -8.9659188,
+        39.5494786
+      ],
+      "center": [
+        -8.9663279,
+        39.5490518
+      ],
+      "buildingCount": 11,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_1",
+      "url": "/city-data/alcobaca/chunks/c_10_1.json",
+      "bounds": [
+        -8.966599,
+        39.5496166,
+        -8.966246,
+        39.5498712
+      ],
+      "center": [
+        -8.9664225,
+        39.5497439
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_10",
+      "url": "/city-data/alcobaca/chunks/c_10_10.json",
+      "bounds": [
+        -8.9669197,
+        39.5577926,
+        -8.9660067,
+        39.5584621
+      ],
+      "center": [
+        -8.9664632,
+        39.5581273
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_11",
+      "url": "/city-data/alcobaca/chunks/c_10_11.json",
+      "bounds": [
+        -8.9667628,
+        39.5586446,
+        -8.9659278,
+        39.5591853
+      ],
+      "center": [
+        -8.9663453,
+        39.558915
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_12",
+      "url": "/city-data/alcobaca/chunks/c_10_12.json",
+      "bounds": [
+        -8.9666319,
+        39.5595538,
+        -8.9659538,
+        39.5598396
+      ],
+      "center": [
+        -8.9662928,
+        39.5596967
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_13",
+      "url": "/city-data/alcobaca/chunks/c_10_13.json",
+      "bounds": [
+        -8.9659919,
+        39.560628,
+        -8.9659919,
+        39.560628
+      ],
+      "center": [
+        -8.9659919,
+        39.560628
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_14",
+      "url": "/city-data/alcobaca/chunks/c_10_14.json",
+      "bounds": [
+        -8.9662634,
+        39.5615242,
+        -8.9658165,
+        39.5620612
+      ],
+      "center": [
+        -8.96604,
+        39.5617927
+      ],
+      "buildingCount": 9,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_15",
+      "url": "/city-data/alcobaca/chunks/c_10_15.json",
+      "bounds": [
+        -8.9669123,
+        39.5623151,
+        -8.9666342,
+        39.5624118
+      ],
+      "center": [
+        -8.9667732,
+        39.5623634
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_3",
+      "url": "/city-data/alcobaca/chunks/c_10_3.json",
+      "bounds": [
+        -8.9667028,
+        39.5516492,
+        -8.9659856,
+        39.5520866
+      ],
+      "center": [
+        -8.9663442,
+        39.5518679
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_4",
+      "url": "/city-data/alcobaca/chunks/c_10_4.json",
+      "bounds": [
+        -8.966774,
+        39.5522845,
+        -8.9663909,
+        39.5530637
+      ],
+      "center": [
+        -8.9665825,
+        39.5526741
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_5",
+      "url": "/city-data/alcobaca/chunks/c_10_5.json",
+      "bounds": [
+        -8.9663704,
+        39.5530956,
+        -8.9661425,
+        39.5533608
+      ],
+      "center": [
+        -8.9662564,
+        39.5532282
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_6",
+      "url": "/city-data/alcobaca/chunks/c_10_6.json",
+      "bounds": [
+        -8.9669469,
+        39.5539844,
+        -8.9664406,
+        39.5544777
+      ],
+      "center": [
+        -8.9666938,
+        39.554231
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_7",
+      "url": "/city-data/alcobaca/chunks/c_10_7.json",
+      "bounds": [
+        -8.9668739,
+        39.5556278,
+        -8.9668739,
+        39.5556278
+      ],
+      "center": [
+        -8.9668739,
+        39.5556278
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_8",
+      "url": "/city-data/alcobaca/chunks/c_10_8.json",
+      "bounds": [
+        -8.9664305,
+        39.5566129,
+        -8.9664305,
+        39.5566129
+      ],
+      "center": [
+        -8.9664305,
+        39.5566129
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_10_9",
+      "url": "/city-data/alcobaca/chunks/c_10_9.json",
+      "bounds": [
+        -8.9669543,
+        39.5567769,
+        -8.9658589,
+        39.5575719
+      ],
+      "center": [
+        -8.9664066,
+        39.5571744
+      ],
+      "buildingCount": 13,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_11_-1",
+      "url": "/city-data/alcobaca/chunks/c_11_-1.json",
+      "bounds": [
+        -8.9657831,
+        39.5478126,
+        -8.9649967,
+        39.5484755
+      ],
+      "center": [
+        -8.9653899,
+        39.5481441
+      ],
+      "buildingCount": 2,
+      "treeCount": 1
+    },
+    {
+      "chunkId": "c_11_-11",
+      "url": "/city-data/alcobaca/chunks/c_11_-11.json",
+      "bounds": [
+        -8.9649737,
+        39.538754,
+        -8.9649339,
+        39.5392071
+      ],
+      "center": [
+        -8.9649538,
+        39.5389805
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_11_-12",
+      "url": "/city-data/alcobaca/chunks/c_11_-12.json",
+      "bounds": [
+        -8.9656846,
+        39.5379111,
+        -8.9649421,
+        39.5387016
+      ],
+      "center": [
+        -8.9653133,
+        39.5383063
+      ],
+      "buildingCount": 9,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_11_-13",
+      "url": "/city-data/alcobaca/chunks/c_11_-13.json",
+      "bounds": [
+        -8.9657543,
+        39.5376443,
+        -8.9655012,
+        39.5378057
+      ],
+      "center": [
+        -8.9656277,
+        39.537725
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_11_-14",
+      "url": "/city-data/alcobaca/chunks/c_11_-14.json",
+      "bounds": [
+        -8.9650141,
+        39.5363813,
+        -8.9650141,
+        39.5363813
+      ],
+      "center": [
+        -8.9650141,
+        39.5363813
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_11_-2",
+      "url": "/city-data/alcobaca/chunks/c_11_-2.json",
+      "bounds": [
+        -8.9654418,
+        39.5468904,
+        -8.9650236,
+        39.547662
+      ],
+      "center": [
+        -8.9652327,
+        39.5472762
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_11_-9",
+      "url": "/city-data/alcobaca/chunks/c_11_-9.json",
+      "bounds": [
+        -8.9650789,
+        39.5411551,
+        -8.9650789,
+        39.5411551
+      ],
+      "center": [
+        -8.9650789,
+        39.5411551
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_11_0",
+      "url": "/city-data/alcobaca/chunks/c_11_0.json",
+      "bounds": [
+        -8.9657634,
+        39.5486009,
+        -8.965326,
+        39.549379
+      ],
+      "center": [
+        -8.9655447,
+        39.5489899
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_11_1",
+      "url": "/city-data/alcobaca/chunks/c_11_1.json",
+      "bounds": [
+        -8.9653159,
+        39.5495606,
+        -8.9653159,
+        39.5495606
+      ],
+      "center": [
+        -8.9653159,
+        39.5495606
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_11_10",
+      "url": "/city-data/alcobaca/chunks/c_11_10.json",
+      "bounds": [
+        -8.9655213,
+        39.5580036,
+        -8.9655213,
+        39.5580036
+      ],
+      "center": [
+        -8.9655213,
+        39.5580036
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_11_12",
+      "url": "/city-data/alcobaca/chunks/c_11_12.json",
+      "bounds": [
+        -8.9658013,
+        39.5596908,
+        -8.96492,
+        39.5601999
+      ],
+      "center": [
+        -8.9653607,
+        39.5599453
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_11_13",
+      "url": "/city-data/alcobaca/chunks/c_11_13.json",
+      "bounds": [
+        -8.9657841,
+        39.560282,
+        -8.9649597,
+        39.5610915
+      ],
+      "center": [
+        -8.9653719,
+        39.5606868
+      ],
+      "buildingCount": 8,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_11_14",
+      "url": "/city-data/alcobaca/chunks/c_11_14.json",
+      "bounds": [
+        -8.9657232,
+        39.5612146,
+        -8.9653726,
+        39.5616786
+      ],
+      "center": [
+        -8.9655479,
+        39.5614466
+      ],
+      "buildingCount": 9,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_11_18",
+      "url": "/city-data/alcobaca/chunks/c_11_18.json",
+      "bounds": [
+        -8.9649533,
+        39.564933,
+        -8.9649533,
+        39.564933
+      ],
+      "center": [
+        -8.9649533,
+        39.564933
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_11_5",
+      "url": "/city-data/alcobaca/chunks/c_11_5.json",
+      "bounds": [
+        -8.9649227,
+        39.553834,
+        -8.9649227,
+        39.553834
+      ],
+      "center": [
+        -8.9649227,
+        39.553834
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_11_7",
+      "url": "/city-data/alcobaca/chunks/c_11_7.json",
+      "bounds": [
+        -8.9654369,
+        39.5552087,
+        -8.9654369,
+        39.5552087
+      ],
+      "center": [
+        -8.9654369,
+        39.5552087
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_-1",
+      "url": "/city-data/alcobaca/chunks/c_1_-1.json",
+      "bounds": [
+        -8.9765794,
+        39.5479971,
+        -8.9763121,
+        39.548575
+      ],
+      "center": [
+        -8.9764457,
+        39.5482861
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_-12",
+      "url": "/city-data/alcobaca/chunks/c_1_-12.json",
+      "bounds": [
+        -8.9770217,
+        39.5378504,
+        -8.976474,
+        39.537875
+      ],
+      "center": [
+        -8.9767478,
+        39.5378627
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_-13",
+      "url": "/city-data/alcobaca/chunks/c_1_-13.json",
+      "bounds": [
+        -8.9767249,
+        39.537162,
+        -8.9764093,
+        39.5374532
+      ],
+      "center": [
+        -8.9765671,
+        39.5373076
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_-14",
+      "url": "/city-data/alcobaca/chunks/c_1_-14.json",
+      "bounds": [
+        -8.9769593,
+        39.5360611,
+        -8.9769593,
+        39.5360611
+      ],
+      "center": [
+        -8.9769593,
+        39.5360611
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_-15",
+      "url": "/city-data/alcobaca/chunks/c_1_-15.json",
+      "bounds": [
+        -8.9765008,
+        39.5352334,
+        -8.9765008,
+        39.5352334
+      ],
+      "center": [
+        -8.9765008,
+        39.5352334
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_-3",
+      "url": "/city-data/alcobaca/chunks/c_1_-3.json",
+      "bounds": [
+        -8.9769402,
+        39.5459439,
+        -8.9769402,
+        39.5459439
+      ],
+      "center": [
+        -8.9769402,
+        39.5459439
+      ],
+      "buildingCount": 0,
+      "treeCount": 1
+    },
+    {
+      "chunkId": "c_1_-4",
+      "url": "/city-data/alcobaca/chunks/c_1_-4.json",
+      "bounds": [
+        -8.9765231,
+        39.5451597,
+        -8.976319,
+        39.5458149
+      ],
+      "center": [
+        -8.976421,
+        39.5454873
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_-5",
+      "url": "/city-data/alcobaca/chunks/c_1_-5.json",
+      "bounds": [
+        -8.9764462,
+        39.5442789,
+        -8.9764248,
+        39.5447929
+      ],
+      "center": [
+        -8.9764355,
+        39.5445359
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_-6",
+      "url": "/city-data/alcobaca/chunks/c_1_-6.json",
+      "bounds": [
+        -8.9772982,
+        39.5435303,
+        -8.9765845,
+        39.544102
+      ],
+      "center": [
+        -8.9769414,
+        39.5438161
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_-7",
+      "url": "/city-data/alcobaca/chunks/c_1_-7.json",
+      "bounds": [
+        -8.9774265,
+        39.5428488,
+        -8.976352,
+        39.5431203
+      ],
+      "center": [
+        -8.9768892,
+        39.5429845
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_-8",
+      "url": "/city-data/alcobaca/chunks/c_1_-8.json",
+      "bounds": [
+        -8.9764257,
+        39.5414935,
+        -8.9764257,
+        39.5414935
+      ],
+      "center": [
+        -8.9764257,
+        39.5414935
+      ],
+      "buildingCount": 0,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_-9",
+      "url": "/city-data/alcobaca/chunks/c_1_-9.json",
+      "bounds": [
+        -8.9766594,
+        39.5413143,
+        -8.9766594,
+        39.5413143
+      ],
+      "center": [
+        -8.9766594,
+        39.5413143
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_0",
+      "url": "/city-data/alcobaca/chunks/c_1_0.json",
+      "bounds": [
+        -8.9770854,
+        39.5486203,
+        -8.9767089,
+        39.5494529
+      ],
+      "center": [
+        -8.9768971,
+        39.5490366
+      ],
+      "buildingCount": 4,
+      "treeCount": 12
+    },
+    {
+      "chunkId": "c_1_1",
+      "url": "/city-data/alcobaca/chunks/c_1_1.json",
+      "bounds": [
+        -8.9772473,
+        39.5498371,
+        -8.9769025,
+        39.5501218
+      ],
+      "center": [
+        -8.9770749,
+        39.5499794
+      ],
+      "buildingCount": 3,
+      "treeCount": 3
+    },
+    {
+      "chunkId": "c_1_10",
+      "url": "/city-data/alcobaca/chunks/c_1_10.json",
+      "bounds": [
+        -8.9772307,
+        39.5578918,
+        -8.9766554,
+        39.5580126
+      ],
+      "center": [
+        -8.976943,
+        39.5579522
+      ],
+      "buildingCount": 1,
+      "treeCount": 1
+    },
+    {
+      "chunkId": "c_1_11",
+      "url": "/city-data/alcobaca/chunks/c_1_11.json",
+      "bounds": [
+        -8.9771017,
+        39.5585037,
+        -8.9763244,
+        39.5591148
+      ],
+      "center": [
+        -8.9767131,
+        39.5588093
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_12",
+      "url": "/city-data/alcobaca/chunks/c_1_12.json",
+      "bounds": [
+        -8.9765284,
+        39.5594139,
+        -8.9764545,
+        39.5596123
+      ],
+      "center": [
+        -8.9764914,
+        39.5595131
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_13",
+      "url": "/city-data/alcobaca/chunks/c_1_13.json",
+      "bounds": [
+        -8.977176,
+        39.560397,
+        -8.9767066,
+        39.560635
+      ],
+      "center": [
+        -8.9769413,
+        39.560516
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_14",
+      "url": "/city-data/alcobaca/chunks/c_1_14.json",
+      "bounds": [
+        -8.9769766,
+        39.5613028,
+        -8.9769121,
+        39.5613135
+      ],
+      "center": [
+        -8.9769444,
+        39.5613082
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_15",
+      "url": "/city-data/alcobaca/chunks/c_1_15.json",
+      "bounds": [
+        -8.9772694,
+        39.5627358,
+        -8.9765212,
+        39.5629397
+      ],
+      "center": [
+        -8.9768953,
+        39.5628377
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_16",
+      "url": "/city-data/alcobaca/chunks/c_1_16.json",
+      "bounds": [
+        -8.9774209,
+        39.5630639,
+        -8.9763476,
+        39.5638353
+      ],
+      "center": [
+        -8.9768843,
+        39.5634496
+      ],
+      "buildingCount": 15,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_17",
+      "url": "/city-data/alcobaca/chunks/c_1_17.json",
+      "bounds": [
+        -8.9773003,
+        39.563868,
+        -8.9767918,
+        39.5646748
+      ],
+      "center": [
+        -8.9770461,
+        39.5642714
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_18",
+      "url": "/city-data/alcobaca/chunks/c_1_18.json",
+      "bounds": [
+        -8.9769165,
+        39.5648928,
+        -8.9769165,
+        39.5648928
+      ],
+      "center": [
+        -8.9769165,
+        39.5648928
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_2",
+      "url": "/city-data/alcobaca/chunks/c_1_2.json",
+      "bounds": [
+        -8.9772218,
+        39.5504142,
+        -8.976596,
+        39.5512524
+      ],
+      "center": [
+        -8.9769089,
+        39.5508333
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_4",
+      "url": "/city-data/alcobaca/chunks/c_1_4.json",
+      "bounds": [
+        -8.9771068,
+        39.5523708,
+        -8.9763519,
+        39.5530219
+      ],
+      "center": [
+        -8.9767293,
+        39.5526963
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_5",
+      "url": "/city-data/alcobaca/chunks/c_1_5.json",
+      "bounds": [
+        -8.9773416,
+        39.553136,
+        -8.9763028,
+        39.5538929
+      ],
+      "center": [
+        -8.9768222,
+        39.5535145
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_6",
+      "url": "/city-data/alcobaca/chunks/c_1_6.json",
+      "bounds": [
+        -8.9774256,
+        39.5541128,
+        -8.9763765,
+        39.5548816
+      ],
+      "center": [
+        -8.9769011,
+        39.5544972
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_7",
+      "url": "/city-data/alcobaca/chunks/c_1_7.json",
+      "bounds": [
+        -8.9773124,
+        39.554994,
+        -8.9764168,
+        39.5550215
+      ],
+      "center": [
+        -8.9768646,
+        39.5550078
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_1_9",
+      "url": "/city-data/alcobaca/chunks/c_1_9.json",
+      "bounds": [
+        -8.9771643,
+        39.5568227,
+        -8.9771643,
+        39.5568227
+      ],
+      "center": [
+        -8.9771643,
+        39.5568227
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_-1",
+      "url": "/city-data/alcobaca/chunks/c_2_-1.json",
+      "bounds": [
+        -8.9762431,
+        39.5480841,
+        -8.9758664,
+        39.5482201
+      ],
+      "center": [
+        -8.9760547,
+        39.5481521
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_-12",
+      "url": "/city-data/alcobaca/chunks/c_2_-12.json",
+      "bounds": [
+        -8.9759078,
+        39.5382291,
+        -8.9757213,
+        39.5383948
+      ],
+      "center": [
+        -8.9758145,
+        39.538312
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_-2",
+      "url": "/city-data/alcobaca/chunks/c_2_-2.json",
+      "bounds": [
+        -8.975938,
+        39.5468223,
+        -8.9754677,
+        39.5475009
+      ],
+      "center": [
+        -8.9757028,
+        39.5471616
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_-3",
+      "url": "/city-data/alcobaca/chunks/c_2_-3.json",
+      "bounds": [
+        -8.9762597,
+        39.5460452,
+        -8.9752126,
+        39.546281
+      ],
+      "center": [
+        -8.9757361,
+        39.5461631
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_-4",
+      "url": "/city-data/alcobaca/chunks/c_2_-4.json",
+      "bounds": [
+        -8.9762441,
+        39.5451378,
+        -8.9752,
+        39.5458679
+      ],
+      "center": [
+        -8.975722,
+        39.5455028
+      ],
+      "buildingCount": 13,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_-5",
+      "url": "/city-data/alcobaca/chunks/c_2_-5.json",
+      "bounds": [
+        -8.9760922,
+        39.5442474,
+        -8.9751441,
+        39.544901
+      ],
+      "center": [
+        -8.9756181,
+        39.5445742
+      ],
+      "buildingCount": 8,
+      "treeCount": 7
+    },
+    {
+      "chunkId": "c_2_-6",
+      "url": "/city-data/alcobaca/chunks/c_2_-6.json",
+      "bounds": [
+        -8.9761369,
+        39.5440016,
+        -8.9761369,
+        39.5440016
+      ],
+      "center": [
+        -8.9761369,
+        39.5440016
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_-7",
+      "url": "/city-data/alcobaca/chunks/c_2_-7.json",
+      "bounds": [
+        -8.9762503,
+        39.5423384,
+        -8.975537,
+        39.5431068
+      ],
+      "center": [
+        -8.9758936,
+        39.5427226
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_-8",
+      "url": "/city-data/alcobaca/chunks/c_2_-8.json",
+      "bounds": [
+        -8.9757016,
+        39.5416247,
+        -8.9756015,
+        39.5422051
+      ],
+      "center": [
+        -8.9756516,
+        39.5419149
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_-9",
+      "url": "/city-data/alcobaca/chunks/c_2_-9.json",
+      "bounds": [
+        -8.9752821,
+        39.5405936,
+        -8.9752821,
+        39.5405936
+      ],
+      "center": [
+        -8.9752821,
+        39.5405936
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_1",
+      "url": "/city-data/alcobaca/chunks/c_2_1.json",
+      "bounds": [
+        -8.9759864,
+        39.5498967,
+        -8.9752413,
+        39.5503597
+      ],
+      "center": [
+        -8.9756139,
+        39.5501282
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_11",
+      "url": "/city-data/alcobaca/chunks/c_2_11.json",
+      "bounds": [
+        -8.9757601,
+        39.5589464,
+        -8.975258,
+        39.559331
+      ],
+      "center": [
+        -8.975509,
+        39.5591387
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_12",
+      "url": "/city-data/alcobaca/chunks/c_2_12.json",
+      "bounds": [
+        -8.9762795,
+        39.5594993,
+        -8.9760532,
+        39.5601542
+      ],
+      "center": [
+        -8.9761663,
+        39.5598267
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_14",
+      "url": "/city-data/alcobaca/chunks/c_2_14.json",
+      "bounds": [
+        -8.9752785,
+        39.5617352,
+        -8.975256,
+        39.5617743
+      ],
+      "center": [
+        -8.9752672,
+        39.5617548
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_15",
+      "url": "/city-data/alcobaca/chunks/c_2_15.json",
+      "bounds": [
+        -8.9751585,
+        39.5627016,
+        -8.9751585,
+        39.5627016
+      ],
+      "center": [
+        -8.9751585,
+        39.5627016
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_16",
+      "url": "/city-data/alcobaca/chunks/c_2_16.json",
+      "bounds": [
+        -8.9759906,
+        39.5631376,
+        -8.9754497,
+        39.5633652
+      ],
+      "center": [
+        -8.9757202,
+        39.5632514
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_17",
+      "url": "/city-data/alcobaca/chunks/c_2_17.json",
+      "bounds": [
+        -8.9755799,
+        39.5645408,
+        -8.9755799,
+        39.5645408
+      ],
+      "center": [
+        -8.9755799,
+        39.5645408
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_2",
+      "url": "/city-data/alcobaca/chunks/c_2_2.json",
+      "bounds": [
+        -8.9760819,
+        39.5504053,
+        -8.9751522,
+        39.5512681
+      ],
+      "center": [
+        -8.9756171,
+        39.5508367
+      ],
+      "buildingCount": 8,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_3",
+      "url": "/city-data/alcobaca/chunks/c_2_3.json",
+      "bounds": [
+        -8.9758011,
+        39.5513057,
+        -8.9751976,
+        39.5519022
+      ],
+      "center": [
+        -8.9754993,
+        39.551604
+      ],
+      "buildingCount": 2,
+      "treeCount": 3
+    },
+    {
+      "chunkId": "c_2_4",
+      "url": "/city-data/alcobaca/chunks/c_2_4.json",
+      "bounds": [
+        -8.9757248,
+        39.5523371,
+        -8.9752602,
+        39.5530381
+      ],
+      "center": [
+        -8.9754925,
+        39.5526876
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_5",
+      "url": "/city-data/alcobaca/chunks/c_2_5.json",
+      "bounds": [
+        -8.9758568,
+        39.5531299,
+        -8.9752514,
+        39.5539307
+      ],
+      "center": [
+        -8.9755541,
+        39.5535303
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_6",
+      "url": "/city-data/alcobaca/chunks/c_2_6.json",
+      "bounds": [
+        -8.976195,
+        39.5540137,
+        -8.9754606,
+        39.5545559
+      ],
+      "center": [
+        -8.9758278,
+        39.5542848
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_2_7",
+      "url": "/city-data/alcobaca/chunks/c_2_7.json",
+      "bounds": [
+        -8.9762644,
+        39.5551066,
+        -8.9759073,
+        39.555603
+      ],
+      "center": [
+        -8.9760859,
+        39.5553548
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_-2",
+      "url": "/city-data/alcobaca/chunks/c_3_-2.json",
+      "bounds": [
+        -8.9747195,
+        39.5468202,
+        -8.9739686,
+        39.5475152
+      ],
+      "center": [
+        -8.974344,
+        39.5471677
+      ],
+      "buildingCount": 8,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_-3",
+      "url": "/city-data/alcobaca/chunks/c_3_-3.json",
+      "bounds": [
+        -8.9750609,
+        39.546304,
+        -8.9740829,
+        39.5466724
+      ],
+      "center": [
+        -8.9745719,
+        39.5464882
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_-4",
+      "url": "/city-data/alcobaca/chunks/c_3_-4.json",
+      "bounds": [
+        -8.9750904,
+        39.545033,
+        -8.9740851,
+        39.5458833
+      ],
+      "center": [
+        -8.9745877,
+        39.5454582
+      ],
+      "buildingCount": 13,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_-5",
+      "url": "/city-data/alcobaca/chunks/c_3_-5.json",
+      "bounds": [
+        -8.9750948,
+        39.5441862,
+        -8.974008,
+        39.5449457
+      ],
+      "center": [
+        -8.9745514,
+        39.5445659
+      ],
+      "buildingCount": 27,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_-6",
+      "url": "/city-data/alcobaca/chunks/c_3_-6.json",
+      "bounds": [
+        -8.9740972,
+        39.5434635,
+        -8.9740043,
+        39.5437414
+      ],
+      "center": [
+        -8.9740507,
+        39.5436025
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_-7",
+      "url": "/city-data/alcobaca/chunks/c_3_-7.json",
+      "bounds": [
+        -8.974931,
+        39.542516,
+        -8.9739755,
+        39.5430902
+      ],
+      "center": [
+        -8.9744532,
+        39.5428031
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_-8",
+      "url": "/city-data/alcobaca/chunks/c_3_-8.json",
+      "bounds": [
+        -8.9740575,
+        39.5415518,
+        -8.9740344,
+        39.5419011
+      ],
+      "center": [
+        -8.974046,
+        39.5417264
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_1",
+      "url": "/city-data/alcobaca/chunks/c_3_1.json",
+      "bounds": [
+        -8.9749711,
+        39.549912,
+        -8.9740174,
+        39.5503193
+      ],
+      "center": [
+        -8.9744942,
+        39.5501156
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_11",
+      "url": "/city-data/alcobaca/chunks/c_3_11.json",
+      "bounds": [
+        -8.9750682,
+        39.559328,
+        -8.9750682,
+        39.559328
+      ],
+      "center": [
+        -8.9750682,
+        39.559328
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_12",
+      "url": "/city-data/alcobaca/chunks/c_3_12.json",
+      "bounds": [
+        -8.9750165,
+        39.5595555,
+        -8.9740764,
+        39.5602218
+      ],
+      "center": [
+        -8.9745465,
+        39.5598887
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_13",
+      "url": "/city-data/alcobaca/chunks/c_3_13.json",
+      "bounds": [
+        -8.9741597,
+        39.5603472,
+        -8.9740382,
+        39.5604147
+      ],
+      "center": [
+        -8.974099,
+        39.560381
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_14",
+      "url": "/city-data/alcobaca/chunks/c_3_14.json",
+      "bounds": [
+        -8.9747349,
+        39.5616541,
+        -8.9742882,
+        39.562026
+      ],
+      "center": [
+        -8.9745115,
+        39.5618401
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_15",
+      "url": "/city-data/alcobaca/chunks/c_3_15.json",
+      "bounds": [
+        -8.975004,
+        39.5623663,
+        -8.9742167,
+        39.5629076
+      ],
+      "center": [
+        -8.9746103,
+        39.5626369
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_16",
+      "url": "/city-data/alcobaca/chunks/c_3_16.json",
+      "bounds": [
+        -8.9750506,
+        39.5631137,
+        -8.9746779,
+        39.5632073
+      ],
+      "center": [
+        -8.9748642,
+        39.5631605
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_17",
+      "url": "/city-data/alcobaca/chunks/c_3_17.json",
+      "bounds": [
+        -8.9745502,
+        39.5640017,
+        -8.9744205,
+        39.5641673
+      ],
+      "center": [
+        -8.9744854,
+        39.5640845
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_18",
+      "url": "/city-data/alcobaca/chunks/c_3_18.json",
+      "bounds": [
+        -8.9749117,
+        39.5648009,
+        -8.9746357,
+        39.5648161
+      ],
+      "center": [
+        -8.9747737,
+        39.5648085
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_2",
+      "url": "/city-data/alcobaca/chunks/c_3_2.json",
+      "bounds": [
+        -8.9750265,
+        39.5503914,
+        -8.9740126,
+        39.5512542
+      ],
+      "center": [
+        -8.9745196,
+        39.5508228
+      ],
+      "buildingCount": 15,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_3",
+      "url": "/city-data/alcobaca/chunks/c_3_3.json",
+      "bounds": [
+        -8.9750608,
+        39.5513647,
+        -8.9739904,
+        39.5518275
+      ],
+      "center": [
+        -8.9745256,
+        39.5515961
+      ],
+      "buildingCount": 7,
+      "treeCount": 1
+    },
+    {
+      "chunkId": "c_3_4",
+      "url": "/city-data/alcobaca/chunks/c_3_4.json",
+      "bounds": [
+        -8.9745092,
+        39.5523267,
+        -8.9742366,
+        39.5523332
+      ],
+      "center": [
+        -8.9743729,
+        39.55233
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_5",
+      "url": "/city-data/alcobaca/chunks/c_3_5.json",
+      "bounds": [
+        -8.9750817,
+        39.5531211,
+        -8.974023,
+        39.5539519
+      ],
+      "center": [
+        -8.9745523,
+        39.5535365
+      ],
+      "buildingCount": 13,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_6",
+      "url": "/city-data/alcobaca/chunks/c_3_6.json",
+      "bounds": [
+        -8.9748421,
+        39.5540095,
+        -8.9739934,
+        39.554858
+      ],
+      "center": [
+        -8.9744178,
+        39.5544338
+      ],
+      "buildingCount": 11,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_8",
+      "url": "/city-data/alcobaca/chunks/c_3_8.json",
+      "bounds": [
+        -8.9743779,
+        39.5562796,
+        -8.9741838,
+        39.5566467
+      ],
+      "center": [
+        -8.9742808,
+        39.5564631
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_3_9",
+      "url": "/city-data/alcobaca/chunks/c_3_9.json",
+      "bounds": [
+        -8.974277,
+        39.5567381,
+        -8.9739887,
+        39.5570471
+      ],
+      "center": [
+        -8.9741329,
+        39.5568926
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_-15",
+      "url": "/city-data/alcobaca/chunks/c_4_-15.json",
+      "bounds": [
+        -8.9732244,
+        39.5353559,
+        -8.9732244,
+        39.5353559
+      ],
+      "center": [
+        -8.9732244,
+        39.5353559
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_-2",
+      "url": "/city-data/alcobaca/chunks/c_4_-2.json",
+      "bounds": [
+        -8.9736399,
+        39.5469498,
+        -8.9734923,
+        39.5472964
+      ],
+      "center": [
+        -8.9735661,
+        39.5471231
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_-4",
+      "url": "/city-data/alcobaca/chunks/c_4_-4.json",
+      "bounds": [
+        -8.9739536,
+        39.5452095,
+        -8.9737132,
+        39.5458943
+      ],
+      "center": [
+        -8.9738334,
+        39.5455519
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_-5",
+      "url": "/city-data/alcobaca/chunks/c_4_-5.json",
+      "bounds": [
+        -8.973927,
+        39.5445169,
+        -8.9739013,
+        39.5446438
+      ],
+      "center": [
+        -8.9739141,
+        39.5445804
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_-6",
+      "url": "/city-data/alcobaca/chunks/c_4_-6.json",
+      "bounds": [
+        -8.9738144,
+        39.5435421,
+        -8.9728308,
+        39.5438579
+      ],
+      "center": [
+        -8.9733226,
+        39.5437
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_-7",
+      "url": "/city-data/alcobaca/chunks/c_4_-7.json",
+      "bounds": [
+        -8.9739022,
+        39.5423444,
+        -8.9729893,
+        39.5430225
+      ],
+      "center": [
+        -8.9734457,
+        39.5426834
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_-8",
+      "url": "/city-data/alcobaca/chunks/c_4_-8.json",
+      "bounds": [
+        -8.9739085,
+        39.5415417,
+        -8.9728756,
+        39.5420198
+      ],
+      "center": [
+        -8.9733921,
+        39.5417808
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_-9",
+      "url": "/city-data/alcobaca/chunks/c_4_-9.json",
+      "bounds": [
+        -8.9728997,
+        39.5412982,
+        -8.9728997,
+        39.5412982
+      ],
+      "center": [
+        -8.9728997,
+        39.5412982
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_0",
+      "url": "/city-data/alcobaca/chunks/c_4_0.json",
+      "bounds": [
+        -8.973186,
+        39.5486489,
+        -8.973186,
+        39.5486489
+      ],
+      "center": [
+        -8.973186,
+        39.5486489
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_1",
+      "url": "/city-data/alcobaca/chunks/c_4_1.json",
+      "bounds": [
+        -8.9738354,
+        39.55021,
+        -8.9736028,
+        39.5503379
+      ],
+      "center": [
+        -8.9737191,
+        39.550274
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_10",
+      "url": "/city-data/alcobaca/chunks/c_4_10.json",
+      "bounds": [
+        -8.9728854,
+        39.5575818,
+        -8.9728854,
+        39.5575818
+      ],
+      "center": [
+        -8.9728854,
+        39.5575818
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_12",
+      "url": "/city-data/alcobaca/chunks/c_4_12.json",
+      "bounds": [
+        -8.9739645,
+        39.55999,
+        -8.972933,
+        39.560168
+      ],
+      "center": [
+        -8.9734487,
+        39.560079
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_13",
+      "url": "/city-data/alcobaca/chunks/c_4_13.json",
+      "bounds": [
+        -8.9737535,
+        39.5603181,
+        -8.9728673,
+        39.5610605
+      ],
+      "center": [
+        -8.9733104,
+        39.5606893
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_14",
+      "url": "/city-data/alcobaca/chunks/c_4_14.json",
+      "bounds": [
+        -8.9739131,
+        39.5614378,
+        -8.9729002,
+        39.5620192
+      ],
+      "center": [
+        -8.9734067,
+        39.5617285
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_15",
+      "url": "/city-data/alcobaca/chunks/c_4_15.json",
+      "bounds": [
+        -8.9739202,
+        39.5620712,
+        -8.9729117,
+        39.5627037
+      ],
+      "center": [
+        -8.9734159,
+        39.5623875
+      ],
+      "buildingCount": 13,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_16",
+      "url": "/city-data/alcobaca/chunks/c_4_16.json",
+      "bounds": [
+        -8.9739166,
+        39.5632409,
+        -8.9731189,
+        39.5636208
+      ],
+      "center": [
+        -8.9735177,
+        39.5634309
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_17",
+      "url": "/city-data/alcobaca/chunks/c_4_17.json",
+      "bounds": [
+        -8.973762,
+        39.5640822,
+        -8.9736193,
+        39.5643921
+      ],
+      "center": [
+        -8.9736906,
+        39.5642371
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_2",
+      "url": "/city-data/alcobaca/chunks/c_4_2.json",
+      "bounds": [
+        -8.9739414,
+        39.5504634,
+        -8.9730085,
+        39.5512184
+      ],
+      "center": [
+        -8.9734749,
+        39.5508409
+      ],
+      "buildingCount": 9,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_3",
+      "url": "/city-data/alcobaca/chunks/c_4_3.json",
+      "bounds": [
+        -8.9736319,
+        39.5513079,
+        -8.9729052,
+        39.5520018
+      ],
+      "center": [
+        -8.9732686,
+        39.5516548
+      ],
+      "buildingCount": 10,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_4",
+      "url": "/city-data/alcobaca/chunks/c_4_4.json",
+      "bounds": [
+        -8.9735773,
+        39.5525882,
+        -8.9734992,
+        39.5527594
+      ],
+      "center": [
+        -8.9735383,
+        39.5526738
+      ],
+      "buildingCount": 0,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_5",
+      "url": "/city-data/alcobaca/chunks/c_4_5.json",
+      "bounds": [
+        -8.9739652,
+        39.5535732,
+        -8.9732313,
+        39.5539765
+      ],
+      "center": [
+        -8.9735983,
+        39.5537748
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_6",
+      "url": "/city-data/alcobaca/chunks/c_4_6.json",
+      "bounds": [
+        -8.9739613,
+        39.5542514,
+        -8.9729194,
+        39.5548072
+      ],
+      "center": [
+        -8.9734404,
+        39.5545293
+      ],
+      "buildingCount": 18,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_7",
+      "url": "/city-data/alcobaca/chunks/c_4_7.json",
+      "bounds": [
+        -8.9732501,
+        39.5548834,
+        -8.97286,
+        39.5556887
+      ],
+      "center": [
+        -8.973055,
+        39.555286
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_8",
+      "url": "/city-data/alcobaca/chunks/c_4_8.json",
+      "bounds": [
+        -8.9738183,
+        39.5558355,
+        -8.9728526,
+        39.5563242
+      ],
+      "center": [
+        -8.9733355,
+        39.5560799
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_4_9",
+      "url": "/city-data/alcobaca/chunks/c_4_9.json",
+      "bounds": [
+        -8.9738756,
+        39.5567542,
+        -8.9729461,
+        39.5574486
+      ],
+      "center": [
+        -8.9734109,
+        39.5571014
+      ],
+      "buildingCount": 12,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_-1",
+      "url": "/city-data/alcobaca/chunks/c_5_-1.json",
+      "bounds": [
+        -8.9727937,
+        39.5482409,
+        -8.9727937,
+        39.5482409
+      ],
+      "center": [
+        -8.9727937,
+        39.5482409
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_-10",
+      "url": "/city-data/alcobaca/chunks/c_5_-10.json",
+      "bounds": [
+        -8.9724926,
+        39.5403141,
+        -8.9724926,
+        39.5403141
+      ],
+      "center": [
+        -8.9724926,
+        39.5403141
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_-4",
+      "url": "/city-data/alcobaca/chunks/c_5_-4.json",
+      "bounds": [
+        -8.9722162,
+        39.5453047,
+        -8.9719515,
+        39.5455702
+      ],
+      "center": [
+        -8.9720839,
+        39.5454375
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_-5",
+      "url": "/city-data/alcobaca/chunks/c_5_-5.json",
+      "bounds": [
+        -8.9720751,
+        39.5441578,
+        -8.9720751,
+        39.5441578
+      ],
+      "center": [
+        -8.9720751,
+        39.5441578
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_-6",
+      "url": "/city-data/alcobaca/chunks/c_5_-6.json",
+      "bounds": [
+        -8.971904,
+        39.5440514,
+        -8.971904,
+        39.5440514
+      ],
+      "center": [
+        -8.971904,
+        39.5440514
+      ],
+      "buildingCount": 0,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_-8",
+      "url": "/city-data/alcobaca/chunks/c_5_-8.json",
+      "bounds": [
+        -8.9721302,
+        39.5414869,
+        -8.9717114,
+        39.5419689
+      ],
+      "center": [
+        -8.9719208,
+        39.5417279
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_0",
+      "url": "/city-data/alcobaca/chunks/c_5_0.json",
+      "bounds": [
+        -8.9727629,
+        39.5487524,
+        -8.9720189,
+        39.5494794
+      ],
+      "center": [
+        -8.9723909,
+        39.5491159
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_1",
+      "url": "/city-data/alcobaca/chunks/c_5_1.json",
+      "bounds": [
+        -8.9727685,
+        39.5497029,
+        -8.9716534,
+        39.5503309
+      ],
+      "center": [
+        -8.972211,
+        39.5500169
+      ],
+      "buildingCount": 9,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_10",
+      "url": "/city-data/alcobaca/chunks/c_5_10.json",
+      "bounds": [
+        -8.9727887,
+        39.5576167,
+        -8.9717898,
+        39.5576201
+      ],
+      "center": [
+        -8.9722892,
+        39.5576184
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_12",
+      "url": "/city-data/alcobaca/chunks/c_5_12.json",
+      "bounds": [
+        -8.9727999,
+        39.5596894,
+        -8.9716784,
+        39.5601645
+      ],
+      "center": [
+        -8.9722392,
+        39.559927
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_13",
+      "url": "/city-data/alcobaca/chunks/c_5_13.json",
+      "bounds": [
+        -8.9727957,
+        39.5608019,
+        -8.9725519,
+        39.5611214
+      ],
+      "center": [
+        -8.9726738,
+        39.5609616
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_14",
+      "url": "/city-data/alcobaca/chunks/c_5_14.json",
+      "bounds": [
+        -8.9728028,
+        39.5612171,
+        -8.9716609,
+        39.5619551
+      ],
+      "center": [
+        -8.9722319,
+        39.5615861
+      ],
+      "buildingCount": 16,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_15",
+      "url": "/city-data/alcobaca/chunks/c_5_15.json",
+      "bounds": [
+        -8.9727973,
+        39.5620994,
+        -8.9727278,
+        39.5624015
+      ],
+      "center": [
+        -8.9727625,
+        39.5622505
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_17",
+      "url": "/city-data/alcobaca/chunks/c_5_17.json",
+      "bounds": [
+        -8.9726602,
+        39.5638798,
+        -8.9724875,
+        39.5639198
+      ],
+      "center": [
+        -8.9725738,
+        39.5638998
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_2",
+      "url": "/city-data/alcobaca/chunks/c_5_2.json",
+      "bounds": [
+        -8.972594,
+        39.5504176,
+        -8.9719708,
+        39.551042
+      ],
+      "center": [
+        -8.9722824,
+        39.5507298
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_3",
+      "url": "/city-data/alcobaca/chunks/c_5_3.json",
+      "bounds": [
+        -8.9727972,
+        39.5513485,
+        -8.9716622,
+        39.5520958
+      ],
+      "center": [
+        -8.9722297,
+        39.5517222
+      ],
+      "buildingCount": 15,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_4",
+      "url": "/city-data/alcobaca/chunks/c_5_4.json",
+      "bounds": [
+        -8.9718484,
+        39.5522616,
+        -8.9718163,
+        39.5525647
+      ],
+      "center": [
+        -8.9718323,
+        39.5524131
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_5",
+      "url": "/city-data/alcobaca/chunks/c_5_5.json",
+      "bounds": [
+        -8.9720593,
+        39.553177,
+        -8.9717022,
+        39.5539719
+      ],
+      "center": [
+        -8.9718808,
+        39.5535744
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_6",
+      "url": "/city-data/alcobaca/chunks/c_5_6.json",
+      "bounds": [
+        -8.9725997,
+        39.5539881,
+        -8.9718726,
+        39.5546993
+      ],
+      "center": [
+        -8.9722362,
+        39.5543437
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_7",
+      "url": "/city-data/alcobaca/chunks/c_5_7.json",
+      "bounds": [
+        -8.9725962,
+        39.5549203,
+        -8.9716592,
+        39.5557263
+      ],
+      "center": [
+        -8.9721277,
+        39.5553233
+      ],
+      "buildingCount": 9,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_8",
+      "url": "/city-data/alcobaca/chunks/c_5_8.json",
+      "bounds": [
+        -8.9725362,
+        39.5557984,
+        -8.9723142,
+        39.5559398
+      ],
+      "center": [
+        -8.9724252,
+        39.5558691
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_5_9",
+      "url": "/city-data/alcobaca/chunks/c_5_9.json",
+      "bounds": [
+        -8.9727979,
+        39.5567836,
+        -8.9717074,
+        39.5575049
+      ],
+      "center": [
+        -8.9722526,
+        39.5571443
+      ],
+      "buildingCount": 10,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_-14",
+      "url": "/city-data/alcobaca/chunks/c_6_-14.json",
+      "bounds": [
+        -8.9710276,
+        39.5364808,
+        -8.9706101,
+        39.5368549
+      ],
+      "center": [
+        -8.9708189,
+        39.5366679
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_-3",
+      "url": "/city-data/alcobaca/chunks/c_6_-3.json",
+      "bounds": [
+        -8.9709231,
+        39.5462193,
+        -8.9707623,
+        39.5465482
+      ],
+      "center": [
+        -8.9708427,
+        39.5463837
+      ],
+      "buildingCount": 2,
+      "treeCount": 3
+    },
+    {
+      "chunkId": "c_6_-5",
+      "url": "/city-data/alcobaca/chunks/c_6_-5.json",
+      "bounds": [
+        -8.9716202,
+        39.5444274,
+        -8.9714866,
+        39.5447293
+      ],
+      "center": [
+        -8.9715534,
+        39.5445783
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_-7",
+      "url": "/city-data/alcobaca/chunks/c_6_-7.json",
+      "bounds": [
+        -8.9712347,
+        39.5424362,
+        -8.9705345,
+        39.5431613
+      ],
+      "center": [
+        -8.9708846,
+        39.5427988
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_-8",
+      "url": "/city-data/alcobaca/chunks/c_6_-8.json",
+      "bounds": [
+        -8.9713761,
+        39.5414153,
+        -8.9706468,
+        39.5422731
+      ],
+      "center": [
+        -8.9710115,
+        39.5418442
+      ],
+      "buildingCount": 8,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_-9",
+      "url": "/city-data/alcobaca/chunks/c_6_-9.json",
+      "bounds": [
+        -8.9714165,
+        39.5405546,
+        -8.9709803,
+        39.54135
+      ],
+      "center": [
+        -8.9711984,
+        39.5409523
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_0",
+      "url": "/city-data/alcobaca/chunks/c_6_0.json",
+      "bounds": [
+        -8.971559,
+        39.5493369,
+        -8.9707204,
+        39.5494382
+      ],
+      "center": [
+        -8.9711397,
+        39.5493875
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_1",
+      "url": "/city-data/alcobaca/chunks/c_6_1.json",
+      "bounds": [
+        -8.9714652,
+        39.5498974,
+        -8.9707572,
+        39.550387
+      ],
+      "center": [
+        -8.9711112,
+        39.5501422
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_10",
+      "url": "/city-data/alcobaca/chunks/c_6_10.json",
+      "bounds": [
+        -8.9716042,
+        39.5575931,
+        -8.9704806,
+        39.5580686
+      ],
+      "center": [
+        -8.9710424,
+        39.5578309
+      ],
+      "buildingCount": 19,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_12",
+      "url": "/city-data/alcobaca/chunks/c_6_12.json",
+      "bounds": [
+        -8.9715168,
+        39.5594503,
+        -8.9705473,
+        39.5599163
+      ],
+      "center": [
+        -8.971032,
+        39.5596833
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_13",
+      "url": "/city-data/alcobaca/chunks/c_6_13.json",
+      "bounds": [
+        -8.9712919,
+        39.5606688,
+        -8.9704984,
+        39.561153
+      ],
+      "center": [
+        -8.9708952,
+        39.5609109
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_14",
+      "url": "/city-data/alcobaca/chunks/c_6_14.json",
+      "bounds": [
+        -8.9714307,
+        39.5612413,
+        -8.9705421,
+        39.5617165
+      ],
+      "center": [
+        -8.9709864,
+        39.5614789
+      ],
+      "buildingCount": 10,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_15",
+      "url": "/city-data/alcobaca/chunks/c_6_15.json",
+      "bounds": [
+        -8.9713911,
+        39.562098,
+        -8.971094,
+        39.5625861
+      ],
+      "center": [
+        -8.9712425,
+        39.562342
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_16",
+      "url": "/city-data/alcobaca/chunks/c_6_16.json",
+      "bounds": [
+        -8.9713935,
+        39.5631268,
+        -8.9707183,
+        39.5637157
+      ],
+      "center": [
+        -8.9710559,
+        39.5634213
+      ],
+      "buildingCount": 9,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_17",
+      "url": "/city-data/alcobaca/chunks/c_6_17.json",
+      "bounds": [
+        -8.9709543,
+        39.5639086,
+        -8.9705221,
+        39.564264
+      ],
+      "center": [
+        -8.9707382,
+        39.5640863
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_2",
+      "url": "/city-data/alcobaca/chunks/c_6_2.json",
+      "bounds": [
+        -8.971613,
+        39.5509955,
+        -8.9707405,
+        39.5512837
+      ],
+      "center": [
+        -8.9711767,
+        39.5511396
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_3",
+      "url": "/city-data/alcobaca/chunks/c_6_3.json",
+      "bounds": [
+        -8.9716268,
+        39.5513388,
+        -8.97068,
+        39.552151
+      ],
+      "center": [
+        -8.9711534,
+        39.5517449
+      ],
+      "buildingCount": 13,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_4",
+      "url": "/city-data/alcobaca/chunks/c_6_4.json",
+      "bounds": [
+        -8.9714846,
+        39.5521923,
+        -8.9706932,
+        39.5529956
+      ],
+      "center": [
+        -8.9710889,
+        39.552594
+      ],
+      "buildingCount": 10,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_5",
+      "url": "/city-data/alcobaca/chunks/c_6_5.json",
+      "bounds": [
+        -8.9715613,
+        39.5532071,
+        -8.9707145,
+        39.5538086
+      ],
+      "center": [
+        -8.9711379,
+        39.5535079
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_6",
+      "url": "/city-data/alcobaca/chunks/c_6_6.json",
+      "bounds": [
+        -8.9712559,
+        39.5539935,
+        -8.9705745,
+        39.5546234
+      ],
+      "center": [
+        -8.9709152,
+        39.5543084
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_7",
+      "url": "/city-data/alcobaca/chunks/c_6_7.json",
+      "bounds": [
+        -8.9715173,
+        39.5549543,
+        -8.9715173,
+        39.5549543
+      ],
+      "center": [
+        -8.9715173,
+        39.5549543
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_8",
+      "url": "/city-data/alcobaca/chunks/c_6_8.json",
+      "bounds": [
+        -8.9709253,
+        39.5558002,
+        -8.9705054,
+        39.5564088
+      ],
+      "center": [
+        -8.9707153,
+        39.5561045
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_6_9",
+      "url": "/city-data/alcobaca/chunks/c_6_9.json",
+      "bounds": [
+        -8.9715016,
+        39.5569928,
+        -8.9710154,
+        39.5575351
+      ],
+      "center": [
+        -8.9712585,
+        39.557264
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_-12",
+      "url": "/city-data/alcobaca/chunks/c_7_-12.json",
+      "bounds": [
+        -8.9700213,
+        39.5384859,
+        -8.9700213,
+        39.5384859
+      ],
+      "center": [
+        -8.9700213,
+        39.5384859
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_-13",
+      "url": "/city-data/alcobaca/chunks/c_7_-13.json",
+      "bounds": [
+        -8.9697158,
+        39.5370894,
+        -8.9696532,
+        39.5375258
+      ],
+      "center": [
+        -8.9696845,
+        39.5373076
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_-14",
+      "url": "/city-data/alcobaca/chunks/c_7_-14.json",
+      "bounds": [
+        -8.9704641,
+        39.5365476,
+        -8.9697705,
+        39.5368432
+      ],
+      "center": [
+        -8.9701173,
+        39.5366954
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_-15",
+      "url": "/city-data/alcobaca/chunks/c_7_-15.json",
+      "bounds": [
+        -8.9699184,
+        39.5358455,
+        -8.9699184,
+        39.5358455
+      ],
+      "center": [
+        -8.9699184,
+        39.5358455
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_-3",
+      "url": "/city-data/alcobaca/chunks/c_7_-3.json",
+      "bounds": [
+        -8.9694779,
+        39.5459993,
+        -8.9694779,
+        39.5459993
+      ],
+      "center": [
+        -8.9694779,
+        39.5459993
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_-4",
+      "url": "/city-data/alcobaca/chunks/c_7_-4.json",
+      "bounds": [
+        -8.9702015,
+        39.5451477,
+        -8.9693434,
+        39.5458958
+      ],
+      "center": [
+        -8.9697725,
+        39.5455217
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_-7",
+      "url": "/city-data/alcobaca/chunks/c_7_-7.json",
+      "bounds": [
+        -8.970251,
+        39.5426087,
+        -8.9694709,
+        39.5431518
+      ],
+      "center": [
+        -8.9698609,
+        39.5428802
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_-8",
+      "url": "/city-data/alcobaca/chunks/c_7_-8.json",
+      "bounds": [
+        -8.970446,
+        39.5422346,
+        -8.970446,
+        39.5422346
+      ],
+      "center": [
+        -8.970446,
+        39.5422346
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_0",
+      "url": "/city-data/alcobaca/chunks/c_7_0.json",
+      "bounds": [
+        -8.9704264,
+        39.548634,
+        -8.9699393,
+        39.5492464
+      ],
+      "center": [
+        -8.9701829,
+        39.5489402
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_1",
+      "url": "/city-data/alcobaca/chunks/c_7_1.json",
+      "bounds": [
+        -8.9702275,
+        39.5495057,
+        -8.9694603,
+        39.5501923
+      ],
+      "center": [
+        -8.9698439,
+        39.549849
+      ],
+      "buildingCount": 8,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_10",
+      "url": "/city-data/alcobaca/chunks/c_7_10.json",
+      "bounds": [
+        -8.9704577,
+        39.5576173,
+        -8.9695616,
+        39.5580732
+      ],
+      "center": [
+        -8.9700097,
+        39.5578452
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_11",
+      "url": "/city-data/alcobaca/chunks/c_7_11.json",
+      "bounds": [
+        -8.9704036,
+        39.559272,
+        -8.9693922,
+        39.5593217
+      ],
+      "center": [
+        -8.9698979,
+        39.5592968
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_12",
+      "url": "/city-data/alcobaca/chunks/c_7_12.json",
+      "bounds": [
+        -8.9704591,
+        39.5594264,
+        -8.9693864,
+        39.5602699
+      ],
+      "center": [
+        -8.9699227,
+        39.5598482
+      ],
+      "buildingCount": 13,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_13",
+      "url": "/city-data/alcobaca/chunks/c_7_13.json",
+      "bounds": [
+        -8.9704377,
+        39.5603074,
+        -8.9694378,
+        39.5609463
+      ],
+      "center": [
+        -8.9699377,
+        39.5606268
+      ],
+      "buildingCount": 9,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_14",
+      "url": "/city-data/alcobaca/chunks/c_7_14.json",
+      "bounds": [
+        -8.9703115,
+        39.561209,
+        -8.969567,
+        39.5617046
+      ],
+      "center": [
+        -8.9699392,
+        39.5614568
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_16",
+      "url": "/city-data/alcobaca/chunks/c_7_16.json",
+      "bounds": [
+        -8.9704647,
+        39.5637993,
+        -8.9704647,
+        39.5637993
+      ],
+      "center": [
+        -8.9704647,
+        39.5637993
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_2",
+      "url": "/city-data/alcobaca/chunks/c_7_2.json",
+      "bounds": [
+        -8.9702787,
+        39.5508219,
+        -8.9696139,
+        39.5511471
+      ],
+      "center": [
+        -8.9699463,
+        39.5509845
+      ],
+      "buildingCount": 3,
+      "treeCount": 3
+    },
+    {
+      "chunkId": "c_7_3",
+      "url": "/city-data/alcobaca/chunks/c_7_3.json",
+      "bounds": [
+        -8.970389,
+        39.5514386,
+        -8.9693807,
+        39.55178
+      ],
+      "center": [
+        -8.9698848,
+        39.5516093
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_4",
+      "url": "/city-data/alcobaca/chunks/c_7_4.json",
+      "bounds": [
+        -8.9704316,
+        39.5521967,
+        -8.9695355,
+        39.5529787
+      ],
+      "center": [
+        -8.9699835,
+        39.5525877
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_5",
+      "url": "/city-data/alcobaca/chunks/c_7_5.json",
+      "bounds": [
+        -8.9697401,
+        39.5532232,
+        -8.9697401,
+        39.5532232
+      ],
+      "center": [
+        -8.9697401,
+        39.5532232
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_6",
+      "url": "/city-data/alcobaca/chunks/c_7_6.json",
+      "bounds": [
+        -8.9702792,
+        39.5545931,
+        -8.9700873,
+        39.554601
+      ],
+      "center": [
+        -8.9701832,
+        39.554597
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_7",
+      "url": "/city-data/alcobaca/chunks/c_7_7.json",
+      "bounds": [
+        -8.9703633,
+        39.5550178,
+        -8.9698044,
+        39.5556889
+      ],
+      "center": [
+        -8.9700838,
+        39.5553534
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_8",
+      "url": "/city-data/alcobaca/chunks/c_7_8.json",
+      "bounds": [
+        -8.9703372,
+        39.5561487,
+        -8.9703372,
+        39.5561487
+      ],
+      "center": [
+        -8.9703372,
+        39.5561487
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_7_9",
+      "url": "/city-data/alcobaca/chunks/c_7_9.json",
+      "bounds": [
+        -8.9702489,
+        39.5575345,
+        -8.9702489,
+        39.5575345
+      ],
+      "center": [
+        -8.9702489,
+        39.5575345
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_-12",
+      "url": "/city-data/alcobaca/chunks/c_8_-12.json",
+      "bounds": [
+        -8.9691833,
+        39.5378727,
+        -8.9691833,
+        39.5378727
+      ],
+      "center": [
+        -8.9691833,
+        39.5378727
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_-13",
+      "url": "/city-data/alcobaca/chunks/c_8_-13.json",
+      "bounds": [
+        -8.9690767,
+        39.5375362,
+        -8.9690767,
+        39.5375362
+      ],
+      "center": [
+        -8.9690767,
+        39.5375362
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_-14",
+      "url": "/city-data/alcobaca/chunks/c_8_-14.json",
+      "bounds": [
+        -8.9689339,
+        39.5363212,
+        -8.9682327,
+        39.5368284
+      ],
+      "center": [
+        -8.9685833,
+        39.5365748
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_-15",
+      "url": "/city-data/alcobaca/chunks/c_8_-15.json",
+      "bounds": [
+        -8.9688448,
+        39.5355156,
+        -8.9682469,
+        39.5359806
+      ],
+      "center": [
+        -8.9685458,
+        39.5357481
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_-2",
+      "url": "/city-data/alcobaca/chunks/c_8_-2.json",
+      "bounds": [
+        -8.9691853,
+        39.547472,
+        -8.9684584,
+        39.5475275
+      ],
+      "center": [
+        -8.9688218,
+        39.5474998
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_-3",
+      "url": "/city-data/alcobaca/chunks/c_8_-3.json",
+      "bounds": [
+        -8.969066,
+        39.5463288,
+        -8.968598,
+        39.5465466
+      ],
+      "center": [
+        -8.968832,
+        39.5464377
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_-4",
+      "url": "/city-data/alcobaca/chunks/c_8_-4.json",
+      "bounds": [
+        -8.9693057,
+        39.5453511,
+        -8.9693057,
+        39.5453511
+      ],
+      "center": [
+        -8.9693057,
+        39.5453511
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_-5",
+      "url": "/city-data/alcobaca/chunks/c_8_-5.json",
+      "bounds": [
+        -8.9691891,
+        39.5442834,
+        -8.9691891,
+        39.5442834
+      ],
+      "center": [
+        -8.9691891,
+        39.5442834
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_0",
+      "url": "/city-data/alcobaca/chunks/c_8_0.json",
+      "bounds": [
+        -8.9692311,
+        39.549416,
+        -8.9682279,
+        39.549487
+      ],
+      "center": [
+        -8.9687295,
+        39.5494515
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_1",
+      "url": "/city-data/alcobaca/chunks/c_8_1.json",
+      "bounds": [
+        -8.9689558,
+        39.5495179,
+        -8.9681599,
+        39.5502221
+      ],
+      "center": [
+        -8.9685578,
+        39.54987
+      ],
+      "buildingCount": 8,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_10",
+      "url": "/city-data/alcobaca/chunks/c_8_10.json",
+      "bounds": [
+        -8.9692373,
+        39.557603,
+        -8.9681902,
+        39.5584182
+      ],
+      "center": [
+        -8.9687137,
+        39.5580106
+      ],
+      "buildingCount": 16,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_11",
+      "url": "/city-data/alcobaca/chunks/c_8_11.json",
+      "bounds": [
+        -8.969152,
+        39.5584899,
+        -8.9683231,
+        39.5592489
+      ],
+      "center": [
+        -8.9687376,
+        39.5588694
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_12",
+      "url": "/city-data/alcobaca/chunks/c_8_12.json",
+      "bounds": [
+        -8.9692732,
+        39.5595664,
+        -8.9681435,
+        39.5600124
+      ],
+      "center": [
+        -8.9687083,
+        39.5597894
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_13",
+      "url": "/city-data/alcobaca/chunks/c_8_13.json",
+      "bounds": [
+        -8.9690152,
+        39.5604125,
+        -8.9686036,
+        39.5609438
+      ],
+      "center": [
+        -8.9688094,
+        39.5606782
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_14",
+      "url": "/city-data/alcobaca/chunks/c_8_14.json",
+      "bounds": [
+        -8.9692014,
+        39.5613436,
+        -8.9687831,
+        39.5616722
+      ],
+      "center": [
+        -8.9689922,
+        39.5615079
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_2",
+      "url": "/city-data/alcobaca/chunks/c_8_2.json",
+      "bounds": [
+        -8.9692173,
+        39.550846,
+        -8.9682218,
+        39.551219
+      ],
+      "center": [
+        -8.9687195,
+        39.5510325
+      ],
+      "buildingCount": 10,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_3",
+      "url": "/city-data/alcobaca/chunks/c_8_3.json",
+      "bounds": [
+        -8.9692449,
+        39.5513083,
+        -8.9682597,
+        39.5519749
+      ],
+      "center": [
+        -8.9687523,
+        39.5516416
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_4",
+      "url": "/city-data/alcobaca/chunks/c_8_4.json",
+      "bounds": [
+        -8.969057,
+        39.5522044,
+        -8.9686776,
+        39.5529418
+      ],
+      "center": [
+        -8.9688673,
+        39.5525731
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_5",
+      "url": "/city-data/alcobaca/chunks/c_8_5.json",
+      "bounds": [
+        -8.9692608,
+        39.5533519,
+        -8.9682243,
+        39.5538913
+      ],
+      "center": [
+        -8.9687425,
+        39.5536216
+      ],
+      "buildingCount": 5,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_8",
+      "url": "/city-data/alcobaca/chunks/c_8_8.json",
+      "bounds": [
+        -8.9692816,
+        39.5557985,
+        -8.9682167,
+        39.5566385
+      ],
+      "center": [
+        -8.9687492,
+        39.5562185
+      ],
+      "buildingCount": 12,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_8_9",
+      "url": "/city-data/alcobaca/chunks/c_8_9.json",
+      "bounds": [
+        -8.9691243,
+        39.5567823,
+        -8.9682134,
+        39.5574576
+      ],
+      "center": [
+        -8.9686689,
+        39.55712
+      ],
+      "buildingCount": 10,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_9_-1",
+      "url": "/city-data/alcobaca/chunks/c_9_-1.json",
+      "bounds": [
+        -8.9676211,
+        39.5483249,
+        -8.9676211,
+        39.5483249
+      ],
+      "center": [
+        -8.9676211,
+        39.5483249
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_9_-12",
+      "url": "/city-data/alcobaca/chunks/c_9_-12.json",
+      "bounds": [
+        -8.9671987,
+        39.5383933,
+        -8.9671987,
+        39.5383933
+      ],
+      "center": [
+        -8.9671987,
+        39.5383933
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_9_-14",
+      "url": "/city-data/alcobaca/chunks/c_9_-14.json",
+      "bounds": [
+        -8.9681006,
+        39.5361608,
+        -8.9681006,
+        39.5361608
+      ],
+      "center": [
+        -8.9681006,
+        39.5361608
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_9_-15",
+      "url": "/city-data/alcobaca/chunks/c_9_-15.json",
+      "bounds": [
+        -8.967803,
+        39.5352373,
+        -8.967355,
+        39.5356841
+      ],
+      "center": [
+        -8.967579,
+        39.5354607
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_9_-16",
+      "url": "/city-data/alcobaca/chunks/c_9_-16.json",
+      "bounds": [
+        -8.9671705,
+        39.5349343,
+        -8.9671705,
+        39.5349343
+      ],
+      "center": [
+        -8.9671705,
+        39.5349343
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_9_-2",
+      "url": "/city-data/alcobaca/chunks/c_9_-2.json",
+      "bounds": [
+        -8.9672914,
+        39.5476164,
+        -8.9672914,
+        39.5476164
+      ],
+      "center": [
+        -8.9672914,
+        39.5476164
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_9_-4",
+      "url": "/city-data/alcobaca/chunks/c_9_-4.json",
+      "bounds": [
+        -8.9677975,
+        39.5455555,
+        -8.9674121,
+        39.5458242
+      ],
+      "center": [
+        -8.9676048,
+        39.5456899
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_9_0",
+      "url": "/city-data/alcobaca/chunks/c_9_0.json",
+      "bounds": [
+        -8.9674861,
+        39.5486281,
+        -8.9670158,
+        39.5493849
+      ],
+      "center": [
+        -8.967251,
+        39.5490065
+      ],
+      "buildingCount": 4,
+      "treeCount": 1
+    },
+    {
+      "chunkId": "c_9_1",
+      "url": "/city-data/alcobaca/chunks/c_9_1.json",
+      "bounds": [
+        -8.9681155,
+        39.5498802,
+        -8.9676472,
+        39.5502341
+      ],
+      "center": [
+        -8.9678813,
+        39.5500572
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_9_10",
+      "url": "/city-data/alcobaca/chunks/c_9_10.json",
+      "bounds": [
+        -8.968003,
+        39.5583389,
+        -8.9679158,
+        39.5584211
+      ],
+      "center": [
+        -8.9679594,
+        39.55838
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_9_11",
+      "url": "/city-data/alcobaca/chunks/c_9_11.json",
+      "bounds": [
+        -8.9677826,
+        39.5585248,
+        -8.9670908,
+        39.5590697
+      ],
+      "center": [
+        -8.9674367,
+        39.5587972
+      ],
+      "buildingCount": 7,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_9_12",
+      "url": "/city-data/alcobaca/chunks/c_9_12.json",
+      "bounds": [
+        -8.9680894,
+        39.5595349,
+        -8.9680185,
+        39.5595379
+      ],
+      "center": [
+        -8.9680539,
+        39.5595364
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_9_17",
+      "url": "/city-data/alcobaca/chunks/c_9_17.json",
+      "bounds": [
+        -8.9678981,
+        39.5642481,
+        -8.9678981,
+        39.5642481
+      ],
+      "center": [
+        -8.9678981,
+        39.5642481
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_9_2",
+      "url": "/city-data/alcobaca/chunks/c_9_2.json",
+      "bounds": [
+        -8.9679533,
+        39.5504991,
+        -8.9675333,
+        39.5512559
+      ],
+      "center": [
+        -8.9677433,
+        39.5508775
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_9_3",
+      "url": "/city-data/alcobaca/chunks/c_9_3.json",
+      "bounds": [
+        -8.9674466,
+        39.5513904,
+        -8.9673936,
+        39.5515414
+      ],
+      "center": [
+        -8.9674201,
+        39.5514659
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_9_5",
+      "url": "/city-data/alcobaca/chunks/c_9_5.json",
+      "bounds": [
+        -8.9672582,
+        39.5535771,
+        -8.9671903,
+        39.5537913
+      ],
+      "center": [
+        -8.9672243,
+        39.5536842
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_9_6",
+      "url": "/city-data/alcobaca/chunks/c_9_6.json",
+      "bounds": [
+        -8.9673505,
+        39.5543163,
+        -8.9673505,
+        39.5543163
+      ],
+      "center": [
+        -8.9673505,
+        39.5543163
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_9_7",
+      "url": "/city-data/alcobaca/chunks/c_9_7.json",
+      "bounds": [
+        -8.9679095,
+        39.5551348,
+        -8.9670159,
+        39.5557666
+      ],
+      "center": [
+        -8.9674627,
+        39.5554507
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_9_8",
+      "url": "/city-data/alcobaca/chunks/c_9_8.json",
+      "bounds": [
+        -8.9677813,
+        39.5557825,
+        -8.967095,
+        39.5566629
+      ],
+      "center": [
+        -8.9674381,
+        39.5562227
+      ],
+      "buildingCount": 10,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_9_9",
+      "url": "/city-data/alcobaca/chunks/c_9_9.json",
+      "bounds": [
+        -8.9679532,
+        39.556702,
+        -8.9669913,
+        39.5575601
+      ],
+      "center": [
+        -8.9674723,
+        39.5571311
+      ],
+      "buildingCount": 13,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_12_-1",
+      "url": "/city-data/alcobaca/chunks/c_12_-1.json",
+      "bounds": [
+        -8.9636262,
+        39.5477468,
+        -8.9633778,
+        39.5478611
+      ],
+      "center": [
+        -8.963502,
+        39.54780395
+      ],
+      "buildingCount": 1,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_12_12",
+      "url": "/city-data/alcobaca/chunks/c_12_12.json",
+      "bounds": [
+        -8.9639018,
+        39.5598319,
+        -8.9634698,
+        39.5602148
+      ],
+      "center": [
+        -8.9636858,
+        39.560023349999994
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_12_13",
+      "url": "/city-data/alcobaca/chunks/c_12_13.json",
+      "bounds": [
+        -8.9637576,
+        39.5602745,
+        -8.9634873,
+        39.560456
+      ],
+      "center": [
+        -8.963622449999999,
+        39.560365250000004
+      ],
+      "buildingCount": 3,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_13_0",
+      "url": "/city-data/alcobaca/chunks/c_13_0.json",
+      "bounds": [
+        -8.9632005,
+        39.548606,
+        -8.9624909,
+        39.5495
+      ],
+      "center": [
+        -8.962845699999999,
+        39.549053
+      ],
+      "buildingCount": 6,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_13_1",
+      "url": "/city-data/alcobaca/chunks/c_13_1.json",
+      "bounds": [
+        -8.963497,
+        39.5494511,
+        -8.9623071,
+        39.5503549
+      ],
+      "center": [
+        -8.96290205,
+        39.549903
+      ],
+      "buildingCount": 15,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_13_12",
+      "url": "/city-data/alcobaca/chunks/c_13_12.json",
+      "bounds": [
+        -8.9630991,
+        39.5600396,
+        -8.962713,
+        39.5602191
+      ],
+      "center": [
+        -8.96290605,
+        39.56012935
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_13_13",
+      "url": "/city-data/alcobaca/chunks/c_13_13.json",
+      "bounds": [
+        -8.9633688,
+        39.5603411,
+        -8.962441,
+        39.5612284
+      ],
+      "center": [
+        -8.9629049,
+        39.560784749999996
+      ],
+      "buildingCount": 8,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_13_2",
+      "url": "/city-data/alcobaca/chunks/c_13_2.json",
+      "bounds": [
+        -8.9632045,
+        39.5503308,
+        -8.962182,
+        39.5511835
+      ],
+      "center": [
+        -8.962693250000001,
+        39.550757149999995
+      ],
+      "buildingCount": 11,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_14_1",
+      "url": "/city-data/alcobaca/chunks/c_14_1.json",
+      "bounds": [
+        -8.9624121,
+        39.5500587,
+        -8.9619734,
+        39.5504606
+      ],
+      "center": [
+        -8.96219275,
+        39.55025965
+      ],
+      "buildingCount": 4,
+      "treeCount": 0
+    },
+    {
+      "chunkId": "c_14_2",
+      "url": "/city-data/alcobaca/chunks/c_14_2.json",
+      "bounds": [
+        -8.962231,
+        39.5503881,
+        -8.9619217,
+        39.5508159
+      ],
+      "center": [
+        -8.96207635,
+        39.550602
+      ],
+      "buildingCount": 2,
+      "treeCount": 0
+    }
+  ]
+}

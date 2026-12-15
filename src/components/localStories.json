@@ -1,0 +1,262 @@
+{
+  "castle": [
+    [
+      "A vigia",
+      "The lookout",
+      "Sobe a colina e olha para o vale. Se fosses sentinela, que caminho vigiavas primeiro?",
+      "Climb the hill and look down into the valley. If you were the lookout, which road would you watch first?"
+    ],
+    [
+      "Uma torre cai",
+      "A tower falls",
+      "Em 1755 a terra tremeu. Uma torre do castelo que servia de prisão desabou.",
+      "In 1755 the ground shook. A tower of the castle that had served as a prison came crashing down."
+    ],
+    [
+      "O desenho das pedras",
+      "The outline in stone",
+      "Segue com o dedo as pedras que ficaram. Consegues imaginar a muralha a fechar o cimo do monte?",
+      "Trace the remaining stones with your finger. Can you picture a wall wrapping around the hilltop?"
+    ]
+  ],
+  "market": [
+    [
+      "Antes das bancas",
+      "Before the stalls",
+      "Imagina chegar à vila com um cesto de maçãs. Na praça junto ao mosteiro já ouves os vendedores.",
+      "Imagine arriving in town with a basket of apples. You can already hear the sellers in the square beside the monastery."
+    ],
+    [
+      "Uma troca",
+      "A trade",
+      "No mercado de outros tempos, agricultores e artesãos trocavam produtos. Quantas maçãs darias por uma tigela de barro?",
+      "At the old market, farmers and craftspeople traded their goods. How many apples would you give for a clay bowl?"
+    ],
+    [
+      "Debaixo do mesmo teto",
+      "Under one roof",
+      "O Mercado Municipal abriu em 1966. Hoje, quando escolhes uma maçã, também podes conhecer quem a cultivou.",
+      "The municipal market opened in 1966. Today, when you pick out an apple, you can also meet the person who grew it."
+    ]
+  ],
+  "hall": [
+    [
+      "Uma casa cor-de-rosa",
+      "A pink house",
+      "Antes de ser a casa da cidade, este palacete foi uma casa de família. Olha para os telhados altos.",
+      "Before it became the home of the city council, this mansion was a family home. Look at those steep roofs."
+    ],
+    [
+      "Do outro lado do mar",
+      "Across the ocean",
+      "Em 1890, Francisco Oriol Pena construiu aqui um palacete com influências do Brasil.",
+      "In 1890, Francisco Oriol Pena built a mansion here with architectural influences from Brazil."
+    ],
+    [
+      "A porta abre-se",
+      "The door opens",
+      "No fim dos anos quarenta, a Câmara mudou-se para aqui. Que ideia para a cidade levarias pela porta da frente?",
+      "In the late nineteen forties, the council moved in. What idea for the city would you carry through the front door?"
+    ]
+  ],
+  "conceicao": [
+    [
+      "Uma pista",
+      "A clue",
+      "Procura a igreja pequena junto ao rio. Neste lugar há uma pista para descobrir a história dos primeiros monges.",
+      "Find the little church near the river. This spot holds a clue to the story of the first monks."
+    ],
+    [
+      "Santa Maria a Velha",
+      "Old Saint Mary",
+      "Aqui existiu uma igreja conhecida por Santa Maria a Velha. Durante séculos, os moradores reuniram-se nela.",
+      "A church known as Santa Maria a Velha stood here. For centuries, people gathered in it as their parish church."
+    ],
+    [
+      "Um nome novo",
+      "A new name",
+      "A igreja foi transformada. Hoje conhecemo-la como Nossa Senhora da Conceição. Imagina as vozes que estas pedras terão ouvido.",
+      "The church changed over time. Today we know it as Our Lady of the Conception. Imagine the voices these stones have heard."
+    ]
+  ],
+  "mercy": [
+    [
+      "O sino da colina",
+      "The hillside bell",
+      "À subida da rua encontra uma porta de pedra. Imagina o som de um sino a chamar os vizinhos.",
+      "Up the street, find a stone doorway. Imagine a bell calling the neighbours together."
+    ],
+    [
+      "Uma missão",
+      "A mission",
+      "Em 1563 nasceu a Misericórdia de Alcobaça. Ajudar quem precisava era uma tarefa partilhada.",
+      "In 1563 the Misericórdia of Alcobaça was founded. Helping neighbours in need became a shared task."
+    ],
+    [
+      "Mãos à obra",
+      "Helping hands",
+      "A igreja é dedicada a Nossa Senhora da Visitação. Se um vizinho precisasse de uma visita, o que lhe levarias?",
+      "The church is dedicated to Our Lady of the Visitation. If a neighbour needed a visit, what would you bring?"
+    ]
+  ],
+  "chapel": [
+    [
+      "Entre as murtas",
+      "Among the myrtles",
+      "Procura no jardim do mosteiro uma capela pequena. Dentro dela há uma viagem contada nas paredes.",
+      "Look for a small chapel in the monastery garden. Inside, a journey unfolds across the walls."
+    ],
+    [
+      "Um desenho de 1716",
+      "A design from 1716",
+      "Frei Luís de São José desenhou a capela. Depois chegaram os azulejos, como páginas de um livro azul e branco.",
+      "Friar Luís de São José designed the chapel. Then came the tiles, like pages in a blue and white book."
+    ],
+    [
+      "A viagem",
+      "The journey",
+      "Os painéis contam a fuga da Sagrada Família para o Egito e o regresso a casa. Que cena desenharias num azulejo?",
+      "The panels tell of the Holy Family fleeing to Egypt and returning home. What scene would you paint on a tile?"
+    ]
+  ],
+  "rino": [
+    [
+      "A torre azul",
+      "The blue tower",
+      "Olha por cima do portão. Uma torre azul espreita entre as árvores. Quantas janelas encontras lá no alto?",
+      "Look over the gate. A blue tower peeks through the trees. How many windows can you spot at the top?"
+    ],
+    [
+      "Uma casa nova",
+      "A new home",
+      "Entre 1891 e 1892 foi construída aqui a casa de José Pereira da Silva Rino.",
+      "Between 1891 and 1892, a home was built here for José Pereira da Silva Rino."
+    ],
+    [
+      "Uma oferta",
+      "A gift",
+      "Nos anos setenta, Maria Cristina Rino doou a casa à congregação de São José de Cluny. O portão abriu-se para uma nova história.",
+      "In the nineteen seventies, Maria Cristina Rino gave the house to the Sisters of Saint Joseph of Cluny. The gate opened on a new story."
+    ]
+  ],
+  "cinema": [
+    [
+      "Um bilhete para a estreia",
+      "An opening night ticket",
+      "Imagina um bilhete de papel na tua mão. É dezembro de 1944. As portas do novo Cine-Teatro de Alcobaça vão abrir.",
+      "Imagine a paper ticket in your hand. It is December 1944. The doors of the new theatre in Alcobaça are about to open."
+    ],
+    [
+      "O desenho dos Korrodi",
+      "A family design",
+      "Ernesto e Camilo Korrodi, pai e filho, desenharam o edifício. Segue com o dedo as linhas verticais da fachada.",
+      "Ernesto and Camilo Korrodi, father and son, designed the building. Trace the tall lines of the façade with your finger."
+    ],
+    [
+      "Outra vez em cena",
+      "Back on stage",
+      "Em 2004 a sala reabriu. As luzes apagam-se. O que gostavas de ver atrás do pano vermelho?",
+      "In 2004 the theatre reopened. The lights dim. What would you like to see behind the red curtain?"
+    ]
+  ],
+  "hospital": [
+    [
+      "Do outro lado do mar",
+      "Across the sea",
+      "No século dezanove, alguns alcobacenses voltaram do Brasil com uma ideia. Queriam ajudar a construir um hospital na sua terra.",
+      "In the nineteenth century, people from Alcobaça returned from Brazil with an idea. They wanted to help build a hospital in their home town."
+    ],
+    [
+      "Uma casa para cuidar",
+      "A place to care",
+      "Em 1890, a Misericórdia construiu o hospital. Bernardino Lopes de Oliveira era então o seu provedor.",
+      "In 1890 the Misericórdia charity built the hospital. Bernardino Lopes de Oliveira led the charity at the time."
+    ],
+    [
+      "Um nome na fachada",
+      "A name above the door",
+      "O nome de Bernardino ficou na fachada. Imagina as histórias de quem atravessou esta porta para cuidar de outras pessoas.",
+      "Bernardino’s name stayed on the façade. Imagine the stories of those who walked through this door to care for others."
+    ]
+  ],
+  "panorama": [
+    [
+      "Uma segunda vida",
+      "A second life",
+      "Antes de se chamar Panorama, este edifício era o MercoAlcobaça. Como transformarias um espaço tão grande?",
+      "Before it was called Panorama, this building was MercoAlcobaça. What would you do with so much space?"
+    ],
+    [
+      "Sobe o pano",
+      "Curtain up",
+      "A cidade recuperou o edifício. Imagina o primeiro acorde de um concerto a encher o pavilhão.",
+      "The city gave the building a new life. Imagine the first chord of a concert filling the hall."
+    ],
+    [
+      "Muda o jogo",
+      "A change of scene",
+      "O palco sai e entra uma baliza. Aqui também se joga andebol. Consegues imaginar o som da bola a bater no chão?",
+      "Out goes the stage and in comes a goal. Handball is played here too. Can you imagine the sound of the ball bouncing on the floor?"
+    ]
+  ],
+  "arts": [
+    [
+      "O armazém junto ao Baça",
+      "The riverside warehouse",
+      "Junto à ponte sobre o Baça, ouvia-se um trovão de madeira. Eram os tonéis a rolar para dentro do armazém de vinhos.",
+      "A wooden rumble echoed by the bridge over the Baça. Barrels were rolling into the wine warehouse."
+    ],
+    [
+      "O desenho da luz",
+      "Drawing with light",
+      "O escultor José Aurélio imaginou arte neste espaço. Repara como a luz desenha no chão outra escultura, feita de sombra.",
+      "The sculptor José Aurélio imagined art in this space. Look down. The light draws a second sculpture on the floor, made of shadow."
+    ],
+    [
+      "Uma galeria para todos",
+      "A gallery for everyone",
+      "Em 2007, o Armazém das Artes abriu ao público. Se pudesses expor aqui uma obra, que forma darias ao rio?",
+      "In 2007, the arts centre opened to visitors. If you could show a work here, what shape would you give the river?"
+    ]
+  ],
+  "wine": [
+    [
+      "Um cacho a caminho",
+      "A travelling bunch",
+      "Em 1875, António Raposo de Magalhães mandou construir uma adega em Alcobaça. Segue este cacho desde a vinha até ao portão.",
+      "In 1875, António Raposo de Magalhães had a wine cellar built in Alcobaça. Follow this bunch of grapes from the vineyard to the gate."
+    ],
+    [
+      "A força de um parafuso",
+      "One powerful screw",
+      "Na prensa, uma volta da roda faz descer a madeira. As uvas apertam-se e o sumo corre pela bica. Chama-se mosto.",
+      "At the press, a turn of the wheel pushes the wood down. The grapes are squeezed and juice flows from the spout. It is called must."
+    ],
+    [
+      "De adega a museu",
+      "From cellar to museum",
+      "A adega tornou-se museu. Entre milhares de peças há tonéis enormes e pequenos rótulos. Qual deles caberia no teu bolso?",
+      "The cellar became a museum. Among thousands of objects are giant barrels and tiny labels. Which one would fit in your pocket?"
+    ]
+  ],
+  "hotel": [
+    [
+      "O céu emoldurado",
+      "A frame for the sky",
+      "Há um lugar no Mosteiro onde o céu parece um quadrado. É o pátio do Claustro do Rachadouro. Espreita por um dos arcos.",
+      "There is a place in the monastery where the sky looks square. It is the Rachadouro courtyard. Peek through one of its arches."
+    ],
+    [
+      "Pedra sobre papel",
+      "Stone on paper",
+      "O arquiteto Eduardo Souto de Moura desenhou um hotel para estas alas. Vê como o desenho se dobra até ganhar paredes.",
+      "Architect Eduardo Souto de Moura designed a hotel for these wings. Watch the drawing fold up and grow walls."
+    ],
+    [
+      "Uma janela acesa",
+      "A light in the window",
+      "Em 2022, o Montebelo recebeu os primeiros hóspedes. Quando anoitece, cada janela acesa parece uma lanterna no claustro.",
+      "In 2022, Montebelo welcomed its first guests. As night falls, every lit window looks like a lantern in the cloister."
+    ]
+  ]
+}

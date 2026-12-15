@@ -1,0 +1,33 @@
+import type {Frontage} from './Frontage';
+
+// Visual interpretations of the rectified Alcobaça panoramas. Key by footprint,
+// retaining surveyed blind edges and window centres unless the row is legible.
+export const observedFronts:Record<string,Partial<Frontage>>={
+  osm_way_1120540632:{paint:'#fff0cd',trim:'#514841',sash:'arched',rail:'gallery',balconies:[0,1,2,3],roof:'hip'},
+  lid_119:{paint:'#fcf1d8',trim:'#687471',shop:true,panels:true,roof:'flat',sash:'paired'},
+  osm_way_1119595524:{paint:'#f4e3bf',trim:'#ab8966',sash:'ribbon',balconies:[],roof:'gable'},
+  osm_way_1119595532:{paint:'#ead7b7',trim:'#7a6852',sash:'paired',bays:[5,5],roof:'hip'},
+  lid_125:{floors:2,bays:[6,6],paint:'#faf0da',rail:'iron',balconies:[0,1,2,3,4,5],trim:'#4a423b',sash:'french',door:3},
+  ovt_1ef042500aa64c4485ad650ae1a45309:{floors:2,bays:[2,3],paint:'#d9b677',trim:'#764732',sash:'french',balconies:[]},
+  ovt_96dc9352d74c4e928dba480fbf4ff10b:{paint:'#efbd54',trim:'#fff1d0',shop:true,sash:'paired',rail:'iron'},
+  ovt_7fe159338c6c4a0dac5196eae8975e53:{paint:'#eeb666',trim:'#305c58',garage:true,roof:'gable'},
+  osm_way_280914512:{floors:2,paint:'#f7eddb',trim:'#a5352d',bays:[7,10],sash:'ribbon',door:3,balconies:[],roof:'hip'},
+  osm_way_603300661:{floors:1,bays:[2,2],shop:true,trim:'#957f67',paint:'#ffefd4',roof:'flat'},
+  ovt_487e7ccd84fa412e8efe1b89d7eaae54:{floors:3,bays:[6,6],paint:'#d5b684',balconies:[3,4,5],band:'ce745e',sash:'paired',shop:true,rail:'slab',trim:'#a36448'},
+  osm_way_865615018:{paint:'#edcebd',trim:'#43443e',balconies:[1,2,3],rail:'gallery',garage:true},
+  osm_way_1120311672:{floors:1,paint:'#954b44',bays:[2,2],sash:'ribbon',roof:'flat',trim:'#722f28'},
+  osm_way_1120313960:{floors:2,bays:[3,3],trim:'#405d51',paint:'#db9c80',shutters:true,sash:'arched',roof:'gable'},
+  lid_161:{paint:'#f5e6cf',trim:'#bfa992',bays:[5,5],balconies:[0,1,2,3,4],rail:'slab',sash:'screen',roof:'flat'},
+  osm_way_1257896135:{paint:'#fff5da',trim:'#ecdbb9',sash:'screen',rail:'gallery'},
+  ovt_8b11238fe353426386373e6dc4ce6e2a:{paint:'#adcbc8',trim:'#729085',sash:'ribbon',bays:[4,4],balconies:[]},
+  osm_way_1120311682:{paint:'#fff2d6',trim:'#d8c6a9',garage:true,sash:'paired',rail:'iron',balconies:[0,1]},
+  ovt_b4e04418754d4b308d45e355342f9c7c:{floors:2,bays:[7,7],paint:'#ebcd93',trim:'#463533',sash:'arched',door:3,balconies:[],roof:'hip'},
+  lid_168:{paint:'#fff3df',trim:'#aa5147',rail:'iron',sash:'arched',shop:true,dormers:2},
+  osm_way_603299904:{paint:'#f9efdd',trim:'#4b392f',sash:'arched',rail:'stone',balconies:[1,2],door:2},
+  osm_way_1119643073:{paint:'#f9eddb',trim:'#3d4c47',shutters:true,sash:'french',roof:'hip'},
+  ovt_d2110ba0fe8f40fcb077e972c034aded:{paint:'#f3ede0',trim:'#53615a',rail:'iron',balconies:[1,2],sash:'french'},
+  osm_way_1266035293:{floors:1,paint:'#f8ecd5',bays:[3,3],door:1,trim:'#91806b',sash:'paired',roof:'hip'},
+  osm_way_1266035291:{paint:'#fcf1d9',trim:'#4a504e',sash:'arched',rail:'iron',dormers:3,balconies:[1,2,3]},
+  ovt_2809b628d2e34b68b3b21d34a7df7337:{paint:'#fff4dc',trim:'#5a4739',rail:'iron',sash:'french',dormers:2,balconies:[0,2]},
+  lid_90:{paint:'#fff2e1',trim:'#395751',sash:'paired',roof:'gable'},
+};

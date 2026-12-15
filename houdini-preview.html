@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WanderPop — Houdini house kit preview</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #efe6d2; font-family: system-ui, sans-serif; overflow: hidden; }
+    #ui { position: fixed; top: 8px; left: 8px; background: rgba(255,250,238,.9); padding: 8px 10px; border-radius: 8px; font-size: 12px; z-index: 2; max-width: 320px; }
+    #ui button { margin: 2px; }
+    #stats { margin-top: 6px; color: #5b4a35; white-space: pre; }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <b>Houdini house kit</b><br />
+    <span id="models"></span><br />
+    <label><input type="checkbox" id="paper" checked /> <b>papercraft style</b></label>
+    tilt-shift <input type="range" id="tilt" min="0" max="1.6" step="0.1" value="1" style="width:70px" /><br />
+    <label><input type="checkbox" id="masks" checked /> shared maps</label>
+    <label><input type="checkbox" id="bump" checked /> bump</label>
+    <label><input type="checkbox" id="hdri" checked /> HDRI reflections</label>
+    <label><input type="checkbox" id="sky" /> show sky</label><br />
+    exposure <input type="range" id="exp" min="0.3" max="2" step="0.05" value="1" style="width:70px" />
+    sky rotate <input type="range" id="rot" min="0" max="360" step="5" value="0" style="width:70px" /><br />
+    load HDRI <input type="file" id="hdrfile" accept=".hdr,.exr" style="width:170px" /><br />
+    <label><input type="checkbox" id="wire" /> wireframe</label>
+    <div id="stats"></div>
+  </div>
+  <script type="module" src="/src/debug/housePreview.ts"></script>
+</body>
+</html>

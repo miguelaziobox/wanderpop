@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0.0",
+  "cityId": "obidos",
+  "cityName": "Óbidos",
+  "acquiredAt": "2026-12-11",
+  "isSyntheticSample": false,
+  "counts": {
+    "buildings": 315,
+    "trees": 17,
+    "walkNodes": 1193,
+    "walkEdges": 1283,
+    "landmarks": 4
+  },
+  "heightSourceBreakdown": {
+    "estimated": 306,
+    "derived": 8,
+    "measured": 1
+  },
+  "roofTypeBreakdown": {
+    "gable": 227,
+    "hip": 73,
+    "shed": 15
+  },
+  "walkableHighwayTypes": {
+    "residential": 131,
+    "footway": 353,
+    "service": 61,
+    "pedestrian": 463,
+    "path": 88,
+    "track": 21,
+    "secondary": 17,
+    "unclassified": 102,
+    "steps": 47
+  },
+  "guidedRoute": {
+    "nodeCount": 56,
+    "lengthM": 551.1,
+    "entryNodeCoord": {
+      "id": "n_2620033521",
+      "lon": -9.1577932,
+      "lat": 39.3591935
+    },
+    "arrivalNodeCoord": {
+      "id": "n_11842919216",
+      "lon": -9.1570232,
+      "lat": 39.3632285
+    }
+  },
+  "controlPoints": [
+    {
+      "id": "castelo-obidos",
+      "name": "Castelo de Óbidos",
+      "slot": "hero",
+      "position": {
+        "lat": 39.3632,
+        "lon": -9.157
+      },
+      "assetStatus": "STYLIZED_BLOCKOUT",
+      "officialFeatureId": "osm:obidos-castle"
+    },
+    {
+      "id": "obidos-town-hall",
+      "name": "Junta Freguesia São Pedro, Santa Maria e Sobral da Lagoa",
+      "slot": "town_hall",
+      "position": {
+        "lat": 39.361055,
+        "lon": -9.156901
+      },
+      "assetStatus": "STYLIZED_BLOCKOUT",
+      "officialFeatureId": "way/299068783"
+    },
+    {
+      "id": "obidos-church_a",
+      "name": "Igreja (Matriz) de Santa Maria",
+      "slot": "church_a",
+      "position": {
+        "lat": 39.361943,
+        "lon": -9.156785
+      },
+      "assetStatus": "STYLIZED_BLOCKOUT",
+      "officialFeatureId": "way/147555812"
+    },
+    {
+      "id": "obidos-church_b",
+      "name": "Ermida de Nossa Senhora do Carmo",
+      "slot": "church_b",
+      "position": {
+        "lat": 39.363202,
+        "lon": -9.158785
+      },
+      "assetStatus": "STYLIZED_BLOCKOUT",
+      "officialFeatureId": "way/64836284"
+    }
+  ],
+  "motorwayCheckPassed": true,
+  "provenance": [
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL",
+      "acquiredAt": "2026-12-11",
+      "usageRightsVerified": false,
+      "notes": "Building footprints, pedestrian ways, parks, and municipal boundary extracted via Overpass API."
+    },
+    {
+      "name": "Direção-Geral do Território (DGT)",
+      "url": "https://www.dgterritorio.gov.pt/dados-abertos",
+      "license": "CC BY 4.0 (verify per dataset)",
+      "acquiredAt": null,
+      "usageRightsVerified": false,
+      "notes": "Pipeline ready for EPSG:3763 LiDAR DTM/DSM elevation integration via tools/geo/import_terrain.py."
+    },
+    {
+      "name": "Património Cultural — Mosteiro de Alcobaça",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=70185",
+      "license": "Public heritage reference (images not redistributed)",
+      "acquiredAt": "2026-12-11",
+      "usageRightsVerified": false,
+      "notes": "Architectural proportion reference only."
+    }
+  ]
+}

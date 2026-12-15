@@ -1,0 +1,49 @@
+.walk-top{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.walk-top>button{justify-self:start;min-height:44px;white-space:nowrap}
+.walk-top output,.walk-center span{
+  justify-self:end;color:#fff4d8;background:#183c34ed;border:1px solid #efcf97;
+  padding:8px 14px;border-radius:20px;font-variant-numeric:tabular-nums;white-space:nowrap
+}
+.wp-walk .walk-options{
+  display:flex;gap:3px;padding:4px;background:linear-gradient(150deg,#fff9e8,#f5e1bc);
+  border:1px solid #c3a576;border-radius:17px;box-shadow:0 3px #976443,0 6px 16px #39271130
+}
+.wp-walk .walk-options button{
+  display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;
+  height:auto;width:auto;font:inherit;padding:8px 15px;border:0;border-radius:12px;
+  background:transparent;box-shadow:none
+}
+.wp-walk .walk-options button:hover{background:#e8d7b6}
+.wp-walk .walk-options button[aria-pressed=true],.wp-walk [data-control=forward]{
+  background:#215746;color:#fff4d8
+}
+.walk-options svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wp-walk .walk-center{position:absolute;left:50%;bottom:0;transform:translateX(-50%);flex-direction:column;gap:9px}
+.walk-center span{font-size:12px;padding:5px 12px}
+.wp-walk .walk-auto{font:700 14px var(--wp-font-sans)}
+.wp-walk .walk-auto[aria-pressed=true]{color:white;background:#a24027}
+@media(max-width:1020px),(pointer:coarse){.walk-center span{display:none}}
+@media(max-width:900px),(pointer:coarse) and (max-width:970px){
+  .wp-walk .walk-center{bottom:calc(100% + 15px)}
+  .wp-walk .walk-options button{padding:7px 11px;font-size:13px}
+}
+@media(max-width:630px){
+  .walk-top{display:flex;justify-content:space-between}
+  .walk-top>button{font-size:12px;padding:7px 9px}
+  .walk-top output{position:absolute;top:calc(79px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);font-size:12px;padding:5px 10px}
+  .walk-top .walk-options button{flex-direction:column;gap:2px;font-size:12px;min-width:57px;padding:4px 8px}
+  .wp-walk .drive-pads>div:not(.walk-center) button{width:clamp(44px,15vw,70px)}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .wp-walk .drive-pads>div:not(.walk-center) button{width:clamp(44px,8vw,60px);height:52px}
+  .wp-walk .drive-pads>div{gap:4px}
+  .wp-walk .walk-options button{padding:5px 8px;font-size:12px}
+  .wp-walk .walk-auto{font-size:12px}
+  .walk-top output{display:none}
+}
+@media(min-width:520px) and (max-height:500px) and (orientation:landscape){
+  .wp-walk .walk-center{bottom:0;left:46%}
+  .wp-walk .walk-center button{padding-inline:6px}
+}
+@media(min-width:701px) and (max-width:990px){.wp-views .drive-label{display:none}}
+@media(max-width:420px){.wp-views:has([data-testid=walk])>button:not(:first-child){padding-inline:3px;min-width:0}}

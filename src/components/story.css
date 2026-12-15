@@ -1,0 +1,82 @@
+.wp-story{box-sizing:border-box;overflow-x:clip;position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:clamp(10px,2.4vh,24px);background:linear-gradient(#1b201f99,transparent 30%,transparent 55%,#191712b8);color:#fff3d9;border:0;overflow-y:auto}
+.wp-story[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(100px,1fr) auto;justify-items:center;gap:8px}
+.wp-story::backdrop{background:#40230d12}
+.wp-story header,.wp-story footer{display:flex;gap:6px;align-items:center}
+.wp-story header{width:min(100%,1080px)}
+.wp-story strong{min-width:0;overflow-wrap:anywhere;margin-right:auto;font:italic 700 clamp(18px,3vw,30px) Georgia;text-shadow:0 2px 6px #382316}
+.wp-story button{border:0;cursor:pointer;border-radius:20px;padding:10px 15px;background:#21483e;color:#fff4d8;font:650 13px var(--wp-font-sans);min-height:39px}
+.wp-story header button{background:#142f29d9}
+.wp-story header button:last-child{font:24px/1 Georgia;padding:5px 13px}
+.wp-story button:hover,.wp-story button[aria-pressed=true],.wp-story button[aria-expanded=true]{background:#98472f;color:white}
+.wp-story button:disabled{opacity:.42;cursor:default}
+.wp-story section,.wp-story aside{color:#243d31;text-align:center;background:linear-gradient(100deg,#fff1ce,#fffaea 51%,#f7e2bb);border:1px solid #cfa470;border-radius:12px;box-shadow:inset 0 0 0 3px #fff3d59e,0 3px #a37a4d,0 8px 26px #19171355}
+.wp-story section{width:min(100%,704px);padding:13px 22px 15px}
+.wp-story h2{margin:8px 0 5px;font:italic 700 26px Georgia}
+.wp-story p{font:18px/1.35 Georgia;margin:5px auto 13px;text-wrap:pretty;max-width:65ch}
+.wp-story footer button{background:#e8d6b3;color:#243d31}
+.wp-story .story-next{margin-left:auto;background:#21483e;color:white}
+.story-steps{display:flex;gap:5px}
+.story-steps i{flex:1;background:#7d562529;height:3px}
+.story-steps b{display:block;height:100%;background:#a44532}
+.story-window{position:relative;display:grid;place-items:center;width:100%;min-height:0}
+.wp-story aside{position:absolute;max-width:min(420px,95vw);padding:18px;font:18px/1.45 Georgia;z-index:1;max-height:100%;overflow:auto}
+.paper-stage{position:absolute;inset:0;perspective:980px;filter:drop-shadow(0 8px 7px #22160465)}
+.wp-story:has(.paper-stage){background:radial-gradient(ellipse at center,#1d342e80,#152e2ad9);backdrop-filter:blur(4px)}
+.paper-stage svg{position:absolute;width:100%;height:100%;inset:0;overflow:visible;transform-origin:50% 78%;filter:drop-shadow(0 3px 0 #976940) drop-shadow(0 5px 6px #28170633)}
+.story-card{animation:stand-card .97s cubic-bezier(.16,.76,.32,1.12) both}
+.story-middle{animation-delay:.24s}
+.story-near{animation-delay:.48s}
+.paper-letter{animation:drift 6s ease-in-out infinite alternate}
+.paper-snow{animation:snow 4s linear infinite}
+.wp-story.is-paused *{animation-play-state:paused!important}
+.wp-story.still *{animation:none}
+@keyframes stand-card{from{transform:rotateX(-88deg);opacity:0}30%{opacity:1}to{transform:rotateX(0)}}
+@keyframes drift{from{transform:translate(-9px,-32px) rotate(-5deg);transform-origin:center}to{transform:translate(20px,12px) rotate(6deg);transform-origin:center}}
+@keyframes snow{to{transform:translate(-38px,142px);opacity:0}}
+@media(max-width:560px){
+ .wp-story button{padding:9px;font-size:12px}
+ .wp-story header,.wp-story footer{gap:4px}
+ .wp-story section{padding:10px}
+ .wp-story p{font-size:16px}
+ .wp-story h2{font-size:23px}
+}
+@media(max-height:500px){
+ .wp-story section{padding:7px 12px}
+ .wp-story h2{display:none}
+ .wp-story p{font-size:15px;margin:6px}
+ .wp-story button{min-height:30px;padding:6px 10px}
+}
+@media(prefers-reduced-motion:reduce){.wp-story *{animation:none!important}}
+.story-glow{position:absolute;inset:0;background:radial-gradient(ellipse,#ffc96e55,transparent 58%);animation:glow-in 2s both}
+@keyframes glow-in{from{opacity:0;transform:scale(.3)}}
+.wp-story:not(.still)[open]{animation:letter-in .75s both}
+@keyframes letter-in{from{background-color:#fae3b7}to{background-color:transparent}}
+.royal-seal{transform-origin:54px 70px;animation:seal-press .46s 1.15s both}
+.paper-current{animation:channel 2s linear infinite}
+.rising-stone{animation:stone-lift 1.7s .9s both}
+.keystone{animation:stone-drop .85s 2.6s both}
+.church-light{animation:light-shift 7s ease-in-out infinite alternate}
+@keyframes seal-press{from{transform:scale(1.7);opacity:0}70%{transform:scale(.88)}}
+@keyframes channel{to{stroke-dashoffset:-66}}
+@keyframes stone-lift{from{transform:translateY(130px);opacity:0}}
+@keyframes stone-drop{from{transform:translateY(-42px);opacity:0}}
+@keyframes light-shift{to{transform:skewX(8deg);opacity:.2}}
+.wp-story header button{white-space:nowrap;flex-shrink:0}
+@media(max-width:410px){.wp-story header strong{font-size:16px;text-wrap:balance}.wp-story header button{padding-inline:7px}}
+
+.press-screw{animation:wind-press 2.7s ease-in-out infinite alternate}
+@keyframes wind-press{from{transform:translateY(-13px)}to{transform:translateY(16px)}}
+
+.wp-story{height:100dvh;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
+@media(pointer:coarse){.wp-story button{min-height:44px}}
+@media(max-width:500px){
+  .wp-story header strong{font-size:16px;line-height:1.05}
+  .wp-story button{font-size:12px;padding:8px}
+  .wp-story footer button{padding-inline:6px}
+  .wp-story header button:last-child{padding-inline:10px}
+}
+@media(max-width:365px){
+  .wp-story footer{flex-wrap:wrap;justify-content:center}
+  .wp-story footer button{font-size:11px;padding:6px 5px}
+}
+

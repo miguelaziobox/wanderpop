@@ -1,0 +1,64 @@
+.wp-driving>:not(.wp-viewport,.wp-drive),.wp-driving .wp-viewport>:not(.wp-map-canvas),.wp-driving .maplibregl-marker,.wp-driving .wp-hints,.wp-driving .maplibregl-control-container{display:none!important}
+.wp-drive{position:absolute;inset:0;z-index:90;touch-action:none;user-select:none;color:#214b40;font:600 14px var(--wp-font-sans);padding:max(15px,env(safe-area-inset-top)) 16px}
+.wp-drive button,.drive-meter,.drive-top strong,.drive-hit,.drive-pads small{background:#fff5dfed;color:inherit;border:1px solid #c3a576;border-radius:14px;box-shadow:0 3px 0 #976443,0 6px 16px #39271130;padding:12px 16px;font:inherit}
+.wp-drive button{cursor:pointer;touch-action:none}
+.drive-top,.drive-pads,.drive-pads>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.drive-top button{white-space:nowrap}
+.drive-top strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drive-meter,.drive-hit{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.drive-meter{margin-top:11px;background:#193e35ed;color:#fff4d8;border-color:#efcf97;padding:5px 14px;font-variant-numeric:tabular-nums}
+.drive-meter b{font-size:23px}
+.drive-meter span{border-left:1px solid #f1e2c56b;margin-left:10px;padding-left:10px}
+.drive-hit{top:29%;background:#a24027;color:white}
+.drive-pads{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:3%;right:3%}
+.drive-pads button{font:700 29px sans-serif;width:clamp(49px,14vw,70px);height:clamp(55px,10vh,72px);padding:0}
+.drive-pads [data-action=gas]{color:white;background:#23614e}
+.drive-pads [data-action=brake]{color:white;background:#ae482d}
+.wp-drive button:not([data-control]):active,.wp-drive button[data-held]{transform:translateY(3px);box-shadow:none;background:#efbd76;color:#253b31}
+@media(max-width:1020px),(pointer:coarse){.drive-pads small{display:none}}
+@media(max-width:820px),(pointer:coarse){.drive-top button,.drive-top strong{padding:10px;font-size:12px}.wp-drive{padding-inline:9px}}
+@media(max-height:500px){.drive-meter{left:10px;transform:none}.drive-hit{top:17%}}
+
+@media(max-width:850px){.drive-label{display:none}}
+.drive-select{position:absolute;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px max(16px,env(safe-area-inset-bottom));background:linear-gradient(transparent 62%,#21150155);color:#20493e}
+.drive-select section{position:relative;text-align:center;width:min(510px,100%);background:linear-gradient(160deg,#fff9e8,#f5e1bc);padding:17px;border-radius:20px;box-shadow:0 4px #a97648,0 12px 45px #4526004d}
+.drive-select h2{margin:0;font:italic 700 25px Georgia,serif}
+.drive-select p{margin:6px 12px 14px;font:500 13px var(--wp-font-sans)}
+.drive-select section>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.drive-select button{cursor:pointer;border:1px solid #d5b888;border-radius:13px;font:700 14px var(--wp-font-sans);background:#fffaf0;color:inherit;padding:5px 5px 10px}
+.drive-select svg{display:block;width:100%;margin-bottom:4px}
+.drive-select button:hover,.drive-select button:focus-visible{background:#ffefd0;outline:2px solid #276554;transform:translateY(-2px)}
+.drive-select .garage-close{background:transparent;border:none;position:absolute;right:9px;top:8px;font-size:23px;padding:5px 11px}
+.wp-shell:has(.drive-select) :is(.wp-hints,.wp-views,.wp-city-bar,.wp-top-actions,.wp-journey-dock){display:none}
+.cockpit{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(#2b241f9c,transparent 11%)}
+.cockpit:before,.cockpit:after{content:'';position:absolute;top:-3%;width:clamp(22px,3vw,60px);height:105%;transform:skew(-7deg);left:-1%;background:linear-gradient(90deg,#63442c,#e7bd85 75%,#9f653e 80%,#50382a)}
+.cockpit:after{left:auto;right:-1%;transform:scaleX(-1) skew(-7deg)}
+.cockpit svg{position:absolute;width:100%;height:min(25vh,23vw);bottom:0;left:0;z-index:1}
+.drive-top{position:relative;z-index:2}
+.drive-pads{z-index:2}
+.drive-top strong{margin-right:auto;min-width:0}
+@media(max-width:600px){.drive-top{gap:4px}.drive-top button{padding:10px 7px}.drive-top strong{padding:9px 5px}.cockpit svg{width:181%;height:24vh;left:-3%}.drive-select section{padding:13px 10px}.drive-select button{font-size:12px}}
+@media(max-height:460px){.drive-select section{width:min(390px,100%);padding:8px}.drive-select p{margin:4px 0}.drive-select h2{font-size:19px}}
+
+.wp-drive,.drive-select{-webkit-touch-callout:none;-webkit-user-select:none;padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
+.drive-top button,.drive-select button{min-height:44px}
+.drive-pads{left:max(3%,env(safe-area-inset-left));right:max(3%,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+@media(max-width:600px) and (orientation:portrait){
+  .drive-top{display:grid;grid-template-columns:1fr auto auto;gap:8px}
+  .drive-top button:first-child{justify-self:start}
+  .drive-top strong{grid-row:2;grid-column:1/-1;width:100%;text-align:center;font-size:14px;padding:7px}
+  .drive-pads,.drive-pads>div{gap:5px}
+  .drive-pads button{width:clamp(45px,16vw,76px);height:clamp(55px,9dvh,80px)}
+  .drive-hit{top:34%}
+}
+@media(orientation:landscape) and (max-height:550px){
+  .wp-drive{padding-top:max(6px,env(safe-area-inset-top))}
+  .drive-top button,.drive-top strong{padding:8px;font-size:12px}
+  .drive-meter{left:max(10px,env(safe-area-inset-left));transform:none;margin-top:8px}
+  .drive-meter b{font-size:17px}
+  .drive-pads{bottom:max(10px,env(safe-area-inset-bottom))}
+  .drive-pads button{width:clamp(54px,8vw,68px)}
+  .drive-hit{top:28%}
+}
+@media(pointer:coarse) and (min-width:700px){.drive-pads button{width:78px;height:76px}}
+

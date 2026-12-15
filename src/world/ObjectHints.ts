@@ -1,0 +1,226 @@
+import * as T from 'three';
+import {keys,spots,type Surprise} from './Surprises';
+import type {BuildingRecord} from '@/schemas/citySchema';
+import type {Ground} from './PublicRealm';
+
+import {placeForBuilding,places,placeByKey,type Place} from './Places';
+type Kind=Surprise|'house'|'place';
+type Target={key:string;kind:Kind;x:number;y:number;z:number;car?:{x:number;y:number}};
+type Button={el:HTMLButtonElement;target:Target;u:number;v:number};
+// All faces of a merged building carry the same record index.
+export function buildingAtHit(hit:T.Intersection):BuildingRecord|undefined{
+  const records=hit.object.userData.simpleRecords as BuildingRecord[]|undefined;
+  if(!records||!hit.face)return;
+  const index=(hit.object as T.Mesh).geometry.getAttribute('buildingIndex');
+  if(index)return records[Math.round(index.getX(hit.face.a))];
+}
+
+function caption(kind:Kind,en:boolean){
+  return kind==='place'?(en?'Place':'Local'):kind==='house'?(en?'Unfold house':'Desdobrar casa'):spots[kind][en?1:0];
+}
+
+export function nearestHint<T extends {u:number;v:number}>(buttons:Iterable<T>,x:number,y:number){
+  let best:T|undefined,limit=84**2;
+  for(const button of buttons){
+    const distance=(button.u-x)**2+(button.v-y)**2;
+    if(distance<limit){best=button;limit=distance}
+  }
+  return best;
+}
+const height={bells:6,boat:1.6,cafe:2.6,water:3,castle:4,football:1,tennis:1};
+export function fixedTargets(){
+  const out:Target[]=[];
+  for(const kind of keys){
+    if(kind==='leaves'||kind==='car')continue;
+    const [,,x,y]=spots[kind];
+    if(kind==='tennis'){
+      for(const i of [-1.5,-.5,.5,1.5])out.push({kind,key:kind+i,x:99.435+i*16.56,y:380.915+i*1.735,z:1.8});
+    }else out.push({kind,key:kind,x,y,z:height[kind]});
+  }
+  out.push({kind:'water',key:'court-pond',x:303,y:385,z:2});
+  out.push({kind:'water',key:'garden',x:244.1,y:342,z:3});
+  return out;
+}
+
+// Project with the very same local transform as the 3D layer. Reuse DOM
+// buttons so moving cars retain keyboard focus and a tap never pans the map.
+export class ObjectHints {
+  private finds=(['apple','love'] as const).map(id=>{
+    const el=document.createElement('button');
+    el.className='wp-find wp-find-'+id;
+    el.type='button';
+    el.hidden=true;
+    el.onclick=e=>{e.stopPropagation();this.discover?.(id)};
+    return {el,id,x:id==='apple'?92:-41,y:id==='apple'?284:231};
+  });
+  private root=document.createElement('div');
+  private buttons=new Map<string,Button>();
+  private fixed=fixedTargets();
+  private trees:Target[]=[];
+  private p=new T.Vector4();
+  private matrix=new T.Matrix4();
+  private instance=new T.Matrix4();
+  private hover=document.createElement('div');
+  private cursor?:{x:number;y:number;clientX:number;clientY:number};
+  private lastTrace=-Infinity;
+  private pending?:number;
+  private enabled=false;
+  private en=false;
+  // Limit mesh queries on high-rate mice and refresh for moving cars.
+  private trace=(moving=false)=>{
+    if(!this.cursor||!this.enabled)return;
+    const elapsed=performance.now()-this.lastTrace;
+    if(moving&&elapsed<65){
+      // A stationary map may not render another frame after the final move.
+      this.pending??=window.setTimeout(()=>{
+        this.pending=undefined;
+        this.trace(true);
+      },Math.ceil(65-elapsed));
+      return;
+    }
+    if(!moving&&elapsed<180)return;
+    const {x,y,clientX,clientY}=this.cursor;
+    const kind=this.pick(clientX,clientY);
+    this.lastTrace=performance.now();
+    this.hover.classList.toggle('near',!!kind);
+    if(!kind)return;
+    this.hover.dataset.kind=typeof kind==='string'?kind:'place';
+    const label=typeof kind==='string'?caption(kind,this.en):kind.name;
+    const span=this.hover.firstElementChild!;
+    if(span.textContent!==label)span.textContent=label;
+    this.hover.style.setProperty('--shift',Math.max(82-x,Math.min(0,this.container.clientWidth-x-82))+'px');
+    this.hover.classList.toggle('below',y<66);
+  };
+  private pointer?:{x:number;y:number};
+  private current?:Button;
+  private timer?:number;
+  private refresh(){
+    const next=this.pointer&&nearestHint(this.buttons.values(),this.pointer.x,this.pointer.y);
+    if(next===this.current)return;
+    this.current?.el.classList.remove('near');
+    next?.el.classList.add('near');
+    this.current=next;
+  }
+  private leave=()=>{
+    window.clearTimeout(this.pending);
+    this.pending=undefined;
+    this.lastTrace=-Infinity;
+    this.cursor=undefined;
+    this.hover.classList.remove('near');
+    this.pointer=undefined;
+    this.refresh();
+  };
+  private move=(e:PointerEvent)=>{
+    if(e.buttons&&e.type==='pointermove'){this.leave();return}
+    const rect=this.container.getBoundingClientRect();
+    const x=e.clientX-rect.left,y=e.clientY-rect.top;
+    if(e.pointerType!=='touch'){
+      if(!(e.target instanceof HTMLCanvasElement)){this.leave();return}
+      this.pointer=undefined;
+      this.refresh();
+      this.cursor={x,y,clientX:e.clientX,clientY:e.clientY};
+      this.hover.style.transform='translate3d('+(x-21)+'px,'+(y-21)+'px,0)';
+      window.clearTimeout(this.timer);
+      this.trace(true);
+      return;
+    }
+    this.leave();
+    this.pointer={x,y};
+    this.refresh();
+    window.clearTimeout(this.timer);
+    if(e.pointerType==='touch')this.timer=window.setTimeout(this.leave,1500);
+  };
+  private exit=(e:PointerEvent)=>{if(e.pointerType!=='touch')this.leave()};
+  constructor(private container:HTMLElement,private activate:(target:Target)=>void,
+    private pick:(x:number,y:number)=>Kind|Place|undefined,
+    private discover?:(id:'apple'|'love')=>void){
+    this.hover.className='wp-target wp-hover';
+    this.hover.setAttribute('aria-hidden','true');
+    this.hover.appendChild(document.createElement('span'));
+    this.root.append(this.hover,...this.finds.map(f=>f.el));
+    this.root.className='wp-hints';
+    container.appendChild(this.root);
+    container.addEventListener('pointermove',this.move);
+    container.addEventListener('pointerdown',this.move);
+    container.addEventListener('pointerleave',this.exit);
+    container.addEventListener('pointercancel',this.leave);
+  }
+  setTrees(points:number[][],ground:Ground){
+    this.trees=points.map(([x,y,h],i)=>({key:'tree'+i,kind:'leaves',x,y,z:ground(x,y)+Math.min(18,h)*.88}));
+  }
+  clear(){
+    this.leave();
+    this.enabled=false;
+    for(const f of this.finds)f.el.hidden=true;
+    if(this.buttons.size){this.root.replaceChildren(this.hover,...this.finds.map(f=>f.el));this.buttons.clear()}
+  }
+  dispose(){
+    window.clearTimeout(this.timer);
+    this.container.removeEventListener('pointermove',this.move);
+    this.container.removeEventListener('pointerdown',this.move);
+    this.container.removeEventListener('pointerleave',this.exit);
+    this.container.removeEventListener('pointercancel',this.leave);
+    this.clear();this.root.remove();
+  }
+  draw(proj:T.Matrix4,world:T.Matrix4,w:number,h:number,zoom:number,pitch:number,en:boolean,
+    ground:Ground,buildings:BuildingRecord[],local:(lon:number,lat:number)=>{x:number;y:number},
+    cars?:T.InstancedMesh,sources?:({id:number;x:number;y:number}|undefined)[]){
+    this.enabled=true;this.en=en;this.trace();
+    this.matrix.multiplyMatrices(proj,world);
+    for(const {el,id,x,y} of this.finds){
+      const p=this.p.set(x,y,ground(x,y)+2,1).applyMatrix4(this.matrix);
+      el.hidden=zoom<18||p.w<=0||Math.abs(p.x)>p.w||Math.abs(p.y)>p.w||p.w>h*3.2;
+      if(el.hidden)continue;
+      const label=id==='apple'?(en?'Golden apple':'Maçã dourada'):'Pedro & Inês';
+      if(el.title!==label){el.title=label;el.setAttribute('aria-label',label)}
+      el.style.transform='translate3d('+((1+p.x/p.w)*w/2-22)+'px,'+((1-p.y/p.w)*h/2-22)+'px,0)';
+    }
+    const used=new Set<string>(),occupied:number[]=[];
+    const gap=zoom<18?60:42;
+    const add=(target:Target,absolute=false)=>{
+      const {x,y,z,key,kind}=target;
+      const p=this.p.set(x,y,absolute?z:ground(x,y)+z,1).applyMatrix4(this.matrix);
+      if(p.w<=0||Math.abs(p.z)>p.w||Math.abs(p.x)>p.w||Math.abs(p.y)>p.w)return;
+      if(pitch>66&&p.w>h*3.2)return;
+      const u=Math.round((1+p.x/p.w)*w/2),v=Math.round((1-p.y/p.w)*h/2)-11;
+      if(u<13||u>w-13||v<14||v>h-25)return;
+      for(let j=0;j<occupied.length;j+=2)if((occupied[j]-u)**2+(occupied[j+1]-v)**2<gap*gap)return;
+      occupied.push(u,v);used.add(key);
+      let button=this.buttons.get(key);
+      if(!button){
+        const el=document.createElement('button');
+        el.type='button';el.className='wp-target';el.dataset.kind=kind;
+        el.appendChild(document.createElement('span'));
+        button={el,target,u,v};
+        el.onclick=e=>{e.stopPropagation();this.activate(button!.target)};
+        this.root.appendChild(el);this.buttons.set(key,button);
+      }
+      button.target=target;button.u=u;button.v=v;
+      const label=kind==='place'?placeByKey(key.slice(4))!.name:caption(kind,en);
+      if(button.el.getAttribute('aria-label')!==label){
+        button.el.firstElementChild!.textContent=label;
+        button.el.setAttribute('aria-label',label);
+      }
+      button.el.style.setProperty('--shift',Math.max(82-u,Math.min(0,w-u-82))+'px');
+      button.el.classList.toggle('below',v<66);
+      button.el.style.transform='translate3d('+(u-21)+'px,'+(v-21)+'px,0)';
+    };
+    for(const t of this.fixed)add(t);
+    if(zoom>=16.25)for(const p of places){
+      if(!['abbey','castle','stadium','tennis','artur'].includes(p.key))add({kind:'place',key:'poi:'+p.key,x:p.x,y:p.y,z:p.key==='garden'?1.5:9});
+    }
+    if(zoom>=17.8&&cars)for(let i=0;i<cars.count;i++){
+      cars.getMatrixAt(i,this.instance);
+      const m=this.instance.elements,car=sources?.[i];
+      add({x:m[12],y:m[13],z:m[14]+1.72,kind:'car',key:car?'car'+car.id:'park'+i,car},true);
+    }
+    if(zoom>=18.3)for(const t of this.trees)add(t,true);
+    if(zoom>=18.6)for(const building of buildings){
+      if(placeForBuilding(building.id))continue;
+      const {x,y}=local(...building.centroid);
+      add({key:building.id,kind:'house',x,y,z:building.heightM+1});
+    }
+    for(const [key,b] of this.buttons)if(!used.has(key)){b.el.remove();this.buttons.delete(key)}
+    this.refresh();
+  }
+}

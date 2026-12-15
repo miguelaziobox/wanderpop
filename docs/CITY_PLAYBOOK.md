@@ -1,0 +1,323 @@
+# WanderPop city creation and task history
+
+Use START_HERE.md for routine work. Search this document by heading. Historical decisions describe Alcobaça unless labelled otherwise. The phase summaries below preserve the existing record. Older command transcripts were not available, so the commands here are reproducible recipes.
+
+## City stages
+
+1. **Inventory**. Choose a stable lowercase ASCII slug. Check CITY_CONFIGS in tools/geo/run_pipeline.py and CITY_CATALOG in src/app/config.ts for conflicts. Copy the structure of the closest existing city into a fresh entry. Verify WGS84 bounds (south, west, north, east), map origin, regional bounds, two camera positions, walk hint, hero landmark, names, translations and source rights. Record the evidence and gaps.
+2. **Data**. Check tools/geo/requirements-geo.txt in an isolated Python environment. Inspect output paths and caches before running. Work in a new city folder, preserve existing overrides and back up any populated output. Generation removes stale chunks. OSM is the base. Check Overture overlaps, DGT coverage and vertical datum before enabling enrichment. PT-TM06 is EPSG:3763. Keep height provenance. Preserve open rings, holes and orientation. Only deduplicate within 5 cm. Never trace restricted imagery.
+3. **Validate**. Inspect data_quality_report.json, manifest URLs, chunk index and schema parsing. Count structures by source, duplicates and gaps. Verify a connected pedestrian graph from entry to hero, tree positions, terrain bounds and scale. Preserve attribution. Register the manifest URL in CITY_CATALOG. Verify the actual city name to catch silent fallback to Alcobaça.
+4. **Separate local content**. Search for alcobaca, fixed IDs, grid dimensions and coordinate offsets in the affected code. The city loader alone does not provide complete parity. Gate or extract the city-specific views, entrance grading, custom buildings, street furniture, parked cars, walk paths, lighting masks and terrain textures. Check CityWorld, App and Views first. Never reuse Alcobaça's origin, treePositions.json or auxiliary data for another city. Load optional layers only when available. Start with simple buildings.
+5. **Architecture**. Compare licensed street photos with aerial roofs and footprints. Mark blind party walls. Preserve measured bays and vary shopfronts, shutters, trim, balconies, roof ridges and chimneys. Track manual corrections by stable building ID outside regenerated data. Use the existing Houdini kit README in assets/houdini for library work. Verify scale, pivots, normals, materials and both LODs in browser after export. Match light wood edges, paper fibres and matte finishes. Share materials, batch chunks and synchronize fold and shadow geometry.
+6. **Public space**. Grade terrain before building roads. Clip footways against carriageways. Sample actual paving and bridge decks, bury stairs below the lowest ground and share tread profiles with walkers. Reserve footprints and furniture before routing. Check closed vehicle loops, turning clearance, crossings, yielding, motion pause and camera culling.
+7. **Acceptance**. Compare target and reference cities on regional, city and street views. Check both locales, day/night, reduced motion, switching, reload, click-to-walk and mobile portrait. Test new city data independently of Alcobaça fixtures. Measure cold loading, memory, frame times and thermal stability on real devices before claiming mobile readiness. Record known limitations and the next action.
+
+## Environmental interactions
+Keep scene anchors scoped to the city. Match terrain, ground picks, camera presets and real prop transforms. Reuse an instanced batch, restore altered transforms, support reduced motion and user-gesture audio with mute. Verify whole-asset hover across roofs, facades and edges, clear space, pointer exit, keyboard focus, direct taps, replay and ordinary walking.
+
+## Commands | PowerShell from project root
+
+- Install JS dependencies with npm.cmd ci in a fresh checkout with lockfile. Start development with npm.cmd run dev.
+- Install GIS dependencies in the intended environment with python -m pip install -r tools/geo/requirements-geo.txt. Check python tools/geo/run_pipeline.py --help. This entry point imports local sibling modules.
+- For a registered, protected target set $city to its slug. Run python tools/geo/run_pipeline.py --city $city. Optional --no-overture and --no-lidar-buildings skip enrichment. --force refreshes Overpass downloads. npm.cmd run geo:extract targets Alcobaça and npm.cmd run geo:extract:obidos targets Óbidos.
+- Alcobaça only. Follow specification §10.14 for dependencies. After graph changes inspect tools/geo/public_realm.py and run python -I tools/geo/traffic.py for vehicle circuits. After tree changes run node tools/geo/tree_positions.mjs. Review docs/STREET_COVERAGE.md before rerunning tools/geo/frontages.py.
+- Test one suite with npm.cmd test -- tests/unit/phase23.test.ts. Run npm.cmd run typecheck, npm.cmd test, then npm.cmd run build. Preview dist with npm.cmd run preview -- --port 4187 --strictPort. Rebuild after edits.
+- Inspect http://localhost:4187/?city=obidos&debug=true with the intended slug. Compare &buildings=simple with houses. Alcobaça supports ?view=39 through ?view=41. With debug enabled inspect window.__wanderpopBench.trafficStats() and getMetrics().
+
+## Reusing the explorer
+
+Keep the hero in src/character separate from crowds. Reuse its rig and paper mask across cities. When changing the satchel emblem or silhouette, check explorer.svg at regional scale. Keep one body mesh per character with packed colours and weights. Run npm.cmd test -- tests/unit/explorer.test.ts to check geometry budgets, foot contact across level changes and cleanup. Inspect the close model, regional marker and reduced motion in the browser.
+
+## Free walks in future cities
+
+Enable Walk once the city supplies terrain bounds, walkable surface heights, obstacle footprints, traffic and camera clearance. Share these layers with the car and pedestrian simulations. Allow pedestrians to leave the street network. Test spawns at local views, a crossing, stairs and bridges. Check both orientations, multi-touch and first-person visibility. Run npm.cmd test -- tests/unit/footTour.test.ts tests/unit/roads32.test.ts for the Alcobaça baseline. Keep per-city tests and data separate.
+
+## Closeout
+
+Refresh changed baseline facts and rules first. Create a fresh UTF-8 JSON file such as output/task.json using this shape. Use a unique lowercase ID, Lisbon date, done or partial status, and one line per field. Exclude credentials and raw logs.
+
+```json
+{"id":"example-city-check","date":"2026-12-13","city":"example","status":"partial","task":"Check city loading","changes":"Inspected manifest","files":"manifest.json","commands":"npm.cmd run dev","result":"City loaded, portrait QA pending","next":"Check mobile layout"}
+```
+
+Run node tools/task-memory.mjs output/task.json then node tools/task-memory.mjs --check. Use one writer. The helper replaces only the latest checkpoint in START_HERE.md and appends the task to this guide and both project records. Reuse an identical record only to retry the latest write. If interrupted check the four files and restore missing entries before starting another record. Correct earlier results via a new dated entry.
+
+## Historical work through Phase 23
+
+- Phases 0–10.4 (see spec §1–9): city-agnostic engine, paper-style map, DGT terrain, procedural houses/landmarks, unfold animation, walking/pause-resume, closer camera.
+- Fix pass (`docs/FIX_PLAN.md`): 14 issues (selectors, no-op writes, teleport on click-to-walk, dispose guards, a11y/i18n strings, fold queue, camera detach, bench cleanup).
+- Phase 11 (2026-12-11): exact simplified buildings — real Mosteiro complex, multipolygons/holes, whole-urban AOI, OSM+Overture, LiDAR heights, static merged blocks, tests `phase11SimpleBuildings`.
+- Phase 12 (2026-12-11): user said buildings still missing → LiDAR+orthophoto-measured gap-fill (+215), `footprintSource 'lidar'`, overlap test; Google data explicitly not used.
+- Docs/process (2026-12-11): created this cache + `CLAUDE.md` rule to read it first and keep it updated; spec extended with §10.
+- MCP (2026-12-11): registered Houdini + Blender MCP servers in `.mcp.json` (both already installed on the machine; verified they start and answer `initialize`; app-side connection pending the apps running).
+- Process rule (2026-12-11): user requires the cache file to ALWAYS be updated at the end of every turn that changes anything (enforced in `CLAUDE.md` rule 2).
+- Phase 13 (2026-12-11): user asked for procedural houses + lightweight procedural materials via Houdini MCP using reference boards `WanderPop_ANTIGRAVITY_COMPLETE_V3/01_REFERENCE_IMAGES/06_* and 07_*`. Built HDA + 8 archetypes + wear mask + 9-class material contract + GLBs + preview page + tests (42/42). Houdini MCP tools were not native in the session; drove the bridge from a script (`session attach` to own headless Houdini). Not wired into the app yet.
+- Phase 13b (2026-12-11): user said houses must match the reference boards much more closely. Generator v2: corrugated barrel-tile roofs + roll tiles + layered eaves, recessed windows/sashes, arched fanlight doors, corbelled balconies, quoins, block plinth, cornices, chimney hats, A6 pediment/oculus/finials/valance/plants; LOD2 exported for all archetypes; HDA parms quoins/plants/sash; tests 42/42.
+- Phase 13c (2026-12-11): user asked for HDRI reflections, bump maps and more wall variation. Added 3rd shared map wp_relief_512.png (`wp_make_relief_map.py`), per-class `look` (metalness/envIntensity/bump/streak/damp/blotch/rv) in materials json v2 + glTF extras; preview has procedural HDR sky + load own .hdr/.exr, exposure/rotation/bump toggles, derivative bump shader, rotated 2nd lookup, rain streaks, rising damp, gloss variation. 43 tests.
+- Phase 13d (2026-12-11): user asked to add the xikhar/papercraft look (https://github.com/xikhar/papercraft, MIT; X post unreadable, HTTP 402) to the houses. Preview now has a papercraft mode (default on, `?paper=0` off): wrap+translucent dead-matte lighting patched into three's physical lights chunk, fibre tooth/bump, PCFSoft shadows with intensity 0.62 + cool fill, card base slab, post chain (depth cut-line, tilt-shift, ACES grade, vignette, grain). Params in materials json `papercraft`. Not wired into the app; pop-up fold motion and PCSS not ported. 44 tests.
+- Phase 13e (2026-12-11): windows/fanlights/oculus/shopfront glass are now ONE flat opaque painted-paper colour (#95B3BF, no vertex gradient), matte (metalness 0, roughness .62, env .30) to match the reference boards. Generator constant `C['glass']`; palette glass_top == glass_bot.
+- Phase 14 (2026-12-11): user asked to use the houses in the app on the real footprints. Added fitting (min-area rectangle + scale clamps, terrace splitting, street-facing facade), library loader, shared house shader, per-chunk house batches, `houses` default mode (`?buildings=simple|styled` still work), terrain-aware grounding. Bug found+fixed: library vertices were wrongly shifted by the node X slot (houses displaced up to 450 m / buried under terrain); GLB-centring test added. Tests 54/54, tsc + vite build OK, verified in browser pane (398 houses / 264 blocks in view).
+- Phase 14b (2026-12-11): user said houses look too similar and asked to inspect each street with Street View or other tech. Google Street View refused (terms; project rule 3). Used Mapillary (CC-BY-SA; user supplied a read token, stored in gitignored tools/geo/.mapillary_token). 8,213 photos fetched; per building the street-facing wall is projected into 1-2 nearby photos (panorama azimuth/elevation maths, car-hood rows ignored) and median wall colours taken (veg/sky/dark masked, whites kept clean); long terraces sampled per ~7.5 m unit. App uses nearest sample (30 m) + 8 street-coherent roof tones. Mapillary credit added to manifest. Limits: roofs are rarely visible from the street (only 81 readable), colours not shapes; 52% of buildings have no photo and use nearest sample/palette. 54 tests, build OK.
+
+- Phase 15 (2026-12-11) Added full urban overview, hybrid relief, OSM street completion, cover and shade atlas, Blender west front, Houdini sashes, procedural hip roofs, animated selection and replay, tiled culling, batched trees, compressed libraries and regional fallback. Production Chrome and 59 tests verified.
+- Phase 16 (2026-12-12) Added fitted roof profiles, varied shopfronts and balconies, chalet, terrace models, layered atlas, estimated canopy, animated dusk and scene cameras. Verified production Chrome and 65 tests.
+- Phase 17 (2026-12-12) Added churches, castle ruins, monastery steps and paving, gardens, bridges, sports and artwork, sampled tiles, road materials, moving people and vehicles, time controls and interactive sites. Production build and 70 tests passed.
+- Phase 18 (2026-12-12) Audited all 936 street and path ways, added façade plans, revised monastery wings, rebuilt market and courthouse, folded card cars, ghost overview and animated detail transitions. Verified 80 tests and production Chrome.
+- Phase 19 (2026-12-12) Rebuilt the Rino villa and monastery front, added cloister arches, reviewed 45 additional façades, clipped sidewalks and changed the reveal to staggered whole buildings. Verified 85 tests and the production preview.
+- Phase 20 (2026-12-12) Grounded the five-arch north stairs, extended eight streets using DGT and Overture, added park and roundabout assets, and changed reveals to staggered plywood parts. Verified 90 tests, production build and Chrome layouts.
+- Phase 21 (2026-12-12) Cleared furniture from streets, aligned the Rino gate and added the garden cafe. Advanced the reveal, extended part travel and adjusted light, colour and vignetting. Verified the production preview and 95 tests.
+- Phase 22 (2026-12-12) Replaced traffic resets with connected circuits, modelled municipal and school sports facilities, added crease-based paper folding and eight cameras. Verified 100 tests and browser views.
+- Phase 23 (2026-12-12) Grounded the west steps, refined façades and paving, added collision prediction, walkable routes, three close cameras and adjustable paper clouds. Verified 107 tests, the production build and Chrome views.
+
+## Task log
+
+<!-- task 2026-12-13-city-memory -->
+### 2026-12-13 · all · done · Reusable city workflow and project memory
+
+Added the project skill, startup cache, city playbook, historical summary and closeout helper. Corrected city isolation guidance. App unchanged.
+
+- Files — AGENTS.md, CLAUDE.md, .agents/skills/wanderpop-city, docs, tools/task-memory.mjs
+- Commands — quick_validate.py .agents/skills/wanderpop-city, node tools/task-memory.mjs .task-continuity/city-memory/record.json, node tools/task-memory.mjs --check
+- Outcome — Skill validation and four-document checkpoint check passed.
+- Next — Use the routing table for the next requested task. Real-device profiling remains open.
+
+<!-- task phase24-surprises -->
+### 2026-12-13 · alcobaca · done · Interactive environmental surprises
+
+Added nine replayable scenes, map taps, house window glows, session discovery count and optional sound.
+
+- Files — Surprises, CityWorld, Groves, StreetLife, PublicRealm, houseMaterial, App, Views, styles, surprises.test.ts
+- Commands — npm.cmd run typecheck, npm.cmd test, npm.cmd run build, node output/live24.cjs, node output/move24.cjs
+- Outcome — 120 tests passed. Build passed with chunk size warning. Chrome checked direct fountain tap, scenes and small-screen menu.
+- Next — Physical device performance and audio listening checks remain unverified.
+
+<!-- task phase25-direct-hints -->
+### 2026-12-13 · alcobaca · done · Direct object targets and sound
+
+Replaced Play and its submenu with projected rings, tap-triggered audio and mute.
+
+- Files — ObjectHints, Surprises, CityWorld, ChunkManager, StreetLife, Views, App, styles, surprises.test.ts
+- Commands — npm.cmd run typecheck, npm.cmd test, npm.cmd run build, node output/again25.cjs
+- Outcome — 121 tests and build passed. Chrome checked target taps and oscillator starts with mute on and off. Bundle warning remains.
+- Next — Physical device audio and performance remain unverified.
+
+<!-- task phase26-proximity -->
+### 2026-12-13 · alcobaca · done · Proximity hints
+
+Replaced persistent targets with larger translucent white rings and bilingual captions on approach.
+
+- Files — ObjectHints.ts, styles.css, surprises.test.ts
+- Commands — npm.cmd test, npm.cmd run build, node output/near26.cjs, node output/touch26.cjs
+- Outcome — 122 tests passed. Chrome checked reveal, caption, exit, activation and emulated touch. Build passed with bundle warning.
+- Next — Physical device testing remains open.
+
+<!-- task phase27-hover -->
+### 2026-12-13 · alcobaca · done · Whole-asset hover
+
+Shared surface picking between mouse hover and clicks. The captioned ring follows the pointer across the asset.
+
+- Files — CityWorld.ts, ObjectHints.ts, styles.css, surprises.test.ts
+- Commands — npm.cmd run typecheck, npm.cmd test, npm.cmd run build, node output/hover27.cjs, node output/water27.cjs
+- Outcome — 123 tests passed. Chrome checked monastery facade, stairs, square, houses and fountain audio. Build passed with bundle warning.
+- Next — Benchmark hover on low-end hardware.
+
+
+## Discovery passports
+Use stable interaction IDs and city-specific versioned storage. Test each destination with the local projection, verify that travel alone awards nothing and check duplicates, damaged saves, reloads and completion in both languages.
+
+<!-- task phase28-passport -->
+### 2026-12-13 · alcobaca · done · WanderPop Passport
+
+Added nine illustrated stamps, Portuguese and English clues, camera shortcuts, discovery notifications and browser storage.
+
+- Files — src/components/Passport.tsx, passport.css, App.tsx, tests/unit/passport.test.ts
+- Commands — npm.cmd run typecheck, npm.cmd test, npm.cmd run build, node output/qa28.cjs, node output/all28.cjs
+- Outcome — 126 tests passed. Build passed with bundle warning. Chrome verified all nine destinations and awards, duplicate prevention, reload, language switch and portrait layout.
+- Next — Check on physical phones. Progress is browser-local.
+
+
+## Exploration stamps
+Verify city-local trigger coordinates and street name prefixes on desktop and narrow screens. Deduplicate names across segments, exclude squares and test ten reachable streets. Migrate only equivalent awards. Capture postcards during map render, keep map attribution and verify download, muted audio and reload.
+
+<!-- task phase29-exploration -->
+### 2026-12-13 · alcobaca · done · Folding exploration passport
+
+Nine discovery stamps with distinct illustrations, ink texture, sound, street tracking, golden apple, story, night and postcard creation. Migrates matching legacy progress.
+
+- Files — Passport.tsx, passportData.ts, Keepsake.tsx, passport.css, App.tsx, CityWorld.ts, ObjectHints.ts, streetIndex.ts, Surprises.ts, passport.test.ts
+- Commands — npm.cmd run typecheck, npm.cmd test, npm.cmd run build, node output/qa29.cjs, node output/mobile29.cjs, node output/sound29.cjs
+- Outcome — 129 tests passed. Build passed with bundle warning. Chrome verified collection and reload in desktop and portrait, ten distinct streets, PNG download, animation and mute.
+- Next — Physical device testing and future city collections remain open.
+
+
+## Historical paper stories
+Confirm sources and label legends. Split crossing faces before assigning hinges, keep stair geometry fixed and match colour and shadow passes. Test first entry, interruption, credit only on completion, return to the original view, reduced motion, narrow screens, notes, mute and locale switching. Bundle narration by chapter and language, request on opt-in and verify playback in a browser without installed voices.
+
+<!-- task phase30-letter -->
+### 2026-12-13 · alcobaca · done · Pedro and Ines paper story
+
+Added wax letter, cinematic camera, hinged monastery, pop-up scenes, optional PT and EN audio, history notes and completion stamp.
+
+- Files — App.tsx, Story.tsx, PaperStage.tsx, storyChapters.ts, story.css, styles.css, Passport.tsx, Keepsake.tsx, BookLeaves.ts, StoryNave.ts, PaperFootprint.ts, CityWorld.ts, houseMaterial.ts, public/stories/pedro-ines, story.test.ts
+- Commands — python -X utf8 output/story-tools/record.py, node output/qa30.cjs, node output/mobile30.cjs, node output/audio30.cjs, npm.cmd run typecheck, npm.cmd test, npm.cmd run build
+- Outcome — 132 tests passed. Chrome checked opening, pages, stamp, portrait, audio, pause, language and early exit. Build passed with bundle warning.
+- Next — Physical device and native speaker checks remain open. Other stories are future options.
+
+
+## Adding a second story
+Keep story and stamp IDs stable. Append new stamps, preserve old saves and test completion from a previously full passport. Verify the shared player restores the right portal emblem, narration path, time of day and award for each story. Distinguish founding, construction and consecration dates.
+
+<!-- task phase31-charter -->
+### 2026-12-13 · alcobaca · done · The Founding of the Monastery
+
+Added a crown-sealed 67-second charter story, dawn portal, four paper scenes, PT and EN narration and tenth stamp. Existing v2 progress retained.
+
+- Files — App.tsx, Story.tsx, foundingChapters.ts, FoundingScene.tsx, PaperStage.tsx, PaperTree.tsx, styles.css, story.css, passport.css, Passport.tsx, passportData.ts, StoryNave.ts, CityWorld.ts, public/stories/founding, story.test.ts
+- Commands — python -X utf8 output/story-tools/founding.py, node output/qa31.cjs, node output/mobile31.cjs, node output/mobile30.cjs, npm.cmd run typecheck, npm.cmd test, npm.cmd run build
+- Outcome — 135 tests passed. Chrome checked both stories, PT and EN playback, desktop and portrait, early exit and persistence from nine to ten stamps. Build passed with bundle warning.
+- Next — Physical device and native speaker checks remain open.
+
+
+## Road grading and setbacks
+
+After changing road widths, XY geometry, chunks, origin or overview order, regenerate only the matching city table. For Alcobaca in PowerShell with numpy and Shapely 2.1 or later available, run the following from the root.
+
+    $env:ROAD_EXPORT="1"
+    node_modules/.bin/vitest.cmd run tests/unit/roads32.test.ts
+    Remove-Item Env:ROAD_EXPORT
+    python tools/geo/alcobaca_setbacks.py
+    npm.cmd test
+
+The export is a temporary Float64 XYZ triangle stream in output/deck32.bin. Verify a fresh export before baking. Check junction coverage, signed areas, terrain penetration, the 0.1 m ceiling per half-metre centreline interval, overview slots, clipped wings and both detail levels. Preserve original GIS inputs and isolate new city IDs. Inspect custom structures and overhangs as well as footprints. Use views 8, 23 and 27 for visual checks.
+
+<!-- task phase32-roads -->
+### 2026-12-13 · alcobaca · done · Graded roads and roadside building clearance
+
+Joined and graded vehicle roads. Traffic samples the vehicle deck. Applied 315 footprint setbacks and protected nearby lots, including distant silhouettes and walking obstacles. See playbook for rebaking.
+
+- Files — src/world RoadGrade, RoadNetwork, RoadClip, RoadDraper, PavingHeight, TerrainMesh, CityWorld, PublicRealm, StreetLife, StreetLots, alcobacaSetbacks.json, ChunkManager, HouseChunkBuilder, PaperFootprint, Campuses, CardModel. tools/geo/alcobaca_setbacks.py and tests/unit roads32 and realm.
+- Commands — ROAD_EXPORT=1 vitest run tests/unit/roads32.test.ts, python tools/geo/alcobaca_setbacks.py, npm.cmd run typecheck, npm.cmd test, npm.cmd run build, node output/qa32.cjs
+- Outcome — 139 tests passed across 25 files. Typecheck and build passed with a bundle warning. 191 footprint conflicts reduced to zero across 2244 buildings. Checked 539 roadside meshes at both LODs, 220263 centreline samples and Chrome views 8, 23 and 27.
+- Next — Rebake after road layout or chunk changes. Check steep outer slopes with a driving prototype and benchmark on physical mobile hardware.
+
+
+## Driving regression
+
+Use the exact vehicle mesh and local metres. Keep the segment filter aligned with RoadNetwork. Reuse streetObstacles for scene and test placement. Run node_modules/.bin/vitest.cmd run tests/unit/driver.test.ts tests/unit/roads32.test.ts for vehicle physics, traffic, geometry and isolated segment checks. Inspect changes to segment counts before updating coverage expectations. Check city toolbar entry, turn around, simultaneous touch input, braking, reverse, steep camera clearance, exit and restoration of map controls. Test additional cities against their own road and obstacle data before enabling the control.
+
+<!-- task phase33-drive -->
+### 2026-12-13 · alcobaca · done · Drive a cardboard car
+
+Added PT/EN driving with keyboard and touch, slope physics, chase camera, collision stops, traffic yielding, speed and trip display. Cleared bridge rail and stadium obstructions.
+
+- Files — src/app/App.tsx, src/components Views, Drive and drive.css, src/world Driver, CityWorld, StreetLife, Traffic, streetObstacles and PublicRealm, tests/unit driver and roads32.
+- Commands — npm.cmd run typecheck, npm.cmd test, npm.cmd run build, node output/qa33.cjs 23, node output/steep33.cjs, node output/touch33.cjs
+- Outcome — 145 tests passed across 26 files. Typecheck and production build passed with a bundle warning. 9652 isolated passes on 4826 in-bounds vehicle segments including approximately 18.5% grade. Chrome keyboard and touch emulation passed.
+- Next — Benchmark physical mobile devices and exercise extended live traffic journeys through complex junctions.
+
+
+## Alcobaça terrain inlays
+
+After the road export and building setback bake, run python tools/geo/alcobaca_ground.py with Shapely 2.1+ and NumPy. Keep output/city17.json (the same OpenStreetMap extract used by public_realm.py), output/deck32.bin, urban_grid, overview, trees and groves current. If a changed road makes the old terrain check fail, regenerate the layers from the fresh export, then rerun the tests. The script writes only public/city-data/alcobaca/ground34.bin and ground34.json. Each face has seven little-endian uint16 values, one finish ID and three XY pairs in sixteenths of a metre from the grid southwest corner. Split at terrain cell diagonals before quantizing and test the final XY against actual driving triangles. Inspect parks, market, east residential streets and large lots. Separate mapped boundaries from estimated yard layouts and stalls. Adapt origin, grid, exclusion masks and data paths before applying this process to another city.
+
+<!-- task phase34-terrain -->
+### 2026-12-13 · alcobaca · done · Parking, gardens and pavement
+
+Integrated terrain-following paved sidewalks, parking and markings, planted tree pits, lawns, cultivated ground and paper shrub groups. Parking layouts and untagged sidewalks are estimated. Added parked car obstacles.
+
+- Files — tools/geo/alcobaca_ground.py, public/city-data/alcobaca/ground34.bin and ground34.json, src/world GroundInlays, CityWorld, PublicRealm, StreetLife, src/materials/MaterialPalette.ts, tests/unit/roads32.test.ts
+- Commands — python tools/geo/alcobaca_ground.py, node output/qa34.cjs, npm.cmd run typecheck, npm.cmd test, npm.cmd run build
+- Outcome — All 145 tests passed in 26 files including 9652 driving passes. Typecheck and production build passed with a bundle warning. Zero terrain inlay intersections with the vehicle deck. Chrome checked four city views.
+- Next — Rebake after changes to roads or sites. Verify estimated parking and sidewalks against newer surveys and measure loading on physical phones.
+
+
+## Place and story workflow
+
+Bind the site to rendered building records, including detached wings, and use the site polygon only for open ground. Check which rings are closed before removing any terminal vertex. Test entrances on corrected rings. Verify the camera after the reveal settles, including signs under balconies and adjacent roofs. Keep existing surprise actions ahead of ordinary house handling. For each new local story add three illustrated pages and a clip per page and language. Verify the directory, direct clicks, language, narration, notes, exit and map restoration. Keep other cities independent.
+
+<!-- task phase35-places -->
+### 2026-12-15 · alcobaca · done · Places, supermarkets and local stories
+
+Added 39 bilingual places, ten short stories with 60 voice clips, eight shop façades and four civic models. Place clicks bypass house unfolding. Architectural details are estimates.
+
+- Files — Places.ts, Retail.ts, Venues.ts, HouseChunkBuilder.ts, CityWorld.ts, ObjectHints.ts, Campuses.ts, App.tsx, Views.tsx, PlaceCard.tsx, Story.tsx, PaperStage.tsx, LocalScene.tsx, localStories.json, CSS, public/stories/places, tests/unit/places.test.ts
+- Commands — python -X utf8 output/story-tools/places.py, python -X utf8 output/story-tools/venues.py, npm.cmd run dev -- --host 127.0.0.1 --port 5185, node output/qa35.cjs, npm.cmd run typecheck, npm.cmd test, npm.cmd run build
+- Outcome — 148 tests across 27 files, typecheck and production build passed. Bundle warning remains. Checked shops and portrait layout in Chrome and venue clicks, cards and story controls in Codex.
+- Next — Verify inferred shop details against newer photos. Check performance on real phones.
+
+### Driving and level areas for future cities
+
+Keep each city's level areas tied to its survey origin, spacing and extents. Constrain road controls and ground together before clearance. Test the road datum against the triangulated ground as well as against adjacent samples. Height-only changes use the existing planar inlays. Rebuild them if road outlines move. Use the adjusted overview rings for camera collision even with unloaded detail. Test drags across thin walls, courtyards, parked and moving vehicle selection, shoulder sliding in both directions and yielding to pedestrians while sliding. Check the same approach in both camera modes.
+
+<!-- task phase36-drive -->
+### 2026-12-15 · alcobaca · done · Car selection, cockpit, sliding, camera collision and level parking
+
+Pick a map car or model, switch view with C and slide along road edges. Added camera clearance and shared terrain and road heights for the square, its parking and Panorama. Roof and site heights are estimates.
+
+- Files — App.tsx, Garage.tsx, Drive.tsx, drive.css, Driver.ts, Traffic.ts, StreetLife.ts, CameraGuard.ts, CityWorld.ts, RoadGrade.ts, LevelGround.ts, driver.test.ts, cameraGuard.test.ts, roads32.test.ts
+- Commands — npm.cmd exec -- vitest run tests/unit/driver.test.ts, npm.cmd run typecheck, npm.cmd test, npm.cmd run build, Codex browser on port 5185
+- Outcome — 154 tests in 28 files passed including 9,652 isolated road runs. Typecheck and build passed with a size warning. Browser checked garage, parked and moving cars, camera switch, slide, exit and both locations.
+- Next — Check low-end phones and refine roof clearance for detailed landmark towers.
+
+## Reusing Phase 37 in another city
+
+- Await map attachment and measured data independently. Verify cold reloads in both arrival orders, including planting and parking stripes.
+- Review cut or split footprints on imagery against both bridge and river layers. Preserve the measured data. Apply vetted corrections by stable city-specific ID in both detail and overview before creating obstacles. Recheck overview slots after every rebake.
+- The Alcobaça park and street-name generator writes city-specific JSON. Adapt the origin, source and destination first for another city. Check clearance after projection. Use nearby street names only with a visible qualifier.
+- Check paired edge heights and steep routes together. Keep shared junctions continuous. For sports, separate preview meshes from interactive state and test a scoring run using controls alone.
+
+<!-- task phase37-parks-sports -->
+### 2026-12-15 · alcobaca · done · Parks, castle, roads, stories and playable sports
+
+Added Parque Verde, court pond, park and parking details, castle reconstruction, illustrated stories, tennis and football. Fixed terrain startup, six cut lots and two bridge returns. Reduced road tilt and added driving street labels.
+
+- Files — Parks.ts, alcobaca_parks.py, alcobacaParks.json, alcobacaStreetNames.json, PublicRealm, ObjectHints, Surprises, CityWorld, Places, Castle, StreetLots, ChunkManager, RoadGrade, RoadNetwork, Drive, Driver, App, PlaceCard, StoryDetails, LocalScene, Sports, match, matchArt, sports.css, unit tests and docs
+- Commands — python output/sites37.py, python output/collide32.py, python output/fit37.py, python output/check37.py, python tools/geo/alcobaca_parks.py, npm.cmd run typecheck, npm.cmd test, npm.cmd run build, Codex browser port 5185
+- Outcome — 161 tests in 29 files passed including 9,652 road runs. Typecheck and build passed with a size warning. Browser checked sports, castle, driving labels, story and terrain.
+- Next — Review residual tilt near junctions and test touch performance on a low-end phone. Castle heights, pond and moved lots are estimates.
+
+## Phase 38 reusable checks
+
+1. Inspect OSM tags before mapping a museum or hotel. The named feature may be a perimeter, or one wing within an existing interactive building. Match corrected open rings and avoid duplicate targets. Project roof eaves after setbacks and run the complete road clearance test again.
+2. Keep narration behind the opt-in. The local helper output/story-tools/culture38.py reads localStories.json and the existing pt/en Piper models. Restrict its key list to the intended stories, spell out dates and verify page lengths and HTTP audio bytes. Output helpers depend on this workstation.
+3. For sports test user controls in each difficulty, including missed shots, cancellation, simultaneous inputs and held buttons between points. Check keyboard, touch and orientation changes separately. Do not equate render-budget tests with physical device testing.
+
+<!-- task phase38-culture-devices -->
+### 2026-12-15 · alcobaca · done · Cultural places, difficulty levels, clouds and device controls
+
+Added three cultural models and bilingual stories. Rita and Diogo offer Easy and Challenge. Added cloud drift, sliding multi-touch controls, safe areas and display budgets.
+
+- Files — src/world/Culture.ts, Places, Venues, Retail, HouseChunkBuilder, PaperSky, CityWorld, App, display, CultureScene, StoryDetails, LocalScene, Story, localStories.json, public/stories/places, Drive, Sports, match, padInputs, CSS, index.html, tests/unit/phase38.test.ts, docs
+- Commands — python output/sites38.py, python output/aerial38.py, python output/story-tools/culture38.py, node output/checkArt38.mjs, python output/proof38.py, npm.cmd test -- tests/unit/roads32.test.ts, npm.cmd run typecheck, npm.cmd test, npm.cmd run build, local HTTP audio checks on 5185
+- Outcome — 168 tests in 30 files, typecheck and build passed with a bundle warning. Inspected static projections and nine spreads. All 18 audio responses matched. Live browser unavailable.
+- Next — Check touch, story playback, cockpit, clouds and rotation in a browser and on phones and tablets. Facade details are estimates.
+
+<!-- task phase39-explorer -->
+### 2026-12-15 · alcobaca · done · Craft Paper Explorer traveler
+
+Rebuilt the traveler and map marker from the character sheet. One skinned mesh, two detail levels, shared paper grain, articulated boots and stitched pack.
+
+- Files — src/character/Explorer.ts, src/character/Traveler.ts, src/character/explorer.svg, src/app/App.tsx, src/world/CityWorld.ts, src/materials/MaterialPalette.ts, tests/unit/explorer.test.ts, docs
+- Commands — node output/model39.mjs, Blender 5.3 --background --factory-startup --threads 6 --python-exit-code 1 --python output/render39.py, npm.cmd test -- tests/unit/explorer.test.ts, npm.cmd run typecheck, npm.cmd test, npm.cmd run build
+- Outcome — 171 tests across 31 files, typecheck and build passed with a bundle warning. Inspected Blender render and verified foot contact for 135 frames.
+- Next — Check WebGL appearance and profile physical phones and tablets.
+
+<!-- task phase40-free-walk -->
+### 2026-12-15 · alcobaca · done · Free walk with the traveler
+
+Added A pé beside Conduzir. Three cameras, three paces, continuous walking, touch and keyboard movement, off-road collisions and return to the last position.
+
+- Files — src/app/App.tsx, src/components/Views.tsx, Walk.tsx, walk.css, src/world/FootTour.ts, CameraGuard.ts, CityWorld.ts, src/character/RouteFollower.ts, Traveler.ts, tests/unit/footTour.test.ts, roads32.test.ts, docs
+- Commands — npm.cmd test -- tests/unit/footTour.test.ts, npm.cmd test -- tests/unit/roads32.test.ts, npm.cmd run typecheck, npm.cmd test, npm.cmd run build, local HTTP module checks on 5185
+- Outcome — 180 tests in 32 files, typecheck and build passed with a bundle warning. Simulated 39 city views. HTTP checks passed. Browser unavailable.
+- Next — Verify WebGL framing, simultaneous touch and rotation on phones and tablets.
+
+<!-- task phase41-publish-prep -->
+### 2026-12-15 · all · done · Prepare GitHub and Vercel release
+
+Configured Vercel and Node 24, documented the first Git push, and excluded local files, backups and the unused HDRI.
+
+- Files — .gitignore, package.json, package-lock.json, vercel.json, README.md, docs
+- Commands — git ls-remote, git ls-files, npm.cmd ci --offline --no-audit --no-fund, npm.cmd run build, npm.cmd test, Vite preview HTTP checks
+- Outcome — Remote returned no refs. Clean copy built and passed 180 tests and 551 HTTP checks. Vite still warns about large JS bundles.
+- Next — Push to GitHub and import into Vercel when publication is requested.

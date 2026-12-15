@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.0.0",
+  "cityId": "obidos",
+  "landmarks": [
+    {
+      "id": "castelo-obidos",
+      "slot": "hero",
+      "type": "castle",
+      "name": {
+        "pt-PT": "Castelo de Óbidos",
+        "en": "Castle of Óbidos"
+      },
+      "position": {
+        "lat": 39.3632,
+        "lon": -9.157
+      },
+      "bearingDeg": 10,
+      "scaleM": [
+        1,
+        1,
+        1
+      ],
+      "footprintRadiusM": 32,
+      "sourceReference": "https://www.openstreetmap.org",
+      "officialFeatureId": "osm:obidos-castle",
+      "assetStatus": "STYLIZED_BLOCKOUT",
+      "modelUrl": null,
+      "info": {
+        "pt-PT": {
+          "title": "Castelo de Óbidos",
+          "description": "Fortaleza medieval amuralhada no coração do Oeste (conjunto de teste multi-cidade)"
+        },
+        "en": {
+          "title": "Castle of Óbidos",
+          "description": "Walled medieval fortress in the Oeste region (multi-city test dataset)"
+        }
+      },
+      "showMarkerOnlyOnApproach": true,
+      "openInfoOnlyOnClick": true,
+      "approachRadiusM": 130,
+      "cameraFocus": {
+        "center": {
+          "lat": 39.3629,
+          "lon": -9.1571
+        },
+        "zoom": 17.9,
+        "pitch": 58,
+        "bearing": 20
+      }
+    },
+    {
+      "id": "obidos-town-hall",
+      "slot": "town_hall",
+      "type": "town_hall",
+      "name": {
+        "pt-PT": "Junta Freguesia São Pedro, Santa Maria e Sobral da Lagoa",
+        "en": "Junta Freguesia São Pedro, Santa Maria e Sobral da Lagoa (Town Hall)"
+      },
+      "position": {
+        "lat": 39.361055,
+        "lon": -9.156901
+      },
+      "bearingDeg": 0,
+      "scaleM": [
+        1,
+        1,
+        1
+      ],
+      "footprintRadiusM": 22,
+      "officialFeatureId": "way/299068783",
+      "assetStatus": "STYLIZED_BLOCKOUT",
+      "modelUrl": null,
+      "info": {
+        "pt-PT": {
+          "title": "Junta Freguesia São Pedro, Santa Maria e Sobral da Lagoa",
+          "description": "Edifício municipal (modelo blockout estilizado — aguarda modelo autoral)"
+        },
+        "en": {
+          "title": "Junta Freguesia São Pedro, Santa Maria e Sobral da Lagoa (Town Hall)",
+          "description": "Municipal hall (stylized blockout — awaiting authored model)"
+        }
+      },
+      "showMarkerOnlyOnApproach": true,
+      "openInfoOnlyOnClick": true,
+      "approachRadiusM": 95
+    },
+    {
+      "id": "obidos-church_a",
+      "slot": "church_a",
+      "type": "church",
+      "name": {
+        "pt-PT": "Igreja (Matriz) de Santa Maria",
+        "en": "Igreja (Matriz) de Santa Maria"
+      },
+      "position": {
+        "lat": 39.361943,
+        "lon": -9.156785
+      },
+      "bearingDeg": 0,
+      "scaleM": [
+        1,
+        1,
+        1
+      ],
+      "footprintRadiusM": 16,
+      "officialFeatureId": "way/147555812",
+      "assetStatus": "STYLIZED_BLOCKOUT",
+      "modelUrl": null,
+      "info": {
+        "pt-PT": {
+          "title": "Igreja (Matriz) de Santa Maria",
+          "description": "Igreja verificada no OpenStreetMap (blockout estilizado — aguarda modelo autoral)"
+        },
+        "en": {
+          "title": "Igreja (Matriz) de Santa Maria",
+          "description": "Church verified in OpenStreetMap (stylized blockout — awaiting authored model)"
+        }
+      },
+      "showMarkerOnlyOnApproach": true,
+      "openInfoOnlyOnClick": true,
+      "approachRadiusM": 85
+    },
+    {
+      "id": "obidos-church_b",
+      "slot": "church_b",
+      "type": "church",
+      "name": {
+        "pt-PT": "Ermida de Nossa Senhora do Carmo",
+        "en": "Ermida de Nossa Senhora do Carmo"
+      },
+      "position": {
+        "lat": 39.363202,
+        "lon": -9.158785
+      },
+      "bearingDeg": 0,
+      "scaleM": [
+        1,
+        1,
+        1
+      ],
+      "footprintRadiusM": 16,
+      "officialFeatureId": "way/64836284",
+      "assetStatus": "STYLIZED_BLOCKOUT",
+      "modelUrl": null,
+      "info": {
+        "pt-PT": {
+          "title": "Ermida de Nossa Senhora do Carmo",
+          "description": "Igreja verificada no OpenStreetMap (blockout estilizado — aguarda modelo autoral)"
+        },
+        "en": {
+          "title": "Ermida de Nossa Senhora do Carmo",
+          "description": "Church verified in OpenStreetMap (stylized blockout — awaiting authored model)"
+        }
+      },
+      "showMarkerOnlyOnApproach": true,
+      "openInfoOnlyOnClick": true,
+      "approachRadiusM": 85
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Optional GIS raster dependencies for official DGT DTM/DSM/LiDAR integration
+# Install with: pip install -r tools/geo/requirements-geo.txt
+rasterio>=1.3.10
+pyproj>=3.6.1
+numpy>=1.26.0
+shapely>=2.0.4
+networkx>=3.2

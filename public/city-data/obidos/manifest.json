@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "cityId": "obidos",
+  "cityName": "Óbidos",
+  "regionalLabel": "Oeste",
+  "countryCode": "PT",
+  "isSyntheticSample": false,
+  "dataDisclaimer": {
+    "pt-PT": "Interpretação 3D estilizada baseada em dados OpenStreetMap (ODbL); alturas sem registo oficial são estimadas.",
+    "en": "Stylized 3D interpretation based on OpenStreetMap (ODbL) data; unmeasured building heights are estimated."
+  },
+  "bounds": [
+    -9.1602,
+    39.3578,
+    -9.1536,
+    39.3642
+  ],
+  "regionalBounds": [
+    -9.38,
+    39.22,
+    -8.85,
+    39.52
+  ],
+  "sourceCrs": "EPSG:4326",
+  "mapOrigin": {
+    "lat": 39.3607,
+    "lon": -9.1571
+  },
+  "regionalCamera": {
+    "center": {
+      "lat": 39.3607,
+      "lon": -9.1571
+    },
+    "zoom": 11.2,
+    "pitch": 0,
+    "bearing": 0
+  },
+  "cityEntryCamera": {
+    "center": {
+      "lat": 39.3602,
+      "lon": -9.1574
+    },
+    "zoom": 17.5,
+    "pitch": 58,
+    "bearing": 24
+  },
+  "geographyVersion": "osm-2026-12-11",
+  "acquiredAt": "2026-12-11",
+  "chunkIndexUrl": "/city-data/obidos/chunk_index.json",
+  "walkGraphUrl": "/city-data/obidos/pedestrian_graph.json",
+  "landmarkManifestUrl": "/city-data/obidos/landmarks.json",
+  "osmFootprintsUrl": "/city-data/obidos/osm_footprints.geojson",
+  "regionalOverlayUrl": null,
+  "overridesUrl": "/city-data/obidos/overrides.json",
+  "sourceCredits": [
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL",
+      "acquiredAt": "2026-12-11",
+      "usageRightsVerified": false,
+      "notes": "Building footprints, pedestrian ways, parks, and municipal boundary extracted via Overpass API."
+    },
+    {
+      "name": "Direção-Geral do Território (DGT)",
+      "url": "https://www.dgterritorio.gov.pt/dados-abertos",
+      "license": "CC BY 4.0 (verify per dataset)",
+      "acquiredAt": null,
+      "usageRightsVerified": false,
+      "notes": "Pipeline ready for EPSG:3763 LiDAR DTM/DSM elevation integration via tools/geo/import_terrain.py."
+    },
+    {
+      "name": "Património Cultural — Mosteiro de Alcobaça",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=70185",
+      "license": "Public heritage reference (images not redistributed)",
+      "acquiredAt": "2026-12-11",
+      "usageRightsVerified": false,
+      "notes": "Architectural proportion reference only."
+    }
+  ],
+  "stats": {
+    "buildingCount": 315,
+    "walkNodeCount": 1193,
+    "walkEdgeCount": 1283,
+    "treeCount": 17,
+    "chunkCount": 28
+  }
+}

@@ -1,0 +1,399 @@
+{
+  "houses": {
+    "A1_lod0": {
+      "tris": 104,
+      "prims": 53,
+      "size": [
+        4.6,
+        9.0,
+        11.261
+      ]
+    },
+    "A1_lod1": {
+      "tris": 688,
+      "prims": 346,
+      "size": [
+        4.6,
+        9.0,
+        12.831
+      ]
+    },
+    "A1_lod2": {
+      "tris": 1780,
+      "prims": 872,
+      "size": [
+        4.6,
+        9.0,
+        12.831
+      ]
+    },
+    "A2_lod0": {
+      "tris": 181,
+      "prims": 89,
+      "size": [
+        6.6,
+        10.0,
+        11.55
+      ]
+    },
+    "A2_lod1": {
+      "tris": 1830,
+      "prims": 915,
+      "size": [
+        6.6,
+        10.0,
+        13.12
+      ]
+    },
+    "A2_lod2": {
+      "tris": 3908,
+      "prims": 1927,
+      "size": [
+        6.6,
+        10.0,
+        13.12
+      ]
+    },
+    "A3_lod0": {
+      "tris": 142,
+      "prims": 72,
+      "size": [
+        8.2,
+        6.2,
+        7.682
+      ]
+    },
+    "A3_lod1": {
+      "tris": 1228,
+      "prims": 616,
+      "size": [
+        8.2,
+        6.2,
+        9.252
+      ]
+    },
+    "A3_lod2": {
+      "tris": 2708,
+      "prims": 1323,
+      "size": [
+        8.2,
+        6.2,
+        9.252
+      ]
+    },
+    "A4_lod0": {
+      "tris": 131,
+      "prims": 64,
+      "size": [
+        5.6,
+        15.0,
+        7.509
+      ]
+    },
+    "A4_lod1": {
+      "tris": 1684,
+      "prims": 841,
+      "size": [
+        5.6,
+        15.0,
+        7.509
+      ]
+    },
+    "A4_lod2": {
+      "tris": 3674,
+      "prims": 1778,
+      "size": [
+        5.6,
+        15.0,
+        7.509
+      ]
+    },
+    "A5_lod0": {
+      "tris": 210,
+      "prims": 102,
+      "size": [
+        8.2,
+        8.2,
+        11.03
+      ]
+    },
+    "A5_lod1": {
+      "tris": 2424,
+      "prims": 1209,
+      "size": [
+        8.2,
+        8.2,
+        12.6
+      ]
+    },
+    "A5_lod2": {
+      "tris": 4904,
+      "prims": 2381,
+      "size": [
+        8.2,
+        8.2,
+        12.6
+      ]
+    },
+    "A6_lod0": {
+      "tris": 267,
+      "prims": 137,
+      "size": [
+        9.5,
+        10.0,
+        8.779
+      ]
+    },
+    "A6_lod1": {
+      "tris": 1564,
+      "prims": 799,
+      "size": [
+        9.5,
+        10.0,
+        10.349
+      ]
+    },
+    "A6_lod2": {
+      "tris": 3442,
+      "prims": 1686,
+      "size": [
+        9.5,
+        10.0,
+        10.349
+      ]
+    },
+    "S1_lod0": {
+      "tris": 70,
+      "prims": 36,
+      "size": [
+        6.0,
+        7.0,
+        7.422
+      ]
+    },
+    "S1_lod1": {
+      "tris": 452,
+      "prims": 227,
+      "size": [
+        6.0,
+        7.0,
+        7.422
+      ]
+    },
+    "S1_lod2": {
+      "tris": 1205,
+      "prims": 591,
+      "size": [
+        6.0,
+        7.0,
+        7.422
+      ]
+    },
+    "F1_lod0": {
+      "tris": 162,
+      "prims": 81,
+      "size": [
+        7.0,
+        7.0,
+        6.522
+      ]
+    },
+    "F1_lod1": {
+      "tris": 598,
+      "prims": 299,
+      "size": [
+        7.0,
+        7.0,
+        6.522
+      ]
+    },
+    "F1_lod2": {
+      "tris": 1060,
+      "prims": 530,
+      "size": [
+        7.0,
+        7.0,
+        6.522
+      ]
+    },
+    "variant_00": {
+      "arch": "A2",
+      "tris": 1818,
+      "size": [
+        6.2,
+        11.8,
+        13.975
+      ]
+    },
+    "variant_01": {
+      "arch": "A4",
+      "tris": 1844,
+      "size": [
+        6.7,
+        16.0,
+        8.046
+      ]
+    },
+    "variant_02": {
+      "arch": "A3",
+      "tris": 2058,
+      "size": [
+        9.3,
+        6.5,
+        12.58
+      ]
+    },
+    "variant_03": {
+      "arch": "A2",
+      "tris": 1834,
+      "size": [
+        6.6,
+        11.4,
+        13.964
+      ]
+    },
+    "variant_04": {
+      "arch": "A4",
+      "tris": 1668,
+      "size": [
+        5.5,
+        14.6,
+        7.482
+      ]
+    },
+    "variant_05": {
+      "arch": "A2",
+      "tris": 2480,
+      "size": [
+        8.2,
+        10.3,
+        12.722
+      ]
+    },
+    "variant_06": {
+      "arch": "A5",
+      "tris": 2576,
+      "size": [
+        8.2,
+        9.5,
+        12.906
+      ]
+    },
+    "variant_07": {
+      "arch": "A1",
+      "tris": 1302,
+      "size": [
+        5.4,
+        8.8,
+        12.131
+      ]
+    },
+    "variant_08": {
+      "arch": "A2",
+      "tris": 1834,
+      "size": [
+        6.5,
+        11.3,
+        13.788
+      ]
+    },
+    "variant_09": {
+      "arch": "A2",
+      "tris": 1898,
+      "size": [
+        8.0,
+        9.4,
+        13.105
+      ]
+    },
+    "variant_10": {
+      "arch": "A3",
+      "tris": 1244,
+      "size": [
+        8.5,
+        7.0,
+        9.56
+      ]
+    },
+    "variant_11": {
+      "arch": "A1",
+      "tris": 820,
+      "size": [
+        5.7,
+        9.3,
+        13.404
+      ]
+    },
+    "variant_12": {
+      "arch": "A2",
+      "tris": 1348,
+      "size": [
+        6.7,
+        10.2,
+        10.463
+      ]
+    },
+    "variant_13": {
+      "arch": "A3",
+      "tris": 1316,
+      "size": [
+        9.0,
+        6.8,
+        9.431
+      ]
+    },
+    "variant_14": {
+      "arch": "A5",
+      "tris": 3108,
+      "size": [
+        8.6,
+        8.9,
+        15.884
+      ]
+    },
+    "variant_15": {
+      "arch": "A3",
+      "tris": 1332,
+      "size": [
+        9.5,
+        6.1,
+        9.392
+      ]
+    }
+  },
+  "files": {
+    "A1_narrow_townhouse_lod0.glb": 20156,
+    "A1_narrow_townhouse_lod1.glb": 76416,
+    "A1_narrow_townhouse_lod2.glb": 177352,
+    "A2_standard_townhouse_lod0.glb": 27228,
+    "A2_standard_townhouse_lod1.glb": 183640,
+    "A2_standard_townhouse_lod2.glb": 376612,
+    "A3_shallow_wide_house_lod0.glb": 23804,
+    "A3_shallow_wide_house_lod1.glb": 127300,
+    "A3_shallow_wide_house_lod2.glb": 263528,
+    "A4_deep_house_lod0.glb": 22412,
+    "A4_deep_house_lod1.glb": 169760,
+    "A4_deep_house_lod2.glb": 351716,
+    "A5_corner_house_lod0.glb": 29852,
+    "A5_corner_house_lod1.glb": 239288,
+    "A5_corner_house_lod2.glb": 466424,
+    "A6_civic_shopfront_lod0.glb": 35728,
+    "A6_civic_shopfront_lod1.glb": 160152,
+    "A6_civic_shopfront_lod2.glb": 334576,
+    "S1_shed_cottage_lod0.glb": 15704,
+    "S1_shed_cottage_lod1.glb": 52888,
+    "S1_shed_cottage_lod2.glb": 123820,
+    "F1_flat_roof_house_lod0.glb": 23048,
+    "F1_flat_roof_house_lod1.glb": 64032,
+    "F1_flat_roof_house_lod2.glb": 108680,
+    "wanderpop_gallery_lod1.glb": 1051028,
+    "wanderpop_variants_lod1.glb": 2812268,
+    "house_library_lod0.glb": 1007528,
+    "house_library_lod1.glb": 8232704
+  },
+  "library": {
+    "variants": 92,
+    "tris_lod1": 83634
+  },
+  "hip": "E:/_apps/WanderPop/assets/houdini/wanderpop_houses.hip"
+}

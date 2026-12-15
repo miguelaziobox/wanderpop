@@ -1,0 +1,27 @@
+.wp-place{position:absolute;z-index:21;right:22px;top:clamp(162px,28vh,290px);width:min(308px,calc(100% - 32px));max-height:calc(100dvh - 260px);overflow:auto;padding:17px 21px 20px;box-sizing:border-box;color:#213e38;background:linear-gradient(132deg,#fffaf0,#f8ebcd);border-radius:8px;box-shadow:0 3px #d4ae7c,0 12px 35px #4229123d;outline:1px solid #b98d544d;outline-offset:-6px}
+.wp-place div,.wp-place-group small{display:flex;align-items:center;gap:9px;color:#985032;font:700 11px var(--wp-font-sans);text-transform:uppercase;letter-spacing:.13em}
+.wp-place h2{margin:8px 0;font:700 25px/1.04 Georgia,serif;text-wrap:balance}
+.wp-place p{font:500 14px/1.48 var(--wp-font-sans);margin:0}
+.wp-place button{border:0;cursor:pointer;background:none;color:inherit}
+.wp-place .place-close{position:absolute;top:8px;right:8px;font-size:23px;width:42px;height:42px}
+.wp-place footer{display:flex;gap:5px;border-top:1px dashed #c3a576;margin-top:14px;padding-top:12px}
+.wp-place footer button{font:650 13px var(--wp-font-sans);background:#25554c;color:#fff4d5;padding:11px 9px;border-radius:6px;flex:1}
+.wp-place footer button:hover{background:#983c27}
+.wp-view-list .wp-place-switch{position:sticky;top:-6px;display:flex;background:#fff6e3;padding:5px;gap:3px}
+.wp-view-list .wp-place-switch button{justify-content:center;height:38px;border-radius:6px}
+.wp-view-list .wp-place-switch button[aria-pressed=true]{background:#265149;color:#fffae9}
+.wp-view-list .wp-place-group button{white-space:normal;height:auto;min-height:40px;padding:8px 12px;text-align:left;border:0}
+.wp-place-group small{padding:16px 12px 5px}
+.wp-hints .wp-target[data-kind=place] span{white-space:normal;width:max-content;max-width:145px}
+@media(max-width:720px),(max-height:570px){
+.wp-place{top:auto;bottom:calc(76px + env(safe-area-inset-bottom));right:16px;max-height:calc(100dvh - 170px);padding:11px 18px 15px}
+.wp-place h2{font-size:21px;margin:5px 0}.wp-place p{font-size:13px}
+}
+
+.wp-place{overscroll-behavior:contain}
+@media(pointer:coarse){.wp-place button,.wp-view-list button,.wp-view-list .wp-place-group button{min-height:44px}}
+@media(max-height:550px) and (orientation:landscape){
+  .wp-place{top:auto;bottom:max(12px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));max-height:calc(100dvh - 84px);width:min(335px,50vw)}
+  .wp-place footer{margin-top:7px;padding-top:8px}
+}
+

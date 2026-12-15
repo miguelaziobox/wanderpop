@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "1.0.0",
+  "cityId": "alcobaca",
+  "cityName": "Alcobaça",
+  "acquiredAt": "2026-12-11",
+  "isSyntheticSample": false,
+  "counts": {
+    "buildings": 2244,
+    "trees": 152,
+    "walkNodes": 5325,
+    "walkEdges": 5730,
+    "landmarks": 8
+  },
+  "heightSourceBreakdown": {
+    "measured": 1248,
+    "estimated": 996
+  },
+  "roofTypeBreakdown": {
+    "hip": 631,
+    "gable": 1475,
+    "shed": 138
+  },
+  "walkableHighwayTypes": {
+    "secondary": 734,
+    "steps": 31,
+    "residential": 1225,
+    "tertiary": 603,
+    "track": 884,
+    "footway": 1032,
+    "pedestrian": 90,
+    "unclassified": 228,
+    "service": 746,
+    "living_street": 6,
+    "path": 151
+  },
+  "guidedRoute": {
+    "nodeCount": 32,
+    "lengthM": 338.9,
+    "entryNodeCoord": {
+      "id": "n_5727771892",
+      "lon": -8.9813346,
+      "lat": 39.5481331
+    },
+    "arrivalNodeCoord": {
+      "id": "n_10241138969",
+      "lon": -8.9793153,
+      "lat": 39.5478496
+    }
+  },
+  "controlPoints": [
+    {
+      "id": "mosteiro-alcobaca",
+      "name": "Mosteiro de Alcobaça",
+      "slot": "hero",
+      "position": {
+        "lat": 39.548171,
+        "lon": -8.979364
+      },
+      "assetStatus": "REAL_FOOTPRINT",
+      "officialFeatureId": "heritage:70185"
+    },
+    {
+      "id": "camara-municipal-alcobaca",
+      "name": "Câmara Municipal de Alcobaça",
+      "slot": "town_hall",
+      "position": {
+        "lat": 39.552371,
+        "lon": -8.976513
+      },
+      "assetStatus": "REAL_FOOTPRINT",
+      "officialFeatureId": "way/509658972"
+    },
+    {
+      "id": "alcobaca-church_a",
+      "name": "Capela de Nossa Senhora do Desterro",
+      "slot": "church_a",
+      "position": {
+        "lat": 39.547818,
+        "lon": -8.978547
+      },
+      "assetStatus": "REAL_FOOTPRINT",
+      "officialFeatureId": "way/415374532"
+    },
+    {
+      "id": "alcobaca-church_b",
+      "name": "Igreja da Nossa Senhora da Misericórdia",
+      "slot": "church_b",
+      "position": {
+        "lat": 39.550273,
+        "lon": -8.980402
+      },
+      "assetStatus": "REAL_FOOTPRINT",
+      "officialFeatureId": "node/2849416386"
+    },
+    {
+      "id": "alcobaca-conceicao",
+      "name": "Igreja de Nossa Senhora da Conceição",
+      "slot": "conceicao",
+      "position": {
+        "lat": 39.5511273,
+        "lon": -8.9783135
+      },
+      "assetStatus": "REAL_FOOTPRINT",
+      "officialFeatureId": "way/497480587"
+    },
+    {
+      "id": "alcobaca-castle",
+      "name": "Ruínas do Castelo de Alcobaça",
+      "slot": "castle",
+      "position": {
+        "lat": 39.5504895,
+        "lon": -8.982414
+      },
+      "assetStatus": "PROCEDURAL_HERO_MODEL",
+      "officialFeatureId": "node/10246538258"
+    },
+    {
+      "id": "alcobaca-stadium",
+      "name": "Estádio Municipal de Alcobaça",
+      "slot": "stadium",
+      "position": {
+        "lat": 39.5527981,
+        "lon": -8.9729781
+      },
+      "assetStatus": "PROCEDURAL_HERO_MODEL",
+      "officialFeatureId": "way/276477940"
+    },
+    {
+      "id": "alcobaca-tennis",
+      "name": "Clube de Ténis de Alcobaça",
+      "slot": "tennis",
+      "position": {
+        "lat": 39.5520166,
+        "lon": -8.9774631
+      },
+      "assetStatus": "PROCEDURAL_HERO_MODEL",
+      "officialFeatureId": "way/697758712"
+    }
+  ],
+  "motorwayCheckPassed": true,
+  "provenance": [
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL",
+      "acquiredAt": "2026-12-11",
+      "usageRightsVerified": false,
+      "notes": "Building footprints, pedestrian ways, parks, and municipal boundary extracted via Overpass API."
+    },
+    {
+      "name": "Direção-Geral do Território (DGT)",
+      "url": "https://www.dgterritorio.gov.pt/dados-abertos",
+      "license": "CC BY 4.0 (verify per dataset)",
+      "acquiredAt": null,
+      "usageRightsVerified": false,
+      "notes": "Pipeline ready for EPSG:3763 LiDAR DTM/DSM elevation integration via tools/geo/import_terrain.py."
+    },
+    {
+      "name": "Património Cultural — Mosteiro de Alcobaça",
+      "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=70185",
+      "license": "Public heritage reference (images not redistributed)",
+      "acquiredAt": "2026-12-11",
+      "usageRightsVerified": false,
+      "notes": "Architectural proportion reference only."
+    },
+    {
+      "name": "Overture Maps Foundation — Buildings",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "license": "ODbL (OSM-derived) / CDLA-Permissive-2.0 (ML-derived)",
+      "acquiredAt": "2026-12-11",
+      "usageRightsVerified": false,
+      "notes": "Used only for buildings missing from OpenStreetMap (gap-fill, non-overlapping)."
+    },
+    {
+      "name": "Direção-Geral do Território (DGT) — LiDAR MDS/MDT 2 m and Ortos 2018",
+      "url": "https://www.dgterritorio.gov.pt/dados-abertos",
+      "license": "CC BY 4.0 (verify per dataset)",
+      "acquiredAt": "2026-12-11",
+      "usageRightsVerified": false,
+      "notes": "Footprints of buildings missing from OSM and Overture, measured from the LiDAR surface model. The orthophoto informs vegetation, tile colours and public space details."
+    },
+    {
+      "name": "Mapillary contributors",
+      "url": "https://www.mapillary.com/",
+      "license": "CC BY-SA 4.0",
+      "acquiredAt": "2026-12-11",
+      "usageRightsVerified": false,
+      "notes": "Street-level photos used only to derive facade/roof colours per street (house_styles.json); no photos are redistributed."
+    },
+    {
+      "name": "Copernicus DEM GLO-30",
+      "url": "https://registry.opendata.aws/copernicus-dem/",
+      "license": "Copernicus DEM public licence",
+      "acquiredAt": "2026-12-11",
+      "usageRightsVerified": false,
+      "notes": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Outer terrain only."
+    }
+  ],
+  "footprints": {
+    "osmWays": 687,
+    "osmRelations": 3,
+    "osmParts": 0,
+    "repaired": 0,
+    "droppedTiny": 0,
+    "droppedUnclosed": 0,
+    "overtureTotal": 2159,
+    "overtureOsmSourced": 690,
+    "overtureOverlapsOsm": 0,
+    "overtureTooSmall": 0,
+    "overtureAdded": 1469,
+    "lidarGapFill": {
+      "status": "ok",
+      "orthophoto": "DGT Ortos2018 RGB",
+      "candidateComponents": 2388,
+      "lidarAdded": 215,
+      "lidarAddedAreaM2": 72460.4,
+      "rejected": {
+        "small": 1640,
+        "rough": 469,
+        "vegetation": 131,
+        "thin": 0,
+        "overlap": 0,
+        "keptCurved": 39
+      }
+    }
+  },
+  "lidar": {
+    "status": "OK",
+    "dtmTileCount": 4,
+    "lidar": {
+      "grounded": 1446,
+      "lidarHeights": 1246,
+      "tagHeightsKept": 2,
+      "noElevatedSurface": 198,
+      "outsideLidar": 928,
+      "droppedOvertureNoSurface": 184
+    },
+    "uncoveredNdsmAudit": {
+      "uncoveredBlobs": 12,
+      "uncoveredBlobsOver50m2": 6,
+      "uncoveredAreaM2": 1492.0,
+      "largestBlobsM2": [
+        444.0,
+        368.0,
+        140.0,
+        140.0,
+        124.0,
+        108.0,
+        40.0,
+        36.0,
+        32.0,
+        20.0
+      ],
+      "lidarCoveredAoiKm2": 4.0,
+      "geojson": "qa_uncovered_ndsm.geojson"
+    },
+    "missingTiles": [
+      "125286",
+      "125287",
+      "125288",
+      "125289",
+      "126286",
+      "126289",
+      "127286",
+      "127289",
+      "128286",
+      "128287",
+      "128288",
+      "128289"
+    ]
+  },
+  "outerExtension": {
+    "source": "Overture 2026-11-18.0",
+    "height": "estimated",
+    "added": 54
+  }
+}

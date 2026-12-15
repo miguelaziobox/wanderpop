@@ -1,0 +1,246 @@
+[
+  {
+    "id": "alcobaca-church_a",
+    "slot": "church_a",
+    "type": "chapel",
+    "name": {
+      "pt-PT": "Capela de Nossa Senhora do Desterro",
+      "en": "Chapel of Our Lady of Exile"
+    },
+    "position": {
+      "lat": 39.547818,
+      "lon": -8.978547
+    },
+    "officialFeatureId": "way/415374532",
+    "assetStatus": "REAL_FOOTPRINT",
+    "modelUrl": null,
+    "info": {
+      "pt-PT": {
+        "title": "Capela de Nossa Senhora do Desterro",
+        "description": "O portal da capela, virado a nordeste, tem colunas duplas e um nicho sobre o óculo."
+      },
+      "en": {
+        "title": "Chapel of Our Lady of Exile",
+        "description": "The chapel’s north-east portal has paired columns and a niche above the oculus."
+      }
+    },
+    "showMarkerOnlyOnApproach": true,
+    "openInfoOnlyOnClick": true,
+    "approachRadiusM": 85,
+    "buildingIds": [
+      "osm_way_415374532"
+    ],
+    "cameraFocus": {
+      "center": {
+        "lat": 39.5478484,
+        "lon": -8.9785581
+      },
+      "zoom": 19.67,
+      "pitch": 53,
+      "bearing": 162
+    }
+  },
+  {
+    "id": "alcobaca-church_b",
+    "slot": "church_b",
+    "type": "church",
+    "name": {
+      "pt-PT": "Igreja da Nossa Senhora da Misericórdia",
+      "en": "Church of Our Lady of Mercy"
+    },
+    "position": {
+      "lat": 39.550273,
+      "lon": -8.980402
+    },
+    "officialFeatureId": "node/2849416386",
+    "assetStatus": "REAL_FOOTPRINT",
+    "modelUrl": null,
+    "info": {
+      "pt-PT": {
+        "title": "Igreja da Nossa Senhora da Misericórdia",
+        "description": "Uma escadaria exterior leva ao portal da igreja entre a Rua do Castelo e a Rua Miguel Bombarda."
+      },
+      "en": {
+        "title": "Church of Our Lady of Mercy",
+        "description": "An exterior staircase leads to the church portal between Rua do Castelo and Rua Miguel Bombarda."
+      }
+    },
+    "showMarkerOnlyOnApproach": true,
+    "openInfoOnlyOnClick": true,
+    "approachRadiusM": 85,
+    "buildingIds": [
+      "lid_109"
+    ],
+    "cameraFocus": {
+      "center": {
+        "lat": 39.5503188,
+        "lon": -8.9802123
+      },
+      "zoom": 20.18,
+      "pitch": 38,
+      "bearing": -62
+    }
+  },
+  {
+    "id": "alcobaca-conceicao",
+    "slot": "conceicao",
+    "type": "church",
+    "name": {
+      "pt-PT": "Igreja de Nossa Senhora da Conceição",
+      "en": "Church of Our Lady of the Conception"
+    },
+    "position": {
+      "lat": 39.5511273,
+      "lon": -8.9783135
+    },
+    "officialFeatureId": "way/497480587",
+    "buildingIds": [
+      "osm_way_497480587"
+    ],
+    "showMarkerOnlyOnApproach": true,
+    "openInfoOnlyOnClick": true,
+    "approachRadiusM": 42,
+    "footprintRadiusM": 10,
+    "modelUrl": null,
+    "info": {
+      "pt-PT": {
+        "title": "Igreja de Nossa Senhora da Conceição",
+        "description": "Repare no portal de pedra e no óculo do frontão sobre a fachada branca."
+      },
+      "en": {
+        "title": "Church of Our Lady of the Conception",
+        "description": "Look for the stone doorway and the oculus in the pediment above the white façade."
+      }
+    },
+    "cameraFocus": {
+      "center": {
+        "lat": 39.5511273,
+        "lon": -8.9783135
+      },
+      "zoom": 19.98,
+      "pitch": 53,
+      "bearing": 4
+    },
+    "assetStatus": "REAL_FOOTPRINT"
+  },
+  {
+    "id": "alcobaca-castle",
+    "slot": "castle",
+    "type": "castle",
+    "name": {
+      "pt-PT": "Ruínas do Castelo de Alcobaça",
+      "en": "Alcobaça Castle ruins"
+    },
+    "position": {
+      "lat": 39.5504895,
+      "lon": -8.982414
+    },
+    "officialFeatureId": "node/10246538258",
+    "buildingIds": [],
+    "showMarkerOnlyOnApproach": true,
+    "openInfoOnlyOnClick": true,
+    "approachRadiusM": 61,
+    "footprintRadiusM": 29,
+    "modelUrl": null,
+    "info": {
+      "pt-PT": {
+        "title": "Ruínas do Castelo de Alcobaça",
+        "description": "Os vestígios das muralhas acompanham a encosta acima do centro histórico."
+      },
+      "en": {
+        "title": "Alcobaça Castle ruins",
+        "description": "The surviving walls follow the hillside above the old town."
+      }
+    },
+    "cameraFocus": {
+      "center": {
+        "lat": 39.5504895,
+        "lon": -8.982414
+      },
+      "zoom": 18.68,
+      "pitch": 49,
+      "bearing": -32
+    },
+    "assetStatus": "PROCEDURAL_HERO_MODEL"
+  },
+  {
+    "id": "alcobaca-stadium",
+    "slot": "stadium",
+    "type": "sports",
+    "name": {
+      "pt-PT": "Estádio Municipal de Alcobaça",
+      "en": "Municipal Stadium"
+    },
+    "position": {
+      "lat": 39.5527981,
+      "lon": -8.9729781
+    },
+    "officialFeatureId": "way/276477940",
+    "buildingIds": [],
+    "showMarkerOnlyOnApproach": true,
+    "openInfoOnlyOnClick": true,
+    "approachRadiusM": 71,
+    "footprintRadiusM": 39,
+    "modelUrl": null,
+    "info": {
+      "pt-PT": {
+        "title": "Estádio Municipal de Alcobaça",
+        "description": "Uma pista de atletismo envolve o relvado entre as duas bancadas."
+      },
+      "en": {
+        "title": "Municipal Stadium",
+        "description": "A running track surrounds the football pitch between the stands."
+      }
+    },
+    "cameraFocus": {
+      "center": {
+        "lat": 39.5527981,
+        "lon": -8.9729781
+      },
+      "zoom": 17.47,
+      "pitch": 44,
+      "bearing": 17
+    },
+    "assetStatus": "PROCEDURAL_HERO_MODEL"
+  },
+  {
+    "id": "alcobaca-tennis",
+    "slot": "tennis",
+    "type": "sports",
+    "name": {
+      "pt-PT": "Clube de Ténis de Alcobaça",
+      "en": "Alcobaça Tennis Club"
+    },
+    "position": {
+      "lat": 39.5520166,
+      "lon": -8.9774631
+    },
+    "officialFeatureId": "way/697758712",
+    "buildingIds": [],
+    "showMarkerOnlyOnApproach": true,
+    "openInfoOnlyOnClick": true,
+    "approachRadiusM": 49,
+    "footprintRadiusM": 17,
+    "modelUrl": null,
+    "info": {
+      "pt-PT": {
+        "title": "Clube de Ténis de Alcobaça",
+        "description": "Quatro campos junto ao jardim dos Paços do Concelho."
+      },
+      "en": {
+        "title": "Alcobaça Tennis Club",
+        "description": "Four courts beside the Town Hall gardens."
+      }
+    },
+    "cameraFocus": {
+      "center": {
+        "lat": 39.5520166,
+        "lon": -8.9774631
+      },
+      "zoom": 19.05,
+      "pitch": 48,
+      "bearing": -6
+    },
+    "assetStatus": "PROCEDURAL_HERO_MODEL"
+  }
+]

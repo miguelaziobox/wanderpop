@@ -1,0 +1,310 @@
+{
+  "version": 2,
+  "units": "metres",
+  "uvMetresPerTile": 4.0,
+  "maps": {
+    "shared": "packed_RGBA_shared_masks.png",
+    "wear": "wp_wear_mask_512.png",
+    "relief": "wp_relief_512.png"
+  },
+  "colorSpace": "COLOR_0 = linear tint (sRGB authored, converted on export); masks are linear data",
+  "papercraft": {
+    "wrap": 0.3,
+    "leak": "#A0602C",
+    "trans": 0.3,
+    "transTint": "#FFB070",
+    "specular": 0.0,
+    "envScale": 0.35,
+    "shadowIntensity": 0.62,
+    "cardColor": "#F3EAD6",
+    "cardEdge": "#CDB88F",
+    "cardThickness": 0.14,
+    "lens": {
+      "band": 0.34,
+      "ramp": 0.4,
+      "maxBlur": 9,
+      "line": 0.55,
+      "lineColor": "#6A4A38",
+      "linePx": 1.3,
+      "vignette": 0.06,
+      "grain": 0.012,
+      "saturation": 0.95,
+      "contrast": 1.08
+    }
+  },
+  "classes": {
+    "plaster": {
+      "roughness": 0.93,
+      "shared": {
+        "R": 0.05,
+        "G": 0.08
+      },
+      "wear": {
+        "R": 0.13,
+        "G": 0.08,
+        "B": 0.05
+      },
+      "look": {
+        "metalness": 0.0,
+        "envIntensity": 0.3,
+        "rv": 0.07,
+        "bump": {
+          "map": "R",
+          "depth": 0.045
+        },
+        "streak": 0.5,
+        "damp": 0.55,
+        "blotch": 0.6
+      }
+    },
+    "trim": {
+      "roughness": 0.86,
+      "shared": {
+        "R": 0.04,
+        "G": 0.05
+      },
+      "wear": {
+        "R": 0.1,
+        "G": 0.14,
+        "B": 0.06
+      },
+      "look": {
+        "metalness": 0.0,
+        "envIntensity": 0.35,
+        "rv": 0.08,
+        "bump": {
+          "map": "R",
+          "depth": 0.03
+        },
+        "streak": 0.35,
+        "damp": 0.4,
+        "blotch": 0.4
+      }
+    },
+    "roof": {
+      "roughness": 0.52,
+      "shared": {
+        "G": 0.1
+      },
+      "wear": {
+        "R": 0.22,
+        "A": 0.35
+      },
+      "doubleSided": true,
+      "look": {
+        "metalness": 0.0,
+        "envIntensity": 0.7,
+        "rv": 0.22,
+        "bump": {
+          "map": "wearA",
+          "depth": 0.06
+        },
+        "streak": 0.0,
+        "damp": 0.0,
+        "blotch": 0.6
+      }
+    },
+    "door": {
+      "roughness": 0.48,
+      "shared": {
+        "R": 0.05
+      },
+      "wear": {
+        "R": 0.08,
+        "G": 0.2
+      },
+      "chipRevealHex": "#D9B88A",
+      "look": {
+        "metalness": 0.0,
+        "envIntensity": 0.6,
+        "rv": 0.16,
+        "bump": {
+          "map": "B",
+          "depth": 0.02
+        },
+        "streak": 0.0,
+        "damp": 0.3,
+        "blotch": 0.25
+      }
+    },
+    "metal": {
+      "roughness": 0.36,
+      "shared": {
+        "R": 0.03
+      },
+      "wear": {
+        "R": 0.12,
+        "G": 0.14
+      },
+      "look": {
+        "metalness": 0.8,
+        "envIntensity": 1.1,
+        "rv": 0.15,
+        "bump": {
+          "map": "none",
+          "depth": 0.0
+        },
+        "streak": 0.0,
+        "damp": 0.0,
+        "blotch": 0.0
+      }
+    },
+    "glass": {
+      "roughness": 0.62,
+      "shared": {
+        "R": 0.04
+      },
+      "wear": {
+        "R": 0.06
+      },
+      "look": {
+        "metalness": 0.0,
+        "envIntensity": 0.3,
+        "rv": 0.0,
+        "bump": {
+          "map": "none",
+          "depth": 0.0
+        },
+        "streak": 0.0,
+        "damp": 0.0,
+        "blotch": 0.0
+      }
+    },
+    "stone": {
+      "roughness": 0.88,
+      "shared": {
+        "G": 0.05
+      },
+      "wear": {
+        "R": 0.22,
+        "G": 0.12,
+        "B": 0.08
+      },
+      "look": {
+        "metalness": 0.0,
+        "envIntensity": 0.3,
+        "rv": 0.08,
+        "bump": {
+          "map": "G",
+          "depth": 0.12
+        },
+        "streak": 0.4,
+        "damp": 0.8,
+        "blotch": 0.25
+      }
+    },
+    "wood": {
+      "roughness": 0.58,
+      "shared": {
+        "R": 0.06
+      },
+      "wear": {
+        "G": 0.1,
+        "B": 0.04
+      },
+      "look": {
+        "metalness": 0.0,
+        "envIntensity": 0.4,
+        "rv": 0.12,
+        "bump": {
+          "map": "B",
+          "depth": 0.08
+        },
+        "streak": 0.0,
+        "damp": 0.0,
+        "blotch": 0.4
+      }
+    },
+    "awning": {
+      "roughness": 0.8,
+      "shared": {
+        "R": 0.08
+      },
+      "wear": {
+        "R": 0.1
+      },
+      "doubleSided": true,
+      "look": {
+        "metalness": 0.0,
+        "envIntensity": 0.25,
+        "rv": 0.05,
+        "bump": {
+          "map": "none",
+          "depth": 0.0
+        },
+        "streak": 0.0,
+        "damp": 0.0,
+        "blotch": 0.2
+      }
+    },
+    "cardboard": {
+      "roughness": 0.96,
+      "shared": {
+        "R": 0.1,
+        "A": 0.35
+      },
+      "wear": {
+        "R": 0.1,
+        "B": 0.06
+      },
+      "look": {
+        "metalness": 0.0,
+        "envIntensity": 0.1,
+        "rv": 0.04,
+        "bump": {
+          "map": "R",
+          "depth": 0.04
+        },
+        "streak": 0.0,
+        "damp": 0.0,
+        "blotch": 0.0
+      }
+    },
+    "plant": {
+      "roughness": 0.78,
+      "shared": {
+        "R": 0.06,
+        "A": 0.25
+      },
+      "wear": {},
+      "doubleSided": true,
+      "look": {
+        "metalness": 0.0,
+        "envIntensity": 0.25,
+        "rv": 0.05,
+        "bump": {
+          "map": "none",
+          "depth": 0.0
+        },
+        "streak": 0.0,
+        "damp": 0.0,
+        "blotch": 0.0
+      }
+    }
+  },
+  "palette": {
+    "walls": [
+      "#F1E4C7",
+      "#E9C47A",
+      "#E2A38F",
+      "#B8C29A",
+      "#B4C7CC",
+      "#D3C9B5",
+      "#F4EEDF"
+    ],
+    "trim": "#EEE3CB",
+    "stone": "#C9BDA2",
+    "stone_dark": "#B3A68A",
+    "metal": "#3E5C4A",
+    "glass": "#95B3BF",
+    "glass_top": "#95B3BF",
+    "glass_bot": "#95B3BF",
+    "wood": "#D9B88A",
+    "cardboard": "#C9A274",
+    "awning_a": "#F2E6C6",
+    "awning_b": "#DDA544",
+    "pot": "#C9764C",
+    "leaf": "#7E9A5B",
+    "leaf2": "#93AE6A"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "WanderPop City"
+  short_description: "Build cities and maintain compact project memory"
+  default_prompt: "Use $wanderpop-city to review the latest checkpoint and complete the requested WanderPop task."
