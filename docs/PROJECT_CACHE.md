@@ -313,3 +313,6 @@ Old-dataset backup (Phase 10): `C:\Users\b550xe\AppData\Local\Temp\claude\s\3928
 
 <!-- task phase55-terrain-flight -->
 - 2026-12-16 · alcobaca · done · Fly to every terrain edge — Removed footprint limits. Full terrain bounds, 120 m lift above automatic clearance, 12 m/s vertical control and a longer camera range for steep views. — 208 tests and build passed with a size warning. Chrome verified tilt and zoom at 148 m above the square.
+
+<!-- task phase56-balloon-production -->
+- 2026-12-16 · alcobaca · done · Release balloon flights — Pushed b78cc93 to GitHub main and verified the linked Vercel production deployment. — 208 tests and 656 production HTTP checks passed. Served assets including both balloon textures match the local build.

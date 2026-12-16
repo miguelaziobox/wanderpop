@@ -469,3 +469,13 @@ Removed footprint limits. Full terrain bounds, 120 m lift above automatic cleara
 - Commands — node_modules/.bin/vitest.cmd run tests/unit/balloon.test.ts, npm.cmd run typecheck, node output/flight55.cjs, node output/flight55-range.mjs, npm.cmd test, npm.cmd run build
 - Outcome — 208 tests and build passed with a size warning. Chrome verified tilt and zoom at 148 m above the square.
 - Next — Local only. Physical phone QA pending.
+
+<!-- task phase56-balloon-production -->
+### 2026-12-16 · alcobaca · done · Release balloon flights
+
+Pushed b78cc93 to GitHub main and verified the linked Vercel production deployment.
+
+- Files — Balloon release b78cc93 and four project records
+- Commands — npm.cmd test, npm.cmd run build, git push origin main, node output/verify-vercel56.mjs https://wanderpop-lemon.vercel.app/
+- Outcome — 208 tests and 656 production HTTP checks passed. Served assets including both balloon textures match the local build.
+- Next — Physical phone QA pending.

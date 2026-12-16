@@ -888,3 +888,14 @@ Removed footprint limits. Full terrain bounds, 120 m lift above automatic cleara
 **Next** Local only. Physical phone QA pending.
 
 **Files** BalloonFlight.ts, CityWorld.ts, Flight.tsx, balloon.test.ts and docs
+
+<!-- task phase56-balloon-production -->
+### 2026-12-16 · alcobaca · done · Release balloon flights
+
+Pushed b78cc93 to GitHub main and verified the linked Vercel production deployment.
+
+**Checks** 208 tests and 656 production HTTP checks passed. Served assets including both balloon textures match the local build.
+
+**Next** Physical phone QA pending.
+
+**Files** Balloon release b78cc93 and four project records
