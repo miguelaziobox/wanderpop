@@ -6,7 +6,7 @@ Read this and the wanderpop-city skill first. Open only the files for the task. 
 
 - Windows PowerShell, npm.cmd, Vite 6 + React 19 + TypeScript + Zustand. MapLibre and Three.js share WebGL. Portuguese and English. Local preview defaults to port 4187 when explicitly started.
 - Alcobaça is the reference city. Óbidos is bundled with less coverage. Phase 40 has 2,244 source buildings (two bridge returns excluded), 43 places, 13 local stories, 41 views, 85 traffic circuits, a ten-stamp WanderPop Passport and interactive time and clouds. Toolbar includes A pé / Walk and Conduzir / Drive.
-- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 193 local tests. Prior release passed 654 HTTP checks.
+- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 193 local tests. Release aeba93c passed 654 production HTTP checks.
 - Local metres east/north/up, GeoJSON longitude then latitude. Keep per-city coordinates and identifiers isolated. Pipeline rebuilds replace chunks. Check paths and protect hand edits before generating.
 
 ## Find the relevant code
@@ -33,11 +33,11 @@ Read this and the wanderpop-city skill first. Open only the files for the task. 
 Bare filenames are under src/world. Quick checks are npm.cmd run typecheck, npm.cmd test and npm.cmd run build. Close out with the skill before finishing.
 
 ## Latest checkpoint
-<!-- task phase47-head-on -->
-2026-12-16 · alcobaca · done · Clear head-on driving blocks
+<!-- task phase48-production -->
+2026-12-16 · all · done · Publish driving update to production
 
-Oncoming traffic reverses along its lane when clear, signals queued cars to back up and retries mapped exits after 6 m. Preserve signed speed for walker checks.
+Pushed aeba93c to GitHub main. The linked Vercel deployment serves the new driving build at wanderpop-lemon.vercel.app.
 
-**Checks** Types, build and 193 tests passed, including six head-on and clearance scenarios.
+**Checks** 193 tests and 654 production HTTP checks passed. Served assets match the local build.
 
-**Next** Check real-device traffic on narrow streets, paint and multitouch.
+**Next** Continue real-device driving checks when available.

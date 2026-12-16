@@ -24,8 +24,8 @@ Browser app "WanderPop — Alcobaça": MapLibre GL map + Three.js (CustomLayer, 
 
 ## Phase 43 Vercel production
 
-- Production runs at [wanderpop-lemon.vercel.app](https://wanderpop-lemon.vercel.app). The Vercel project tracks the GitHub `main` branch. The verified deploy built commit `d723b7c`.
-- A clean snapshot of that commit built locally and passed 180 tests. The public domain passed 654 HTTP checks. City data, compiled assets, a house model, terrain data and story audio matched the local build. WebGL interaction still needs a browser session.
+- Production runs at [wanderpop-lemon.vercel.app](https://wanderpop-lemon.vercel.app). The Vercel project tracks the GitHub `main` branch. The driving release at `aeba93c` was verified on the production domain.
+- The release built locally and passed 193 tests. The public domain passed 654 HTTP checks. City data, compiled assets, a house model, terrain data and story audio matched the local build.
 
 ## Phase 41 GitHub and Vercel preparation
 
@@ -289,3 +289,6 @@ Old-dataset backup (Phase 10): `C:\Users\b550xe\AppData\Local\Temp\claude\s\3928
 
 <!-- task phase47-head-on -->
 - 2026-12-16 · alcobaca · done · Clear head-on driving blocks — Oncoming traffic reverses along its lane when clear, signals queued cars to back up and retries mapped exits after 6 m. Preserve signed speed for walker checks. — Types, build and 193 tests passed, including six head-on and clearance scenarios.
+
+<!-- task phase48-production -->
+- 2026-12-16 · all · done · Publish driving update to production — Pushed aeba93c to GitHub main. The linked Vercel deployment serves the new driving build at wanderpop-lemon.vercel.app. — 193 tests and 654 production HTTP checks passed. Served assets match the local build.

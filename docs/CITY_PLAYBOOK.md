@@ -389,3 +389,13 @@ Oncoming traffic reverses along its lane when clear, signals queued cars to back
 - Commands — npx.cmd vitest run tests/unit/headOn.test.ts, npm.cmd run typecheck, npm.cmd run test, npm.cmd run build
 - Outcome — Types, build and 193 tests passed, including six head-on and clearance scenarios.
 - Next — Check real-device traffic on narrow streets, paint and multitouch.
+
+<!-- task phase48-production -->
+### 2026-12-16 · all · done · Publish driving update to production
+
+Pushed aeba93c to GitHub main. The linked Vercel deployment serves the new driving build at wanderpop-lemon.vercel.app.
+
+- Files — Release commit aeba93c and project closeout documents
+- Commands — npm.cmd run typecheck, npm.cmd test, npm.cmd run build, git push origin main, node output/verify-vercel48.mjs https://wanderpop-lemon.vercel.app/
+- Outcome — 193 tests and 654 production HTTP checks passed. Served assets match the local build.
+- Next — Continue real-device driving checks when available.
