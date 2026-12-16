@@ -910,3 +910,14 @@ Added tap and hold arrows for rotation and tilt on the map and in flight. Flight
 **Next** Physical tablet QA pending. Local only.
 
 **Files** src/app/App.tsx, src/components/{MapControls,CameraAxes,Flight}.tsx, src/components/cameraAxes.css, docs/START_HERE.md
+
+<!-- task phase58-tablet-production -->
+### 2026-12-16 · all · done · Release tablet camera controls
+
+Pushed 0d2f8cb to GitHub main and verified the linked Vercel deployment.
+
+**Checks** 208 tests and 656 production HTTP checks passed. Served assets match the local build.
+
+**Next** Physical tablet QA pending.
+
+**Files** Tablet camera release 0d2f8cb and four project records

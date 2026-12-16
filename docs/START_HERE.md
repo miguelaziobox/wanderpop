@@ -6,7 +6,7 @@ Read this and the wanderpop-city skill first. Open only the files for the task. 
 
 - Windows PowerShell, npm.cmd, Vite 6 + React 19 + TypeScript + Zustand. MapLibre and Three.js share WebGL. Portuguese and English. Local preview defaults to port 4187 when explicitly started.
 - Alcobaça is the reference city. Óbidos is bundled with less coverage. Phase 40 has 2,244 source buildings (two bridge returns excluded), 43 places, 13 local stories, 41 views, 85 traffic circuits, a ten-stamp WanderPop Passport and interactive time and clouds. Toolbar includes A pé / Walk, Conduzir / Drive and Voar / Fly.
-- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 208 local tests. Release b78cc93 passed 656 production HTTP checks.
+- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 208 local tests. Release 0d2f8cb passed 656 production HTTP checks.
 - Local metres east/north/up, GeoJSON longitude then latitude. Keep per-city coordinates and identifiers isolated. Pipeline rebuilds replace chunks. Check paths and protect hand edits before generating.
 
 ## Find the relevant code
@@ -34,11 +34,11 @@ Read this and the wanderpop-city skill first. Open only the files for the task. 
 Bare filenames are under src/world. Quick checks are npm.cmd run typecheck, npm.cmd test and npm.cmd run build. Close out with the skill before finishing.
 
 ## Latest checkpoint
-<!-- task phase57-tablet-camera -->
-2026-12-16 · all · done · Tablet camera controls
+<!-- task phase58-tablet-production -->
+2026-12-16 · all · done · Release tablet camera controls
 
-Added tap and hold arrows for rotation and tilt on the map and in flight. Flight respects steering mode.
+Pushed 0d2f8cb to GitHub main and verified the linked Vercel deployment.
 
-**Checks** 208 tests and build passed. Emulated tablet checks confirmed stable zoom and center.
+**Checks** 208 tests and 656 production HTTP checks passed. Served assets match the local build.
 
-**Next** Physical tablet QA pending. Local only.
+**Next** Physical tablet QA pending.

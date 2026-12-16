@@ -489,3 +489,13 @@ Added tap and hold arrows for rotation and tilt on the map and in flight. Flight
 - Commands — npm.cmd run typecheck, npm.cmd test, npm.cmd run build, node output/axes-final.cjs, git -c core.whitespace=cr-at-eol diff --check
 - Outcome — 208 tests and build passed. Emulated tablet checks confirmed stable zoom and center.
 - Next — Physical tablet QA pending. Local only.
+
+<!-- task phase58-tablet-production -->
+### 2026-12-16 · all · done · Release tablet camera controls
+
+Pushed 0d2f8cb to GitHub main and verified the linked Vercel deployment.
+
+- Files — Tablet camera release 0d2f8cb and four project records
+- Commands — npm.cmd test, npm.cmd run build, git push origin main, node output/verify-vercel56.mjs https://wanderpop-lemon.vercel.app/
+- Outcome — 208 tests and 656 production HTTP checks passed. Served assets match the local build.
+- Next — Physical tablet QA pending.
