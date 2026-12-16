@@ -479,3 +479,13 @@ Pushed b78cc93 to GitHub main and verified the linked Vercel production deployme
 - Commands — npm.cmd test, npm.cmd run build, git push origin main, node output/verify-vercel56.mjs https://wanderpop-lemon.vercel.app/
 - Outcome — 208 tests and 656 production HTTP checks passed. Served assets including both balloon textures match the local build.
 - Next — Physical phone QA pending.
+
+<!-- task phase57-tablet-camera -->
+### 2026-12-16 · all · done · Tablet camera controls
+
+Added tap and hold arrows for rotation and tilt on the map and in flight. Flight respects steering mode.
+
+- Files — src/app/App.tsx, src/components/{MapControls,CameraAxes,Flight}.tsx, src/components/cameraAxes.css, docs/START_HERE.md
+- Commands — npm.cmd run typecheck, npm.cmd test, npm.cmd run build, node output/axes-final.cjs, git -c core.whitespace=cr-at-eol diff --check
+- Outcome — 208 tests and build passed. Emulated tablet checks confirmed stable zoom and center.
+- Next — Physical tablet QA pending. Local only.

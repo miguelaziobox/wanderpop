@@ -899,3 +899,14 @@ Pushed b78cc93 to GitHub main and verified the linked Vercel production deployme
 **Next** Physical phone QA pending.
 
 **Files** Balloon release b78cc93 and four project records
+
+<!-- task phase57-tablet-camera -->
+### 2026-12-16 · all · done · Tablet camera controls
+
+Added tap and hold arrows for rotation and tilt on the map and in flight. Flight respects steering mode.
+
+**Checks** 208 tests and build passed. Emulated tablet checks confirmed stable zoom and center.
+
+**Next** Physical tablet QA pending. Local only.
+
+**Files** src/app/App.tsx, src/components/{MapControls,CameraAxes,Flight}.tsx, src/components/cameraAxes.css, docs/START_HERE.md

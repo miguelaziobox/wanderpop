@@ -1,0 +1,39 @@
+.camera-axes {position:relative; user-select:none; -webkit-touch-callout:none}
+.camera-axes button {touch-action:none; cursor:pointer}
+.camera-axes svg {
+  width:24px; height:24px; fill:none; stroke:currentColor;
+  stroke-linejoin:round; stroke-linecap:round; stroke-width:2;
+}
+.camera-axes button[aria-expanded=true], .camera-axes .camera-pad button:active {
+  color:#fff5da; background:#205446;
+}
+.camera-pad {
+  position:absolute; right:calc(100% + 10px); top:-52px;
+  display:grid; grid-template:repeat(3,46px) / repeat(3,46px);
+  padding:5px; border-radius:50%; background:#fff6e3;
+  border:1px solid #c7a873; box-shadow:0 6px 20px #39271140;
+}
+.camera-pad [data-axis=up] {grid-area:1/2}
+.camera-pad [data-axis=right] {grid-area:2/3}
+.camera-pad [data-axis=down] {grid-area:3/2}
+.camera-pad [data-axis=left] {grid-area:2/1}
+.camera-axes .camera-pad button {
+  display:grid; place-items:center; padding:0; border:0; border-radius:50%;
+  color:#205446; background:transparent; box-shadow:none;
+}
+.camera-axes .camera-pad .camera-close {
+  grid-area:2/2; background:#eee0c6; font:24px/1 sans-serif;
+}
+.wp-flight .camera-axes {
+  position:absolute; right:20px; top:calc(100px + env(safe-area-inset-top)); z-index:1;
+}
+.wp-flight .camera-axes .wp-zoom-btn {padding:0; width:48px; height:48px}
+.wp-flight .camera-axes button[aria-expanded=true] {background:#ffcf74;color:#173e58}
+.wp-flight .camera-pad {top:0}
+@media(max-width:620px) and (min-height:501px) {
+  .wp-flight .camera-pad {top:54px;right:0}
+}
+@media(max-height:500px) {
+  .wp-flight .camera-axes {top:82px}
+  .wp-flight .camera-pad {right:120px;top:-10px}
+}

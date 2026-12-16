@@ -1127,6 +1127,14 @@ export const App: React.FC = () => {
         )}
 
         <MapControls
+          onAdjustView={(bearing, pitch) => {
+            const map = mapRef.current;
+            if (!map) return;
+            const st = useWanderPopStore.getState();
+            if (st.isWalking) st.pauseWalk('orbit');
+            if (st.cameraFollowsTraveler) st.setCameraFollowsTraveler(false);
+            map.jumpTo({bearing: map.getBearing() + bearing, pitch: map.getPitch() + pitch});
+          }}
           onZoomIn={() => coordinatorRef.current?.zoomIn()}
           onZoomOut={() => coordinatorRef.current?.zoomOut()}
           onExploreCity={handleExploreCity}

@@ -316,3 +316,6 @@ Old-dataset backup (Phase 10): `C:\Users\b550xe\AppData\Local\Temp\claude\s\3928
 
 <!-- task phase56-balloon-production -->
 - 2026-12-16 · alcobaca · done · Release balloon flights — Pushed b78cc93 to GitHub main and verified the linked Vercel production deployment. — 208 tests and 656 production HTTP checks passed. Served assets including both balloon textures match the local build.
+
+<!-- task phase57-tablet-camera -->
+- 2026-12-16 · all · done · Tablet camera controls — Added tap and hold arrows for rotation and tilt on the map and in flight. Flight respects steering mode. — 208 tests and build passed. Emulated tablet checks confirmed stable zoom and center.

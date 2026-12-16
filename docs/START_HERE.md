@@ -14,7 +14,7 @@ Read this and the wanderpop-city skill first. Open only the files for the task. 
 | Task | Start with |
 |---|---|
 | City registration and loading | tools/geo/run_pipeline.py, src/app/config.ts, src/schemas/citySchema.ts |
-| Camera, controls, translations | src/app/App.tsx, src/components/Views.tsx, src/locales |
+| Camera, controls, translations | src/app/App.tsx, src/components/{Views,MapControls,CameraAxes}.tsx, cameraAxes.css, src/locales |
 | Story | src/components/Story.tsx, storyChapters.ts, foundingChapters.ts, PaperStage.tsx, FoundingScene.tsx, story.css, BookLeaves.ts, StoryNave.ts, houseMaterial.ts. Monastery offers Pedro and Inês or Founding Charter. Garden heart opens the love letter. Both monastery stories have stamps. |
 | Passport | src/components/Passport.tsx, passportData.ts, Keepsake.tsx, passport.css, App.tsx, tests/unit/passport.test.ts. Local v2. Visits, apple, story, night, bells, PNG postcard and ten named streets. |
 | Places | Places.ts, Venues.ts, Culture.ts, Retail.ts, src/components/PlaceCard.tsx, Views.tsx, LocalScene.tsx, StoryDetails.tsx, CultureScene.tsx, localStories.json, tests/unit/places.test.ts. Vistas → Locais. |
@@ -34,11 +34,11 @@ Read this and the wanderpop-city skill first. Open only the files for the task. 
 Bare filenames are under src/world. Quick checks are npm.cmd run typecheck, npm.cmd test and npm.cmd run build. Close out with the skill before finishing.
 
 ## Latest checkpoint
-<!-- task phase56-balloon-production -->
-2026-12-16 · alcobaca · done · Release balloon flights
+<!-- task phase57-tablet-camera -->
+2026-12-16 · all · done · Tablet camera controls
 
-Pushed b78cc93 to GitHub main and verified the linked Vercel production deployment.
+Added tap and hold arrows for rotation and tilt on the map and in flight. Flight respects steering mode.
 
-**Checks** 208 tests and 656 production HTTP checks passed. Served assets including both balloon textures match the local build.
+**Checks** 208 tests and build passed. Emulated tablet checks confirmed stable zoom and center.
 
-**Next** Physical phone QA pending.
+**Next** Physical tablet QA pending. Local only.

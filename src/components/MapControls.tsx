@@ -1,9 +1,11 @@
 import React from 'react';
+import {CameraAxes} from './CameraAxes';
 import { getLocaleStrings } from '@/app/config';
 import { useShallow } from 'zustand/react/shallow';
 import { useWanderPopStore } from '@/camera/JourneyStateMachine';
 
 interface MapControlsProps {
+  onAdjustView: (bearing: number, pitch: number) => void;
   onZoomIn: () => void;
   onZoomOut: () => void;
   onExploreCity: () => void;
@@ -14,6 +16,7 @@ interface MapControlsProps {
 }
 
 export const MapControls: React.FC<MapControlsProps> = ({
+  onAdjustView,
   onZoomIn,
   onZoomOut,
   onExploreCity,
@@ -149,8 +152,8 @@ export const MapControls: React.FC<MapControlsProps> = ({
         )}
       </div>
 
-      {/* Minimal circular + / − zoom buttons matching reference images 01–06 */}
-      <div className="wp-zoom-stack" role="group" aria-label="Zoom">
+      <div className="wp-zoom-stack" role="group" aria-label={locale === 'en' ? 'Camera' : 'Câmara'}>
+        <CameraAxes en={locale === 'en'} adjust={onAdjustView}/>
         <button
           type="button"
           className="wp-zoom-btn"

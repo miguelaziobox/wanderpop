@@ -3,6 +3,7 @@ import {maxLift,type BalloonFlight,type FlightKey} from '@/world/BalloonFlight';
 import type {CityWorldLayer} from '@/world/CityWorld';
 import {PadInputs} from './padInputs';
 import {DriveGestures} from './driveGestures';
+import {CameraAxes} from './CameraAxes';
 import './flight.css';
 
 const bindings:Record<string,FlightKey>={
@@ -82,6 +83,7 @@ export function Flight({world,flight,en,exit}:{world:CityWorldLayer;flight:Ballo
         </svg>
       </button>
     </header>
+    <CameraAxes en={en} adjust={(turn, tilt) => flight.adjustView(-turn * Math.PI / 180, 1, tilt)}/>
     <div className="flight-notice" role="status">{dash.edge?(en?'Terrain edge · Turn back':'Limite do terreno · Mude de direção'):
       !dash.airborne?(en?'Taking off from Monastery Square':'A descolar da Praça do Mosteiro'):''}</div>
     <div className="flight-course">
