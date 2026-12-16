@@ -15,7 +15,7 @@ function template(car:boolean,capacity:number,player=false){
   const m=new Cards((points,hex)=>{
     const c=new THREE.Color(hex);
     for(let i=2;i<points.length;i++)for(const p of [points[0],points[i-1],points[i]]){
-      pos.push(...p);col.push(c.r,c.g,c.b);joint.push(limb);paint.push(hex==='#ffffff'?1:0);
+      pos.push(...p);col.push(c.r,c.g,c.b);joint.push(limb);paint.push(hex==='#ffffff'?1:hex==='#ff3824'?-1:0);
     }
   });
   if(car){
@@ -88,18 +88,22 @@ function template(car:boolean,capacity:number,player=false){
   const mat=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
   const wheels={value:new THREE.Vector2()};
   mat.userData.wheels=wheels;
+  // Keep the per-instance palette even on small GPUs. Drop the per-pixel
+  // grain there and keep brake emissive colour on the two lamp faces only.
+  const simple=typeof navigator!=='undefined'&&navigator.hardwareConcurrency<=4;
+  mat.customProgramCacheKey=()=>simple?'street-solid':'street-grain';
   mat.onBeforeCompile=shader=>{
     shader.uniforms.wheels=wheels;
-    shader.fragmentShader='varying vec3 cardPos;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+    if(!simple)shader.fragmentShader='varying vec3 cardPos;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       vec3 cell=floor(cardPos*vec3(36.,34.,63.));
       float tooth=fract(52.982*fract(dot(cell,vec3(.06711,.00583,.316))));
       float fade=1.-smoothstep(.055,.175,length(fwidth(cardPos)));
       diffuseColor.rgb*=1.+fade*(.22*(tooth-.5)+.055*sin(cardPos.z*115.));`);
     shader.vertexShader='uniform vec2 wheels; varying vec3 cardPos; attribute float joint,paint; attribute vec4 outfit;\n'+shader.vertexShader
-      .replace('#include <color_vertex>','#include <color_vertex>\n vColor.rgb*=mix(vec3(1.),outfit.rgb,paint);')
+      .replace('#include <color_vertex>','#include <color_vertex>\n vColor.rgb*=mix(vec3(1.),outfit.rgb,max(0.,paint));')
       .replace('#include <begin_vertex>',`#include <begin_vertex>
         cardPos=position;
-        if((outfit.w==1. || outfit.w>4.) && position.x< -2. && abs(position.y)>.35 && position.z>.38)
+        if(outfit.w>4. && paint<0.)
           vColor.rgb=vec3(3.2,.18,.04);
         // A taller, longer rear roof fold turns the same cut sheet into an estate.
         if(outfit.w>1.5){
@@ -199,7 +203,7 @@ export class StreetLife {
   }
   private parking:{x:number;y:number;matrix:THREE.Matrix4;color:THREE.Color}[]=[];
   readonly carSources:({id:number;x:number;y:number}|undefined)[]=[];
-  constructor(data:RealmData,private ground:Ground,space=new WalkSpace(),private road:Ground=(x,y)=>ground(x,y)+.17,terrain:Ground=ground){
+  constructor(data:RealmData,private ground:Ground,space=new WalkSpace(),private road:Ground=(x,y)=>ground(x,y)+.17,terrain:Ground=ground,onDeck?:(x:number,y:number)=>boolean){
     const paths:XY[][]=[
       [[-219,-39],[-184,4],[-144,49]], [[-206,-40],[-167,3],[-146,32]],
       [[-129,-95],[-125,-51],[-120,25]], [[-209,-50],[-166,-47],[-133,-43]],
@@ -240,7 +244,12 @@ export class StreetLife {
       // describe the same pavement.
       for(let j=1;j<circuit.length;j++)roads.add(...circuit[j-1],...circuit[j],.24);
     }
-    this.traffic=new Traffic(routes.map(route));
+    this.traffic=new Traffic(routes.map(route),onDeck?({x,y,dx,dy})=>{
+      for(const u of [-2.15,0,2.15])for(const v of [-.9,.9]){
+        if(!onDeck(x+dx*u-dy*v,y+dy*u+dx*v))return false;
+      }
+      return true;
+    }:undefined);
     const {cars,walkers}=this.traffic.stats();
     this.cars=template(true,cars+24+this.parking.length);
     this.walkers=template(false,walkers);
@@ -287,11 +296,11 @@ export class StreetLife {
         const slope=r.width?(this.road(X+dx,Y+dy)-this.road(X-dx,Y-dy))*.5:0;
         o.rotation.set(0,r.width?-Math.atan(slope):0,a,'ZYX');
         o.position.set(X,Y,r.width?this.road(X,Y)+.006:this.ground(X,Y)+.174-.067*step*step);
-        const chassis=(Math.floor(43*r.seed)+j)%3*.5;
+        const chassis=agent.chassis;
         if(r.width)o.scale.set(s*(.84+.18*chassis),s*.92,s*.91);
         else o.scale.setScalar(s*(.96+r.seed*.14));
         o.updateMatrix();
-        const c=palette[(Math.floor(76*r.seed)+j)%palette.length];
+        const c=palette[(r.width?agent.paint:Math.floor(76*r.seed)+j)%palette.length];
         mesh.geometry.attributes.outfit.setXYZW(mesh.count,c.r,c.g,c.b,r.width?2+chassis:step);
         mesh.setMatrixAt(mesh.count++,o.matrix);
     }

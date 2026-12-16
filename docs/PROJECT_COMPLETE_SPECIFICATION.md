@@ -1,6 +1,6 @@
 # WanderPop — Alcobaça: Complete Technical & Creative Build Specification
 
-**Updated 2026-12-15**
+**Updated 2026-12-16**
 Read [START_HERE.md](START_HERE.md) first. Sections 10.12–10.38 describe the app and its release configuration.
 **Repository root** `E:\_apps\WanderPop`  
 **Status** Production build and 180 automated checks across 32 files passed. Live browser checks for Phases 38–40 are pending. The project includes measured and estimated geometry.
@@ -745,3 +745,58 @@ Initialized Git on main and uploaded the validated source and both city datasets
 **Next** Import the GitHub repository into Vercel when requested.
 
 **Files** Application source, public assets, tests, project docs and release configuration
+
+<!-- task phase43-vercel-production -->
+### 2026-12-15 · all · done · Deploy GitHub main to Vercel production
+
+Linked the Vercel project to miguelaziobox/wanderpop and deployed GitHub main at d723b7c. Production domain is https://wanderpop-lemon.vercel.app.
+
+**Checks** Vercel Ready. 180 automated tests and 654 public HTTP checks passed. Browser access unavailable for interactive WebGL QA.
+
+**Next** Run a browser interaction check when browser access is available.
+
+**Files** docs and local verification script in output
+
+<!-- task phase44-context-tools -->
+### 2026-12-16 · all · done · Compact context and workflow for new cities
+
+Updated the skill, startup context and archive. Added a Node command for city instructions and short, targeted history searches.
+
+**Checks** Verified the startup budget, city sections, archive search limits, missing results and synchronized checkpoints.
+
+**Next** For new cities, start with the skill and the city command.
+
+**Files** .agents/skills/wanderpop-city/SKILL.md, docs, README.md, tools/project-context.mjs
+
+<!-- task phase45-driving -->
+### 2026-12-16 · alcobaca · done · Child-friendly driving and traffic recovery
+
+Drag to orbit, pinch or scroll for range. Cockpit wheel and pedals, H horn, assisted following, queue detours, checked U-turns, walker reversal and stable paint with simpler shading on ≤4 cores.
+
+**Checks** 187 tests, types and build passed. Local browser tested orbit and pedals in phone layouts. No physical device test.
+
+**Next** Verify paint and multitouch on a low-end phone before release.
+
+**Files** src/components/{Drive.tsx,driveGestures.ts,drive.css}, src/world/{Traffic,Driver,StreetLife,CityWorld}.ts, tests/unit/flow45.test.ts, docs/START_HERE.md
+
+<!-- task phase46-wheel -->
+### 2026-12-16 · alcobaca · done · Shared steering controls
+
+Exterior and cockpit share a larger wheel, centered gauges, horn hub (H) and three pedals. Exterior scene drags still orbit. Keep wheel and orbit pointer ownership separate.
+
+**Checks** 187 tests, types and build passed. Checked desktop layout and both views at 360×700. Drove, steered and braked outside.
+
+**Next** Verify multitouch and paint on a low-end phone.
+
+**Files** src/components/Drive.tsx, src/components/drive.css
+
+<!-- task phase47-head-on -->
+### 2026-12-16 · alcobaca · done · Clear head-on driving blocks
+
+Oncoming traffic reverses along its lane when clear, signals queued cars to back up and retries mapped exits after 6 m. Preserve signed speed for walker checks.
+
+**Checks** Types, build and 193 tests passed, including six head-on and clearance scenarios.
+
+**Next** Check real-device traffic on narrow streets, paint and multitouch.
+
+**Files** src/world/Traffic.ts, tests/unit/headOn.test.ts, docs/START_HERE.md

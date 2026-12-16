@@ -53,7 +53,9 @@ Antes de promover o deploy de pré-visualização, abre a página inicial e veri
 
 ## Adding Another City
 
-See [docs/adding-a-city.md](docs/adding-a-city.md) and [tools/geo/run_pipeline.py](tools/geo/run_pipeline.py).
+Run `node tools/project-context.mjs city` for the stages, commands and acceptance checks. The [registration example](docs/adding-a-city.md) shows where to add the new city's configuration.
+
+For AI sessions, start with [the WanderPop City skill](.agents/skills/wanderpop-city/SKILL.md) and [the compact context](docs/START_HERE.md). Search past decisions with `node tools/project-context.mjs find "road grading"` or a phase number. Full history is available in the [project cache](docs/PROJECT_CACHE.md).
 
 ## Data Attribution & Licensing
 

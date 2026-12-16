@@ -11,7 +11,7 @@ export const cars=[
   {color:'#ecac32',shape:.5,pt:'Mel',en:'Honey'}
 ];
 type Surface=(x:number,y:number)=>number|undefined;
-export type Controls={gas:boolean;reverse:boolean;left:boolean;right:boolean;brake:boolean};
+export type Controls={gas:boolean;reverse:boolean;left:boolean;right:boolean;brake:boolean;steering?:number};
 const clamp=(x:number,a:number,b:number)=>Math.max(a,Math.min(x,b));
 const approach=(a:number,b:number,d:number)=>a+clamp(b-a,-d,d);
 const path=new Set(['footway','steps','path','pedestrian','cycleway']);
@@ -38,6 +38,39 @@ export class Driver implements Body{
   x=0;y=0;z=0;dx=1;dy=0;v=0;steer=0;pitch=0;roll=0;distance=0;wheelAngle=0;
   contact='';roadName='';heading=0;camera=0;braking=false;
   cockpit=false;
+  orbit=0;
+  rangeFactor=1;
+  adjustView(turn:number,scale=1){
+    this.orbit=(this.orbit+turn)%(Math.PI*2);
+    this.rangeFactor=clamp(this.rangeFactor*scale,.76,1.22);
+  }
+  centerView(){this.orbit=0;this.rangeFactor=1}
+  private speedLimit=Infinity;
+  private warning='';
+  // Project footprints onto our own path. Match a leader without steering
+  // around it. Cross traffic and pedestrians are treated as stationary.
+  private follow(k:Controls){
+    this.speedLimit=Infinity;
+    const sign=this.v<0||(!this.v&&k.reverse)?-1:1;
+    const consider=(a:Body)=>{
+      const x=a.x-this.x,y=a.y-this.y;
+      const ahead=sign*(x*this.dx+y*this.dy);
+      if(ahead<=0||ahead>32)return;
+      const dot=a.dx*this.dx+a.dy*this.dy,cross=Math.abs(a.dx*this.dy-a.dy*this.dx);
+      const halfWidth=a.car?.92*Math.abs(dot)+2.31*cross:.54;
+      if(Math.abs(x*this.dy-y*this.dx)>.96+halfWidth)return;
+      const gap=ahead-2.31-(a.car?2.31*Math.abs(dot)+.92*cross:.54)-.85;
+      const pace=a.car&&dot*sign>.8?Math.max(0,a.v*dot*sign):0;
+      const room=Math.max(0,gap);
+      const limit=Math.min(Math.sqrt(pace*pace+9*room),room*1.35+pace*.4);
+      if(limit<this.speedLimit){
+        this.speedLimit=limit<.24?0:limit;
+        this.warning=a.car?'traffic':'person';
+      }
+    };
+    for(const a of this.traffic.agents)if(Math.abs(a.x-this.x)<33&&Math.abs(a.y-this.y)<33)consider(a);
+    if(this.traffic.traveler)consider(this.traffic.traveler);
+  }
   private hold=0;
   private edgeX=0;
   private edgeY=0;
@@ -151,6 +184,7 @@ export class Driver implements Body{
   }
   advance(seconds:number,keys:Controls){
     const dt=clamp(seconds,0,.15),steps=Math.ceil(dt*100);
+    this.follow(keys);
     // End the frame at a solid impact. A remaining integration substep
     // must not immediately accelerate the car back into the obstacle.
     for(let i=0;i<steps;i++)if(this.step(dt/steps,keys))break;
@@ -162,7 +196,7 @@ export class Driver implements Body{
     if(this.hold<=0)this.contact='';
     const throttle=Number(k.gas)-Number(k.reverse);
     const lock=.58/(1+.012*this.v*this.v);
-    this.steer=approach(this.steer,(Number(k.left)-Number(k.right))*lock,dt*1.95);
+    this.steer=approach(this.steer,clamp(k.steering??(Number(k.left)-Number(k.right)),-1,1)*lock,dt*1.95);
     this.braking=k.brake||throttle*this.v<0;
     if(this.braking){
       this.v=approach(this.v,0,dt*(k.brake?10:7));
@@ -174,6 +208,11 @@ export class Driver implements Body{
       const drag=.64+.018*this.v*this.v;
       this.v=clamp(approach(this.v+(power-9.81*Math.sin(this.pitch))*dt,0,drag*dt),-5,13.89);
       if(!throttle&&Math.abs(this.v)<.08)this.v=0;
+    }
+    if(Math.abs(this.v)>this.speedLimit){
+      this.v=approach(this.v,Math.sign(this.v)*this.speedLimit,dt*8);
+      this.braking=true;
+      if(!this.v||this.warning==='traffic'){this.hold=.25;this.contact=this.warning}
     }
     if(!this.v)return;
     const travel=this.v*dt*Math.cos(this.pitch);

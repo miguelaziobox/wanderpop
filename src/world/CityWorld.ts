@@ -473,14 +473,14 @@ export class CityWorldLayer implements CustomLayerInterface {
       map.triggerRepaint();
       return;
     }
-    const dx=Math.cos(d.camera),dy=Math.sin(d.camera);
-    const lead=4.4+Math.max(0,d.v)*.12;
+    const view=d.camera+d.orbit,dx=Math.cos(view),dy=Math.sin(view);
+    const lead=(4.4+Math.max(0,d.v)*.12)*Math.max(0,Math.cos(d.orbit))*d.rangeFactor;
     const target=this.projection.localToLonLat(d.x+dx*lead,d.y+dy*lead);
     const scale=this.cameraRange(0);
-    const zoom=Math.min(22.35,Math.log2(scale/(22+Math.abs(d.v)*.23)));
+    const zoom=Math.min(22.35,Math.log2(scale/((22+Math.abs(d.v)*.23)*d.rangeFactor)));
     const range=scale/2**zoom;
     // Lift above nearby walls when reversing or turning around a blind corner.
-    let pitch=72-d.pitch*46;
+    let pitch=72-d.pitch*46*Math.cos(d.orbit);
     for(let i=.75;i<range;i+=.48){
       const x=d.x-dx*i,y=d.y-dy*i;
       if((this.guard&&!this.guard.clear({x,y,z:d.z+1.6}))||this.terrain.sampleElevationAtLocal(x,y,true)>d.z+2.6){
@@ -489,7 +489,7 @@ export class CityWorldLayer implements CustomLayerInterface {
     }
     pitch=Math.max(Math.asin(lead/range)*180/Math.PI,Math.min(78,pitch));
     this.chasePitch=pitch<this.chasePitch?pitch:this.chasePitch+(pitch-this.chasePitch)*(1-Math.exp(-dt*4));
-    const center=map.getCenter(),bearing=90-d.camera*180/Math.PI;
+    const center=map.getCenter(),bearing=90-view*180/Math.PI;
     if(Math.abs(center.lng-target.lon)+Math.abs(center.lat-target.lat)>1e-9||
        Math.abs(map.getZoom()-zoom)>.001||Math.abs(map.getPitch()-this.chasePitch)>.03||
        Math.abs(Math.sin((map.getBearing()-bearing)*Math.PI/360))>.0001)
@@ -1218,7 +1218,7 @@ export class CityWorldLayer implements CustomLayerInterface {
         const ground=(x:number,y:number)=>this.terrain.sampleElevationAtLocal(x,y,true);
         this.realm=new PublicRealm(this.realmData,ground,this.clearance,this.materials.evening,this.space,this.paving);
         this.life=new StreetLife(this.realmData,(x,y)=>this.realm?.walkingGround(x,y)??ground(x,y),this.space,
-          (x,y)=>this.sampleDrivingSurface(x,y)??(this.realm?.walkingGround(x,y)??ground(x,y))+.17,ground);
+          (x,y)=>this.sampleDrivingSurface(x,y)??(this.realm?.walkingGround(x,y)??ground(x,y))+.17,ground,(x,y)=>this.sampleDrivingSurface(x,y)!==undefined);
         this.routeFollower.setNavigation(path=>this.space.guide(path,this.projection));
         this.worldContentGroup.add(this.realm.root,this.life.root);
       }

@@ -1,14 +1,14 @@
 # WanderPop | compact context
 
-Start with this and the wanderpop-city skill. Read only the matching row's files. For city creation read the workflow in CITY_PLAYBOOK.md. For earlier tasks search that guide by phase, city or keyword. PROJECT_CACHE.md and PROJECT_COMPLETE_SPECIFICATION.md are detailed archives.
+Read this and the wanderpop-city skill first. Open only the files for the task. Run `node tools/project-context.mjs city` for the new-city workflow or `node tools/project-context.mjs find "phase 40"` for short archive results with file and line numbers.
 
 ## Active baseline
 
 - Windows PowerShell, npm.cmd, Vite 6 + React 19 + TypeScript + Zustand. MapLibre and Three.js share WebGL. Portuguese and English. Local preview defaults to port 4187 when explicitly started.
 - Alcobaça is the reference city. Óbidos is bundled with less coverage. Phase 40 has 2,244 source buildings (two bridge returns excluded), 43 places, 13 local stories, 41 views, 85 traffic circuits, a ten-stamp WanderPop Passport and interactive time and clouds. Toolbar includes A pé / Walk and Conduzir / Drive.
-- Release QA passed 180 tests across 32 files with Node 24. Vite builds to dist. See README.md and vercel.json for publishing.
+- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 193 local tests. Prior release passed 654 HTTP checks.
 - Local metres east/north/up, GeoJSON longitude then latitude. Keep per-city coordinates and identifiers isolated. Pipeline rebuilds replace chunks. Check paths and protect hand edits before generating.
-  
+
 ## Find the relevant code
 
 | Task | Start with |
@@ -23,7 +23,7 @@ Start with this and the wanderpop-city skill. Read only the matching row's files
 | Buildings and folding | HouseChunkBuilder.ts, Frontage.ts, ObservedFronts.ts, PaperFootprint.ts, houseMaterial.ts |
 | Terrain, monastery and roads | TerrainMesh.ts, LevelGround.ts, GroundInlays.ts, tools/geo/alcobaca_ground.py, AbbeyEntrance.ts, RoadNetwork.ts, RoadGrade.ts, RoadDraper.ts, PavingHeight.ts, StreetLots.ts, src/materials/MaterialPalette.ts |
 | Free walk | FootTour.ts, CityWorld.ts, WalkSpace.ts, src/components/{Walk.tsx, walk.css}, tests/unit/footTour.test.ts |
-| Driving | src/components/Drive.tsx, drive.css, Garage.tsx, Driver.ts, CameraGuard.ts, CityWorld.ts, streetObstacles.ts, tests/unit/driver.test.ts and roads32.test.ts |
+| Driving | src/components/Drive.tsx, drive.css, driveGestures.ts, Garage.tsx, Driver.ts, CameraGuard.ts, CityWorld.ts, streetObstacles.ts, tests/unit/{driver,flow45,headOn,roads32}.test.ts |
 | Viajante | src/character/{Explorer.ts, Traveler.ts, explorer.svg}, src/materials/MaterialPalette.ts, tests/unit/explorer.test.ts |
 | People, vehicles, routing | StreetLife.ts, WalkSpace.ts, Traffic.ts, src/character/RouteFollower.ts |
 | Parks and sports | Parks.ts, Castle.ts, tools/geo/alcobaca_parks.py, src/components/Sports.tsx, match.ts, matchArt.ts, tests/unit/phase37.test.ts |
@@ -33,11 +33,11 @@ Start with this and the wanderpop-city skill. Read only the matching row's files
 Bare filenames are under src/world. Quick checks are npm.cmd run typecheck, npm.cmd test and npm.cmd run build. Close out with the skill before finishing.
 
 ## Latest checkpoint
-<!-- task phase42-github-upload -->
-2026-12-15 · all · done · Publish the app to GitHub
+<!-- task phase47-head-on -->
+2026-12-16 · alcobaca · done · Clear head-on driving blocks
 
-Initialized Git on main and uploaded the validated source and both city datasets to miguelaziobox/wanderpop. Vercel deployment remains pending.
+Oncoming traffic reverses along its lane when clear, signals queued cars to back up and retries mapped exits after 6 m. Preserve signed speed for walker checks.
 
-**Checks** Initial commit 47e3a62 created the remote main branch. Audited all 976 staged files against the clean release copy.
+**Checks** Types, build and 193 tests passed, including six head-on and clearance scenarios.
 
-**Next** Import the GitHub repository into Vercel when requested.
+**Next** Check real-device traffic on narrow streets, paint and multitouch.

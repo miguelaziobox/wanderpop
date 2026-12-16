@@ -24,6 +24,14 @@ Keep scene anchors scoped to the city. Match terrain, ground picks, camera prese
 - Test one suite with npm.cmd test -- tests/unit/phase23.test.ts. Run npm.cmd run typecheck, npm.cmd test, then npm.cmd run build. Preview dist with npm.cmd run preview -- --port 4187 --strictPort. Rebuild after edits.
 - Inspect http://localhost:4187/?city=obidos&debug=true with the intended slug. Compare &buildings=simple with houses. Alcobaça supports ?view=39 through ?view=41. With debug enabled inspect window.__wanderpopBench.trafficStats() and getMetrics().
 
+## New city acceptance checklist
+
+- Record the city slug, source dates and attribution, which heights are measured, and the known coverage gaps. Keep imagery and raw downloads outside the generated city data.
+- Compare the generated manifest, chunk URLs and walking graph with the schemas in `src/schemas/citySchema.ts`. Check the registration in `CITY_CATALOG` and open the city by slug to confirm the displayed name.
+- Check the new city from regional to street level. Verify the landmark approach and an actual walk from entry to the landmark. Test city switching and reload in both languages.
+- Add city-specific interactions after the basic map works. Enable driving, free walking, story actors and public-space assets when their local data and controls are ready.
+- Check the workspace changes and confirm that the generator only wrote the intended city. Run `npm.cmd run typecheck`, `npm.cmd test` and `npm.cmd run build`. Record browser and device tests separately from automated and HTTP checks.
+
 ## Reusing the explorer
 
 Keep the hero in src/character separate from crowds. Reuse its rig and paper mask across cities. When changing the satchel emblem or silhouette, check explorer.svg at regional scale. Keep one body mesh per character with packed colours and weights. Run npm.cmd test -- tests/unit/explorer.test.ts to check geometry budgets, foot contact across level changes and cleanup. Inspect the close model, regional marker and reduced motion in the browser.
@@ -331,3 +339,53 @@ Initialized Git on main and uploaded the validated source and both city datasets
 - Commands — git init -b main, git remote add origin, git add --all, git commit, git push --set-upstream origin main
 - Outcome — Initial commit 47e3a62 created the remote main branch. Audited all 976 staged files against the clean release copy.
 - Next — Import the GitHub repository into Vercel when requested.
+
+<!-- task phase43-vercel-production -->
+### 2026-12-15 · all · done · Deploy GitHub main to Vercel production
+
+Linked the Vercel project to miguelaziobox/wanderpop and deployed GitHub main at d723b7c. Production domain is https://wanderpop-lemon.vercel.app.
+
+- Files — docs and local verification script in output
+- Commands — git archive main, npm.cmd ci, npm.cmd run build, npm.cmd test, vercel api project and deployment POSTs, vercel inspect, node output/verify-vercel43.mjs
+- Outcome — Vercel Ready. 180 automated tests and 654 public HTTP checks passed. Browser access unavailable for interactive WebGL QA.
+- Next — Run a browser interaction check when browser access is available.
+
+<!-- task phase44-context-tools -->
+### 2026-12-16 · all · done · Compact context and workflow for new cities
+
+Updated the skill, startup context and archive. Added a Node command for city instructions and short, targeted history searches.
+
+- Files — .agents/skills/wanderpop-city/SKILL.md, docs, README.md, tools/project-context.mjs
+- Commands — node tools/project-context.mjs start, city and find; node tools/task-memory.mjs output/task44.json; node tools/task-memory.mjs --check
+- Outcome — Verified the startup budget, city sections, archive search limits, missing results and synchronized checkpoints.
+- Next — For new cities, start with the skill and the city command.
+
+<!-- task phase45-driving -->
+### 2026-12-16 · alcobaca · done · Child-friendly driving and traffic recovery
+
+Drag to orbit, pinch or scroll for range. Cockpit wheel and pedals, H horn, assisted following, queue detours, checked U-turns, walker reversal and stable paint with simpler shading on ≤4 cores.
+
+- Files — src/components/{Drive.tsx,driveGestures.ts,drive.css}, src/world/{Traffic,Driver,StreetLife,CityWorld}.ts, tests/unit/flow45.test.ts, docs/START_HERE.md
+- Commands — npm.cmd run dev -- --host 127.0.0.1 --port 5185, npm.cmd run typecheck, npm.cmd run test, npm.cmd run build, node tools/task-memory.mjs output/task45.json
+- Outcome — 187 tests, types and build passed. Local browser tested orbit and pedals in phone layouts. No physical device test.
+- Next — Verify paint and multitouch on a low-end phone before release.
+
+<!-- task phase46-wheel -->
+### 2026-12-16 · alcobaca · done · Shared steering controls
+
+Exterior and cockpit share a larger wheel, centered gauges, horn hub (H) and three pedals. Exterior scene drags still orbit. Keep wheel and orbit pointer ownership separate.
+
+- Files — src/components/Drive.tsx, src/components/drive.css
+- Commands — npm.cmd run typecheck, npm.cmd run test, npm.cmd run build, node tools/task-memory.mjs output/task46.json
+- Outcome — 187 tests, types and build passed. Checked desktop layout and both views at 360×700. Drove, steered and braked outside.
+- Next — Verify multitouch and paint on a low-end phone.
+
+<!-- task phase47-head-on -->
+### 2026-12-16 · alcobaca · done · Clear head-on driving blocks
+
+Oncoming traffic reverses along its lane when clear, signals queued cars to back up and retries mapped exits after 6 m. Preserve signed speed for walker checks.
+
+- Files — src/world/Traffic.ts, tests/unit/headOn.test.ts, docs/START_HERE.md
+- Commands — npx.cmd vitest run tests/unit/headOn.test.ts, npm.cmd run typecheck, npm.cmd run test, npm.cmd run build
+- Outcome — Types, build and 193 tests passed, including six head-on and clearance scenarios.
+- Next — Check real-device traffic on narrow streets, paint and multitouch.

@@ -2,11 +2,23 @@ import type {XY} from './PublicRealm';
 
 type Route={pts:XY[];width:number;speed:number;length:number;lengths:number[];seed:number;count:number};
 export type Body={x:number;y:number;dx:number;dy:number;v:number;id:number;car:boolean};
-type Agent=Body&{r:Route;d:number;j:number;goal:number;future:Body[];ready:boolean};
+type Turn={x:number;y:number;dx:number;dy:number;radius:number;remaining:number};
+type Agent=Body&{turn?:Turn;yieldTo?:Body;retreated:number;r:Route;d:number;j:number;goal:number;future:Body[];ready:boolean;wait:number;dir:number;paint:number;chassis:number};
 
 function locate(actor:Agent,offset=0,a:Body=actor){
   const {pts,lengths,length}=actor.r;
-  const d=(actor.d+offset)%length;
+  const turn=actor.turn;
+  if(turn){
+    if(offset<turn.remaining){
+      const theta=Math.PI-(turn.remaining-offset)/turn.radius,c=Math.cos(theta),s=Math.sin(theta);
+      a.dx=turn.dx*c-turn.dy*s;a.dy=turn.dy*c+turn.dx*s;
+      a.x=turn.x+turn.radius*(a.dy-turn.dy);
+      a.y=turn.y+turn.radius*(turn.dx-a.dx);
+      return;
+    }
+    offset-=turn.remaining;
+  }
+  const d=(actor.d+offset*actor.dir+length)%length;
   let lo=1,hi=lengths.length-1;
   while(lo<hi){
     const mid=(lo+hi)>>1;
@@ -15,6 +27,7 @@ function locate(actor:Agent,offset=0,a:Body=actor){
   const [u,v]=pts[lo-1],len=Math.max(.0001,lengths[lo]-lengths[lo-1]);
   a.dx=(pts[lo][0]-u)/len;a.dy=(pts[lo][1]-v)/len;
   a.x=u+a.dx*(d-lengths[lo-1]);a.y=v+a.dy*(d-lengths[lo-1]);
+  a.dx*=actor.dir;a.dy*=actor.dir;
 }
 
 // Short reservations along the actual lane, including the turn after a junction.
@@ -35,7 +48,7 @@ function forecast(a:Agent){
   a.ready=true;
   for(let i=1;i<=horizon;i++){
     const p=a.future[i]??={x:0,y:0,dx:0,dy:0,id:a.id,v:0,car:a.car};
-    locate(a,i*a.r.speed*.16,p);
+    locate(a,a.yieldTo?-Math.min(3,i*.24):i*a.r.speed*.16,p);
   }
 }
 function brake(a:Agent,dist:number){
@@ -77,12 +90,12 @@ export class Traffic {
   driver?:Body;
   private buckets=new Map<number,Agent[]>();
   private active:Agent[][]=[];
-  constructor(routes:Route[]){
+  constructor(private routes:Route[],private fits?:(pose:Body)=>boolean){
     for(const r of routes){
       if(!r.length)continue;
       for(let j=0;j<r.count;j++){
         const a:Agent={id:this.agents.length,r,j,d:r.length*((r.seed+j/r.count)%1),v:r.speed,
-          future:[],ready:false,goal:r.speed,x:0,y:0,dx:1,dy:0,car:!!r.width};
+          wait:0,retreated:0,dir:1,paint:this.agents.length*5,chassis:(Math.floor(43*r.seed)+j)%3*.5,future:[],ready:false,goal:r.speed,x:0,y:0,dx:1,dy:0,car:!!r.width};
         // Some OSM circuits share long stretches of the same lane.
         for(let i=0;i<32;i++){
           locate(a);
@@ -97,7 +110,11 @@ export class Traffic {
   private borrowed:Agent[]=[];
   take(id:number){
     const i=this.agents.findIndex(a=>a.id===id&&a.car);
-    if(i>=0)this.borrowed.push(this.agents.splice(i,1)[0]);
+    if(i>=0){
+      const car=this.agents.splice(i,1)[0];
+      car.yieldTo=undefined;
+      this.borrowed.push(car);
+    }
   }
   release(){
     for(let j=this.borrowed.length-1;j>=0;j--){
@@ -106,7 +123,7 @@ export class Traffic {
         if(!this.agents.some(b=>overlap(a,b))&&(!this.traveler||!overlap(a,this.traveler))){
           a.v=0;a.ready=false;this.agents.push(a);this.borrowed.splice(j,1);break;
         }
-        a.d=(a.d+5.5)%a.r.length;locate(a);
+        a.turn=undefined;a.d=(a.d+5.5)%a.r.length;locate(a);
       }
     }
   }
@@ -115,16 +132,110 @@ export class Traffic {
     const dt=Math.min(.25,seconds),steps=Math.ceil(dt/.05);
     for(let i=0;i<steps;i++)this.step(dt/steps);
   }
+  // Prefer a free branch sharing this lane. Otherwise turn only onto a
+  // mapped return lane after checking the swept footprint on the road deck.
+  private reroute(a:Agent){
+    const sample={...a};
+    const clear=(body:Body)=>!(this.driver&&overlap(body,this.driver))&&
+      !(this.traveler&&overlap(body,this.traveler))&&
+      !this.agents.some(b=>a!==b&&Math.abs(body.x-b.x)<6&&Math.abs(body.y-b.y)<6&&overlap(body,b));
+    if(!a.car){
+      sample.dir=-a.dir;
+      locate(sample,.9);
+      if(clear(sample)){a.dir=sample.dir;locate(a)}
+      return;
+    }
+    if(a.turn)return;
+    for(const returning of [false,true])for(const r of this.routes){
+      if(!r.width||(!returning&&r===a.r)||!r.length)continue;
+      for(let i=1;i<r.pts.length;i++){
+        const [u,v]=r.pts[i-1],len=r.lengths[i]-r.lengths[i-1];
+        if(len<.01||Math.abs(u-a.x)>len+4||Math.abs(v-a.y)>len+4)continue;
+        const dx=(r.pts[i][0]-u)/len,dy=(r.pts[i][1]-v)/len;
+        const along=dx*(a.x-u)+dy*(a.y-v);
+        if(along<0||along>len)continue;
+        const dot=dx*a.dx+dy*a.dy,side=dx*(a.y-v)-dy*(a.x-u);
+        if(returning){
+          if(!this.fits||dot>-.9999||side<1.95||side>3.9)continue;
+          sample.turn={x:a.x,y:a.y,dx:a.dx,dy:a.dy,radius:side/2,remaining:Math.PI*side/2};
+        }else if(dot<.99||Math.abs(side)>.06)continue;
+        sample.r=r;sample.d=r.lengths[i-1]+along;
+        let free=true;
+        const arc=sample.turn?.remaining??0;
+        for(let distance=0;distance<=arc+12;distance+=distance<arc?.16:.75){
+          locate(sample,distance);
+          if(!clear(sample)||(distance<arc+.8&&this.fits&&!this.fits(sample))){free=false;break}
+        }
+        if(free){a.yieldTo=undefined;a.turn=sample.turn;a.r=r;a.d=sample.d;locate(a);return}
+      }
+    }
+  }
+  // A stopped oncoming car gives the player room to steer. A close queue
+  // can pass this request backwards, but only along the same lane.
+  private yieldSpace(a:Agent,dt:number){
+    const player=this.driver;
+    if(!player||a.turn){a.yieldTo=undefined;return false}
+    const front=a.yieldTo??player;
+    const direct=front===player;
+    const x=front.x-a.x,y=front.y-a.y;
+    const ahead=x*a.dx+y*a.dy,side=Math.abs(x*a.dy-y*a.dx);
+    const facing=a.dx*front.dx+a.dy*front.dy;
+    const aligned=direct?facing<-.55:facing>.85&&'yieldTo' in front&&!!front.yieldTo;
+    if(!aligned||ahead<=0||ahead>12||side>(direct?1.88:1.55)){
+      a.yieldTo=undefined;
+      return false;
+    }
+    if(!a.yieldTo){
+      if(a.wait<.35||ahead>7.5||player.v<-.2)return false;
+      a.yieldTo=player;a.retreated=0;
+    }
+    // A child may keep holding the accelerator. Look for an exit as we
+    // retreat instead of requiring both cars to come to another stop.
+    if(a.retreated>=6){
+      a.retreated=0;
+      this.reroute(a);
+      if(!a.yieldTo){a.v=0;return true}
+    }
+    // Keep the nose facing forward. Negative speed moves the chassis along
+    // the already travelled lane and never turns it through a building.
+    const missingGap=(direct?10:6.5)-ahead;
+    a.v=-Math.min(2.15,Math.max(0,missingGap*1.6),Math.max(0,-a.v)+dt*3);
+    if(a.v>-.08){a.v=0;return true}
+    const next={...a};
+    locate(a,dt*a.v,next);
+    const probe={...a};
+    locate(a,dt*a.v-.42,probe);
+    const blocked=(b:Body)=>overlap(next,b)||overlap(probe,b);
+    if(Math.hypot(next.x-a.x,next.y-a.y)>.15||blocked(player)||(this.traveler&&blocked(this.traveler))){
+      a.v=0;return true;
+    }
+    for(const b of this.agents){
+      if(b===a||Math.abs(b.x-a.x)>7||Math.abs(b.y-a.y)>7||!blocked(b))continue;
+      if(b.car&&!b.turn&&!b.yieldTo&&Math.abs(b.v)<.2&&a.dx*b.dx+a.dy*b.dy>.85&&
+        (b.x-a.x)*a.dx+(b.y-a.y)*a.dy<0){b.yieldTo=a;b.retreated=0}
+      a.v=0;return true;
+    }
+    a.retreated-=dt*a.v;
+    a.d=(a.d+dt*a.v+a.r.length)%a.r.length;
+    locate(a);
+    return true;
+  }
   private step(dt:number){
     for(const cell of this.active)cell.length=0;
     this.active.length=0;
     for(const a of this.agents){
+      a.wait=Math.abs(a.v)<.12?a.wait+dt:0;
+      if(a.wait>(a.car?3:1.55)+a.id%9*.13){
+        this.reroute(a);
+        a.wait=0;
+      }
       a.goal=a.r.speed;a.ready=false;
       if(a.car){
         const ahead=a.future[3]??={x:0,y:0,dx:0,dy:0,id:a.id,v:0,car:true};
         locate(a,5.6,ahead);
         const turn=Math.max(0,1-a.dx*ahead.dx-a.dy*ahead.dy);
         a.goal*=1-.49*Math.min(1,turn*2.7);
+        if(a.turn)a.goal=Math.min(a.goal,1.35);
       }
       const key=Math.floor(a.x/24)*4096+Math.floor(a.y/24);
       for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
@@ -152,13 +263,21 @@ export class Traffic {
       cell.push(a);
     }
     for(const a of this.agents){
+      if(a.car&&(a.yieldTo||this.driver&&a.wait>=.35)&&this.yieldSpace(a,dt))continue;
+      if(a.v<0)a.v=0;
       a.v=Math.min(a.v+dt*(a.car?2.15:1.52),Math.max(a.goal,a.v-dt*(a.car?8:4.7)));
       if(this.driver&&Math.abs(a.x-this.driver.x)<7&&Math.abs(a.y-this.driver.y)<7){
         const next={...a};
         locate(a,dt*a.v,next);
         if(overlap(next,this.driver)){a.v=0;continue}
       }
-      a.d=(a.d+dt*a.v)%a.r.length;
+      let travel=dt*a.v;
+      if(a.turn){
+        a.turn.remaining-=travel;
+        if(a.turn.remaining>0)travel=0;
+        else{travel=-a.turn.remaining;a.turn=undefined}
+      }
+      a.d=(a.d+travel*a.dir+a.r.length)%a.r.length;
       locate(a);
     }
   }
@@ -166,11 +285,11 @@ export class Traffic {
   // crossing once the driver has yielded.
   canWalk(x:number,y:number,dx:number,dy:number){
     for(const b of this.agents){
-      if(!b.car||b.v<.45)continue;
+      if(!b.car||Math.abs(b.v)<.45)continue;
       const u=x-b.x,v=y-b.y;
-      const ahead=u*b.dx+v*b.dy,side=u*b.dy-v*b.dx;
-      if(ahead< -2.7||ahead>3.1+b.v*1.6||Math.abs(side)>2.25)continue;
-      if(side*(dx*b.dy-dy*b.dx)<0||ahead<3&&dx*b.dx+dy*b.dy<-.7)return false;
+      const ahead=(u*b.dx+v*b.dy)*Math.sign(b.v),side=u*b.dy-v*b.dx;
+      if(ahead< -2.7||ahead>3.1+Math.abs(b.v)*1.6||Math.abs(side)>2.25)continue;
+      if(side*(dx*b.dy-dy*b.dx)<0||ahead<3&&(dx*b.dx+dy*b.dy)*Math.sign(b.v)<-.7)return false;
     }
     return true;
   }
@@ -179,7 +298,7 @@ export class Traffic {
     for(const a of this.agents){
       if(a.car)cars++;
       if(a.goal<a.r.speed-.1)braking++;
-      if(a.v<.12)waiting++;
+      if(Math.abs(a.v)<.12)waiting++;
     }
     return {cars,walkers:this.agents.length-cars,braking,waiting};
   }

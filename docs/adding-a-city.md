@@ -1,6 +1,6 @@
 # Adding Another City to WanderPop
 
-Start with [the city playbook](CITY_PLAYBOOK.md). These historical notes cover basic registration only. Local models, scripts and cameras require city-specific review. Verify editor features before relying on them.
+Run `node tools/project-context.mjs city` from the repository root for the curated [city playbook](CITY_PLAYBOOK.md) sections, including data validation and acceptance checks. The notes below cover basic registration. Local models, scripts and cameras require city-specific review.
 
 1. **Add a city entry in `tools/geo/run_pipeline.py`** with:
    - `cityId`, `cityName`, `regionalLabel`
@@ -18,5 +18,5 @@ Start with [the city playbook](CITY_PLAYBOOK.md). These historical notes cover b
    ```ts
    { id: 'your-city', label: 'Your City', manifestUrl: '/city-data/your-city/manifest.json' }
    ```
-5. **Refine individual buildings:**
-   Open `?city=your-city&debug=true`, Alt+Click any building to adjust floors, height, roof shape, or palette, and click **Export overrides** to save into `public/city-data/<your_city_id>/overrides.json`.
+5. **Refine individual buildings**
+   Where supported, use `?city=your-city&debug=true` to inspect building data. Keep edits in the target city's overrides and use stable building IDs so you can reapply them after regeneration.

@@ -1,7 +1,7 @@
 # WanderPop project archive
 
-Read [START_HERE.md](START_HERE.md) first. Use this archive for targeted detail.
-> **Maintenance rule:** after every task/update/creation, update this file (sections 3–9 as needed + append a line to §8 History) and the full specification. Last updated: 2026-12-15.
+Read [START_HERE.md](START_HERE.md) first. For a short extract run `node tools/project-context.mjs find "phase 40"` from the project root. This archive preserves past decisions and checks. Use the latest checkpoint and the referenced code to confirm current behaviour.
+> **Maintenance rule:** after every task/update/creation, update this file (sections 3–9 as needed + append a line to §8 History) and the full specification. Last updated: 2026-12-16.
 
 ## 1. What it is
 Browser app "WanderPop — Alcobaça": MapLibre GL map + Three.js (CustomLayer, shared WebGL context) 3D miniature of Alcobaça, Portugal, built from real data. Stack: Vite 6, React 19, TypeScript strict, zustand 5 (`useShallow` from `zustand/react/shallow`), MapLibre 5, Three 0.174, zod, vitest. Languages pt-PT / en (`src/locales`). The Git remote is [miguelaziobox/wanderpop](https://github.com/miguelaziobox/wanderpop).
@@ -21,6 +21,11 @@ Browser app "WanderPop — Alcobaça": MapLibre GL map + Three.js (CustomLayer, 
 | Profiling | Measure the current view with `?debug=true`. Initial chunk loading and steady movement have different CPU costs. |
 
 | MCP (DCC tools) | `.mcp.json`: `houdini` → `C:\Users\b550xe\Desktop\Houdini_mcp\.venv\Scripts\houdinimcp-bridge.exe` (needs Houdini 22.0.368 running; plugin pkg `~/Documents/houdini22.0/packages/houdinimcp.json`); `blender` → `...\Python311\Scripts\mcp-for-blender.exe` (`BLENDER_MCP_DISABLE_TELEMETRY=true`; needs Blender 5.3 running with the `mcp` extension enabled and its server started). Restart the Claude session after editing `.mcp.json`. |
+
+## Phase 43 Vercel production
+
+- Production runs at [wanderpop-lemon.vercel.app](https://wanderpop-lemon.vercel.app). The Vercel project tracks the GitHub `main` branch. The verified deploy built commit `d723b7c`.
+- A clean snapshot of that commit built locally and passed 180 tests. The public domain passed 654 HTTP checks. City data, compiled assets, a house model, terrain data and story audio matched the local build. WebGL interaction still needs a browser session.
 
 ## Phase 41 GitHub and Vercel preparation
 
@@ -269,3 +274,18 @@ Old-dataset backup (Phase 10): `C:\Users\b550xe\AppData\Local\Temp\claude\s\3928
 
 <!-- task phase42-github-upload -->
 - 2026-12-15 · all · done · Publish the app to GitHub — Initialized Git on main and uploaded the validated source and both city datasets to miguelaziobox/wanderpop. Vercel deployment remains pending. — Initial commit 47e3a62 created the remote main branch. Audited all 976 staged files against the clean release copy.
+
+<!-- task phase43-vercel-production -->
+- 2026-12-15 · all · done · Deploy GitHub main to Vercel production — Linked the Vercel project to miguelaziobox/wanderpop and deployed GitHub main at d723b7c. Production domain is https://wanderpop-lemon.vercel.app. — Vercel Ready. 180 automated tests and 654 public HTTP checks passed. Browser access unavailable for interactive WebGL QA.
+
+<!-- task phase44-context-tools -->
+- 2026-12-16 · all · done · Compact context and workflow for new cities — Updated the skill, startup context and archive. Added a Node command for city instructions and short, targeted history searches. — Verified the startup budget, city sections, archive search limits, missing results and synchronized checkpoints.
+
+<!-- task phase45-driving -->
+- 2026-12-16 · alcobaca · done · Child-friendly driving and traffic recovery — Drag to orbit, pinch or scroll for range. Cockpit wheel and pedals, H horn, assisted following, queue detours, checked U-turns, walker reversal and stable paint with simpler shading on ≤4 cores. — 187 tests, types and build passed. Local browser tested orbit and pedals in phone layouts. No physical device test.
+
+<!-- task phase46-wheel -->
+- 2026-12-16 · alcobaca · done · Shared steering controls — Exterior and cockpit share a larger wheel, centered gauges, horn hub (H) and three pedals. Exterior scene drags still orbit. Keep wheel and orbit pointer ownership separate. — 187 tests, types and build passed. Checked desktop layout and both views at 360×700. Drove, steered and braked outside.
+
+<!-- task phase47-head-on -->
+- 2026-12-16 · alcobaca · done · Clear head-on driving blocks — Oncoming traffic reverses along its lane when clear, signals queued cars to back up and retries mapped exits after 6 m. Preserve signed speed for walker checks. — Types, build and 193 tests passed, including six head-on and clearance scenarios.
