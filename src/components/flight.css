@@ -1,0 +1,74 @@
+.wp-flight{
+  --pad:clamp(44px,min(14vw,13dvh),64px);
+  --bottom:max(18px,env(safe-area-inset-bottom));
+  --side:max(3vw,12px,env(safe-area-inset-left));
+  --brass:#e8a458;
+  --sky:#225774;
+  --paper:#fff1cf;
+  color:#fff6df;
+}
+.wp-flight header{display:flex;justify-content:space-between;align-items:center}
+.wp-flight button,.flight-meter,.flight-compass,.flight-course,.flight-gauge{
+  background:linear-gradient(#2f6882,#163e57);
+  border:3px solid var(--brass);
+  box-shadow:inset 0 0 0 1px #704322,0 3px #8e4927,0 5px 12px #29160255;
+  border-radius:40px;
+}
+.wp-flight button{min-height:44px;padding:8px 14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.wp-flight{cursor:grab}
+.wp-flight:active{cursor:grabbing}
+.wp-flight button.flight-compass{width:clamp(48px,8vw,68px);padding:0;aspect-ratio:1;background:var(--paper);font:bold 12px Georgia,serif}
+.wp-flight header button.flight-compass svg{width:100%;height:auto;fill:initial;stroke:none}
+.flight-meter,.flight-notice,.flight-help{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.flight-meter{display:flex;padding:7px 4px;font-size:12px;text-align:center;color:#ffdd9a;font-variant-numeric:tabular-nums}
+.flight-meter span{min-width:100px;padding:0 12px}
+.flight-meter span+span{border-left:1px dashed #ffdd9a}
+.flight-meter b{display:block;font-size:18px;color:white}
+.flight-notice,.flight-help{border-radius:24px;padding:8px 16px;background:#153851eb;font-size:13px}
+.flight-notice{top:calc(88px + env(safe-area-inset-top));background:#973e20}
+.flight-notice:empty{display:none}
+.flight-help{bottom:var(--bottom);pointer-events:none}
+.flight-notice,.wp-flight header{pointer-events:none}
+.wp-flight header button{pointer-events:auto}
+.wp-flight header{gap:10px}
+.wp-flight .flight-link{margin-right:auto;font-size:13px}
+.flight-link span{width:17px;height:17px;border:1.5px solid currentColor;border-radius:4px;line-height:14px}
+.wp-flight .flight-link[aria-pressed=true]{background:#ffcf74;color:#173e58}
+.flight-course,.flight-lift{position:absolute;bottom:var(--bottom);display:grid;align-items:center;gap:4px}
+.flight-course{left:var(--side);grid-template-columns:repeat(3,var(--pad));border-radius:50%;padding:5px;background:#fff0cfe6;outline:1px dashed #a26837;outline-offset:-8px}
+.flight-course button{width:var(--pad);height:var(--pad);padding:0;border-radius:50%}
+.flight-course [data-control=forward],.flight-course [data-control=back]{grid-column:2;flex-direction:column;gap:0}
+.flight-course button span{font-size:clamp(9px,calc(var(--pad)*.18),11px);letter-spacing:-.03em}
+.wp-flight .flight-course button:has(span) svg{width:calc(var(--pad)*.38);height:calc(var(--pad)*.38)}
+.flight-course [data-control=left]{grid-column:1}
+.flight-course [data-control=right]{grid-column:3}
+.flight-course::before{content:'';grid-area:2/2;justify-self:center;width:40%;aspect-ratio:1;background:#c77932;transform:rotate(45deg);border:3px double #fff4c4}
+.flight-lift{right:max(3vw,12px,env(safe-area-inset-right));grid-template-columns:15px auto;gap:12px}
+.flight-lift button{height:var(--pad);min-width:102px}
+.flight-lift .flight-boost{grid-column:2;height:44px;font-size:17px}
+.flight-lift .flight-boost[aria-pressed=true]{background:#ffcf74;color:#173e58}
+.flight-lift [data-control=rise]{background:linear-gradient(#d76225,#973c19)}
+.flight-gauge{grid-row:span 2;display:flex;align-items:end;overflow:hidden;height:100%}
+.flight-gauge i{display:block;width:100%;background:#ffcf74}
+.wp-flight button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.wp-flight button[data-held]{color:#173e58;background:#ffdd99}
+@media(pointer:coarse),(max-width:990px){.flight-help{display:none}}
+@media(max-width:800px){
+  .wp-flight .flight-link{position:absolute;top:calc(84px + env(safe-area-inset-top));left:50%;transform:translateX(-50%)}
+  .wp-flight .flight-link:not([data-control]):active{transform:translate(-50%,3px)}
+  .flight-notice{top:calc(139px + env(safe-area-inset-top))}
+}
+@media(max-width:480px){
+  .wp-flight button{font-size:12px;padding:6px}
+  .flight-meter{font-size:10px;padding:5px 0;left:53%}
+  .flight-meter span{min-width:69px;padding:0 5px}
+  .flight-meter b{font-size:14px}
+  .flight-lift{gap:9px 5px}.flight-lift button{min-width:82px}
+}
+@media(max-height:500px){
+  .wp-flight{--bottom:max(10px,env(safe-area-inset-bottom))}
+  .flight-meter{padding:4px}.flight-meter b{font-size:15px}
+  .flight-notice{top:66px;font-size:12px}
+  .wp-flight .flight-link{left:var(--side);top:66px;transform:none;padding:6px 9px;font-size:12px}
+  .wp-flight .flight-link:not([data-control]):active{transform:translateY(3px)}
+}

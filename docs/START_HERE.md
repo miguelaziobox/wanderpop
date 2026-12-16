@@ -5,8 +5,8 @@ Read this and the wanderpop-city skill first. Open only the files for the task. 
 ## Active baseline
 
 - Windows PowerShell, npm.cmd, Vite 6 + React 19 + TypeScript + Zustand. MapLibre and Three.js share WebGL. Portuguese and English. Local preview defaults to port 4187 when explicitly started.
-- Alcobaça is the reference city. Óbidos is bundled with less coverage. Phase 40 has 2,244 source buildings (two bridge returns excluded), 43 places, 13 local stories, 41 views, 85 traffic circuits, a ten-stamp WanderPop Passport and interactive time and clouds. Toolbar includes A pé / Walk and Conduzir / Drive.
-- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 194 local tests. Release 18be75d passed 654 production HTTP checks.
+- Alcobaça is the reference city. Óbidos is bundled with less coverage. Phase 40 has 2,244 source buildings (two bridge returns excluded), 43 places, 13 local stories, 41 views, 85 traffic circuits, a ten-stamp WanderPop Passport and interactive time and clouds. Toolbar includes A pé / Walk, Conduzir / Drive and Voar / Fly.
+- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 208 local tests. Release 18be75d passed 654 production HTTP checks.
 - Local metres east/north/up, GeoJSON longitude then latitude. Keep per-city coordinates and identifiers isolated. Pipeline rebuilds replace chunks. Check paths and protect hand edits before generating.
 
 ## Find the relevant code
@@ -24,6 +24,7 @@ Read this and the wanderpop-city skill first. Open only the files for the task. 
 | Terrain, monastery and roads | TerrainMesh.ts, LevelGround.ts, GroundInlays.ts, tools/geo/alcobaca_ground.py, AbbeyEntrance.ts, RoadNetwork.ts, RoadGrade.ts, RoadDraper.ts, PavingHeight.ts, StreetLots.ts, src/materials/MaterialPalette.ts |
 | Free walk | FootTour.ts, CityWorld.ts, WalkSpace.ts, src/components/{Walk.tsx, walk.css}, tests/unit/footTour.test.ts |
 | Driving | src/components/Drive.tsx, drive.css, driveGestures.ts, Garage.tsx, Driver.ts, CameraGuard.ts, CityWorld.ts, streetObstacles.ts, tests/unit/{driver,flow45,headOn,roads32}.test.ts |
+| 3D balloon | BalloonFlight.ts, Balloon.ts, CityWorld.ts, src/components/{Flight.tsx,flight.css}, tests/unit/balloon.test.ts |
 | Viajante | src/character/{Explorer.ts, Traveler.ts, explorer.svg}, src/materials/MaterialPalette.ts, tests/unit/explorer.test.ts |
 | People, vehicles, routing | StreetLife.ts, WalkSpace.ts, Traffic.ts, src/character/RouteFollower.ts |
 | Parks and sports | Parks.ts, Castle.ts, tools/geo/alcobaca_parks.py, src/components/Sports.tsx, match.ts, matchArt.ts, tests/unit/phase37.test.ts |
@@ -33,11 +34,11 @@ Read this and the wanderpop-city skill first. Open only the files for the task. 
 Bare filenames are under src/world. Quick checks are npm.cmd run typecheck, npm.cmd test and npm.cmd run build. Close out with the skill before finishing.
 
 ## Latest checkpoint
-<!-- task phase50-production -->
-2026-12-16 · all · done · Release the mobile controls update
+<!-- task phase55-terrain-flight -->
+2026-12-16 · alcobaca · done · Fly to every terrain edge
 
-Pushed 18be75d to GitHub main and verified the linked Vercel production deployment.
+Removed footprint limits. Full terrain bounds, 120 m lift above automatic clearance, 12 m/s vertical control and a longer camera range for steep views.
 
-**Checks** 194 tests passed. 654 production HTTP checks passed. Served assets match the local build.
+**Checks** 208 tests and build passed with a size warning. Chrome verified tilt and zoom at 148 m above the square.
 
-**Next** Verify Android system bars and multitouch on a physical device.
+**Next** Local only. Physical phone QA pending.

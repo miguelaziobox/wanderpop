@@ -58,8 +58,8 @@ export function Village(){
   </svg>
 }
 
-type Props={onPlace:(p:Place)=>void;onDrive:()=>void;onWalk:()=>void;clouds:number;onClouds:(n:number)=>void;street:boolean;onStreet:()=>void;en:boolean; city:boolean; hour:number; onHour:(n:number)=>void; ambient:boolean; onAmbient:()=>void; onView:(v:View)=>void; onOrbit:()=>void};
-export function Views({onPlace,onDrive,onWalk,onSound,street,onStreet,clouds,onClouds,en,city,hour,onHour,ambient,onAmbient,onView,onOrbit}:Props&{onSound:(on:boolean)=>void}){
+type Props={onPlace:(p:Place)=>void;onDrive:()=>void;onFly:()=>void;onWalk:()=>void;clouds:number;onClouds:(n:number)=>void;street:boolean;onStreet:()=>void;en:boolean; city:boolean; hour:number; onHour:(n:number)=>void; ambient:boolean; onAmbient:()=>void; onView:(v:View)=>void; onOrbit:()=>void};
+export function Views({onPlace,onDrive,onFly,onWalk,onSound,street,onStreet,clouds,onClouds,en,city,hour,onHour,ambient,onAmbient,onView,onOrbit}:Props&{onSound:(on:boolean)=>void}){
   const [directory,browse]=useState(false);
   const [open,toggle]=useState(false);
   const [sound,setSound]=useState(true);
@@ -116,6 +116,9 @@ export function Views({onPlace,onDrive,onWalk,onSound,street,onStreet,clouds,onC
       </button>
       <button data-testid="drive" title={en?'Drive':'Conduzir'} aria-label={en?'Drive':'Conduzir'} onClick={onDrive}>
         <svg viewBox="0 0 24 24"><path d="M3 17V11L6 5H18L21 11V17H3ZM4 10H20M5 17V20H7V17M17 17V20H19V17M6 14H8M16 14H18"/></svg><span className="drive-label">{en?'Drive':'Conduzir'}</span>
+      </button>
+      <button data-testid="fly" title={en?'Fly in a balloon':'Voar de balão'} aria-label={en?'Fly in a balloon':'Voar de balão'} onClick={()=>{toggle(false);onFly()}}>
+        <svg viewBox="0 0 24 24"><path d="M9 17C7 14 4 12 4 8a8 7 0 0 1 16 0c0 4-3 6-5 9ZM11 17C6 8 10 1 12 1s6 7 1 16M10 19v3h4v-3"/></svg><span className="drive-label">{en?'Fly':'Voar'}</span>
       </button>
       <button title={level} aria-label={level} onClick={onStreet} data-testid="street">
         <svg viewBox="0 0 24 24"><path d={street?'M4 13L12 5L20 13M12 5V20':'M2 19L10 6H14L22 19ZM12 10V12M12 15V18'}/></svg>

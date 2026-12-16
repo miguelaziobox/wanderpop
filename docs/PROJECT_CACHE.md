@@ -298,3 +298,18 @@ Old-dataset backup (Phase 10): `C:\Users\b550xe\AppData\Local\Temp\claude\s\3928
 
 <!-- task phase50-production -->
 - 2026-12-16 · all · done · Release the mobile controls update — Pushed 18be75d to GitHub main and verified the linked Vercel production deployment. — 194 tests passed. 654 production HTTP checks passed. Served assets match the local build.
+
+<!-- task phase51-balloon -->
+- 2026-12-16 · alcobaca · done · Fly a balloon from Monastery Square — Voar or a tap swaps the supplied balloon art. Flight follows terrain and roof meshes with 0–6 m manual lift. Nearby footprints bound travel. — 198 tests and build passed with a bundle warning. Chrome checked PT/EN, direct boarding, touch, return, drive and walk.
+
+<!-- task phase52-balloon-3d -->
+- 2026-12-16 · alcobaca · done · 3D balloon and flight controls — Textured mesh and Explorer board at (-157,-77). Floor 27 m above ground and 7 m above roofs, plus 0–22 m lift. Drag to orbit, C to reset, Shift or 2× for 108 km/h. — 201 tests passed. Build passed with size warning. Chrome checked picking, orbit, zoom, boost and touch.
+
+<!-- task phase53-flight-steering -->
+- 2026-12-16 · alcobaca · done · Balloon steering and house animation — Drag steers by default. V toggles free orbit. Up and down advance and reverse. Added 30 m around roofs and restored in-flight unfolding unless reduced motion is on. — 203 tests and build passed with a size warning. Chrome checked steering, reverse and folding at 2×.
+
+<!-- task phase54-balloon-range -->
+- 2026-12-16 · alcobaca · done · Extend balloon range — Flight reaches 150 m from building cells, up from 30 m. Terrain bounds still apply. Overlapping margins connect neighbourhoods. — 205 tests and build passed with a size warning. Southeast from the square reached 2 km vs 158 m.
+
+<!-- task phase55-terrain-flight -->
+- 2026-12-16 · alcobaca · done · Fly to every terrain edge — Removed footprint limits. Full terrain bounds, 120 m lift above automatic clearance, 12 m/s vertical control and a longer camera range for steep views. — 208 tests and build passed with a size warning. Chrome verified tilt and zoom at 148 m above the square.

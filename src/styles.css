@@ -819,3 +819,13 @@ background:linear-gradient(to right,#dc8857,#f8d26e 32%,#edbe74 65%,#c46852 82%,
 .wp-fullscreen-message{position:absolute;right:0;top:calc(100% + 8px);padding:12px;width:min(290px,85vw);background:#fff4db;color:#244b40;border-radius:12px;box-shadow:0 3px #be9469}
 @media(max-width:440px){.wp-topbar .wp-village{display:none}.wp-topbar .wp-brand-name{font-size:18px}}
 @media(max-width:350px){.wp-topbar .wp-brand{display:none}.wp-topbar{justify-content:flex-end}}
+
+/* Keep the eight city actions within the viewport, including the balloon. */
+@media(max-width:1020px){.wp-views .drive-label{display:none}}
+@media(min-width:701px) and (max-width:850px){.wp-views>button{padding-inline:7px;min-width:0}}
+@media(max-width:700px){
+  .wp-views:has([data-testid=fly]){width:min(440px,calc(100vw - 24px))}
+  .wp-views>button:not(:first-child){min-width:0;padding-inline:3px}
+  .wp-views>button:first-child{flex:none}
+}
+@media(max-width:385px){.wp-views>button:first-child svg:first-child{display:none}}

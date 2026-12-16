@@ -1,5 +1,4 @@
 import type {PointerEvent} from 'react';
-import type {Driver} from '@/world/Driver';
 
 type Point={clientX:number;clientY:number};
 const distance=(a:Point,b:Point)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
@@ -19,11 +18,12 @@ export class DriveGestures{
     e.currentTarget.setPointerCapture(e.pointerId);
     this.touches.set(e.pointerId,{clientX:e.clientX,clientY:e.clientY});
   }
-  moveView(e:PointerEvent,d:Driver){
+  moveView(e:PointerEvent,d:{adjustView:(turn:number,scale?:number,tilt?:number)=>void}){
     const p=this.touches.get(e.pointerId);
     if(!p)return;
     if(this.touches.size===1){
-      d.adjustView((e.clientX-p.clientX)*2*Math.PI/Math.max(300,e.currentTarget.clientWidth*.8));
+      d.adjustView((e.clientX-p.clientX)*2*Math.PI/Math.max(300,e.currentTarget.clientWidth*.8),1,
+        (e.clientY-p.clientY)*70/Math.max(300,e.currentTarget.clientHeight||0));
     }else{
       for(const q of this.touches.values())if(p!==q)
         d.adjustView(0,Math.max(12,distance(p,q))/Math.max(12,distance(e,q)));

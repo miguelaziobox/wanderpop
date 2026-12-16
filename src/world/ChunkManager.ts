@@ -265,6 +265,12 @@ export class ChunkManager {
     return n;
   }
 
+  visitDetailedGeometry(visit:(geometry:THREE.BufferGeometry,x:number,y:number)=>void){
+    for(const c of this.loaded.values())if(c.houseLod===1){
+      const {x,y}=c.dynamicGroup.position;
+      for(const geometry of c.simpleGeometries)visit(geometry,x,y);
+    }
+  }
   getDetailedBuildings(){
     const records:BuildingRecord[]=[];
     for(const c of this.loaded.values())if(c.houseLod===1)records.push(...c.simpleRecords);

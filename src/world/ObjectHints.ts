@@ -15,7 +15,8 @@ export function buildingAtHit(hit:T.Intersection):BuildingRecord|undefined{
   if(index)return records[Math.round(index.getX(hit.face.a))];
 }
 
-function caption(kind:Kind,en:boolean){
+function caption(kind:Kind|'balloon',en:boolean){
+  if(kind==='balloon')return en?'Fly in a balloon':'Voar de balão';
   return kind==='place'?(en?'Place':'Local'):kind==='house'?(en?'Unfold house':'Desdobrar casa'):spots[kind][en?1:0];
 }
 
@@ -132,7 +133,7 @@ export class ObjectHints {
   };
   private exit=(e:PointerEvent)=>{if(e.pointerType!=='touch')this.leave()};
   constructor(private container:HTMLElement,private activate:(target:Target)=>void,
-    private pick:(x:number,y:number)=>Kind|Place|undefined,
+    private pick:(x:number,y:number)=>Kind|'balloon'|Place|undefined,
     private discover?:(id:'apple'|'love')=>void){
     this.hover.className='wp-target wp-hover';
     this.hover.setAttribute('aria-hidden','true');

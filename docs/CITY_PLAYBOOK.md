@@ -419,3 +419,53 @@ Pushed 18be75d to GitHub main and verified the linked Vercel production deployme
 - Commands — npm.cmd run typecheck, npm.cmd test, npm.cmd run build, git push origin main, node output/verify-vercel50.mjs https://wanderpop-lemon.vercel.app/
 - Outcome — 194 tests passed. 654 production HTTP checks passed. Served assets match the local build.
 - Next — Verify Android system bars and multitouch on a physical device.
+
+<!-- task phase51-balloon -->
+### 2026-12-16 · alcobaca · done · Fly a balloon from Monastery Square
+
+Voar or a tap swaps the supplied balloon art. Flight follows terrain and roof meshes with 0–6 m manual lift. Nearby footprints bound travel.
+
+- Files — App, Views, styles, Flight, flight.css, Balloon, BalloonFlight, CityWorld, ObjectHints, ChunkManager, balloon.test.ts, public/city-data/alcobaca/balloon*.webp, docs
+- Commands — npm.cmd run typecheck, node_modules/.bin/vitest.cmd run tests/unit/balloon.test.ts, npm.cmd test, npm.cmd run build, node output/flight.cjs, node output/flight2.cjs, node output/flight3.cjs
+- Outcome — 198 tests and build passed with a bundle warning. Chrome checked PT/EN, direct boarding, touch, return, drive and walk.
+- Next — Check on physical phones. Local only.
+
+<!-- task phase52-balloon-3d -->
+### 2026-12-16 · alcobaca · done · 3D balloon and flight controls
+
+Textured mesh and Explorer board at (-157,-77). Floor 27 m above ground and 7 m above roofs, plus 0–22 m lift. Drag to orbit, C to reset, Shift or 2× for 108 km/h.
+
+- Files — Balloon.ts, BalloonFlight.ts, CityWorld.ts, driveGestures.ts, Flight.tsx, flight.css, balloon.test.ts, docs
+- Commands — npm.cmd run typecheck, node_modules/.bin/vitest.cmd run tests/unit/balloon.test.ts tests/unit/flow45.test.ts, node output/flight.cjs, node output/flight52.cjs, node output/flight52mobile.cjs, npm.cmd test, npm.cmd run build
+- Outcome — 201 tests passed. Build passed with size warning. Chrome checked picking, orbit, zoom, boost and touch.
+- Next — Physical device QA. Local only.
+
+<!-- task phase53-flight-steering -->
+### 2026-12-16 · alcobaca · done · Balloon steering and house animation
+
+Drag steers by default. V toggles free orbit. Up and down advance and reverse. Added 30 m around roofs and restored in-flight unfolding unless reduced motion is on.
+
+- Files — BalloonFlight.ts, CityWorld.ts, Flight.tsx, flight.css, balloon.test.ts and docs
+- Commands — node_modules/.bin/vitest.cmd run tests/unit/balloon.test.ts, npm.cmd run typecheck, node output/flight53.cjs, npm.cmd test, npm.cmd run build
+- Outcome — 203 tests and build passed with a size warning. Chrome checked steering, reverse and folding at 2×.
+- Next — Physical device QA. Local only.
+
+<!-- task phase54-balloon-range -->
+### 2026-12-16 · alcobaca · done · Extend balloon range
+
+Flight reaches 150 m from building cells, up from 30 m. Terrain bounds still apply. Overlapping margins connect neighbourhoods.
+
+- Files — BalloonFlight.ts, balloon.test.ts and docs
+- Commands — node output/flight-range.mjs, node_modules/.bin/vitest.cmd run tests/unit/balloon.test.ts, npm.cmd test, npm.cmd run build
+- Outcome — 205 tests and build passed with a size warning. Southeast from the square reached 2 km vs 158 m.
+- Next — Local only. Check on a phone.
+
+<!-- task phase55-terrain-flight -->
+### 2026-12-16 · alcobaca · done · Fly to every terrain edge
+
+Removed footprint limits. Full terrain bounds, 120 m lift above automatic clearance, 12 m/s vertical control and a longer camera range for steep views.
+
+- Files — BalloonFlight.ts, CityWorld.ts, Flight.tsx, balloon.test.ts and docs
+- Commands — node_modules/.bin/vitest.cmd run tests/unit/balloon.test.ts, npm.cmd run typecheck, node output/flight55.cjs, node output/flight55-range.mjs, npm.cmd test, npm.cmd run build
+- Outcome — 208 tests and build passed with a size warning. Chrome verified tilt and zoom at 148 m above the square.
+- Next — Local only. Physical phone QA pending.

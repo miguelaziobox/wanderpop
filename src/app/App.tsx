@@ -8,6 +8,8 @@ import {placeByKey,type Place} from '@/world/Places';
 import {Walk} from '@/components/Walk';
 import type {FootTour} from '@/world/FootTour';
 import {Drive} from '@/components/Drive';
+import {Flight} from '@/components/Flight';
+import type {BalloonFlight} from '@/world/BalloonFlight';
 import type {CarChoice,Driver} from '@/world/Driver';
 import {Views,Village,views,type View} from '@/components/Views';
 import {Passport,usePassport} from '@/components/Passport';
@@ -120,6 +122,7 @@ export const App: React.FC = () => {
   const [tour,setTour]=useState<FootTour>();
   const [tourWait,setTourWait]=useState(false);
   const [driving,drive]=useState<Driver>();
+  const [flight,setFlight]=useState<BalloonFlight>();
   const [driveWait,waiting]=useState(false);
   const [street,setStreet]=useState(false);
   const overhead=useRef<maplibregl.CameraOptions>({zoom:19,pitch:52});
@@ -215,7 +218,7 @@ export const App: React.FC = () => {
       regionalMarkerRef.current?.remove();
       regionalMarkerRef.current = null;
       syncMarkerRef.current = null;
-      drive(undefined);chooseCar(false);setTour(undefined);
+      drive(undefined);chooseCar(false);setTour(undefined);setFlight(undefined);
       worldRef.current = null;
       coordinatorRef.current = null;
       if (mapRef.current) {
@@ -330,6 +333,7 @@ export const App: React.FC = () => {
           {
             onBuildingPicked: (b) => setSelectedBuilding(b),
             onPlace:openPlace,
+            onBalloon:fly,
             onSurprise:k=>{
               setPlaying(k);
               if(k==='bells'||k==='castle')book.collect(k);
@@ -914,6 +918,17 @@ export const App: React.FC = () => {
     st.setSelectedBuilding(null);st.setJourneyState('CITY_WALK');
     selectPlace(undefined);invite(null);setTourWait(false);setTour(walk);
   };
+  function fly(){
+    const world=worldRef.current,map=mapRef.current;
+    if(!world||!map)return;
+    map.stop();
+    const f=world.startFlight();
+    if(!f){setTourWait(true);setTimeout(()=>setTourWait(false),2400);return}
+    const st=useWanderPopStore.getState();
+    st.closeLandmarkPanel();st.pauseWalk('map');st.setCameraFollowsTraveler(false);
+    st.setSelectedBuilding(null);st.setJourneyState('CITY_WALK');
+    selectPlace(undefined);invite(null);setRouteUnavailable(false);setTourWait(false);setFlight(f);
+  }
   const showGarage=()=>{
     mapRef.current?.stop();
     useWanderPopStore.getState().pauseWalk('map');
@@ -979,7 +994,9 @@ export const App: React.FC = () => {
     landmarks.find((l) => l.id === activeLandmarkId) ?? null;
 
   return (
-    <div className={'wp-shell'+(playing?' wp-playing':'')+(story?' wp-reading':'')+(driving||tour?' wp-driving':'')}>
+    <div className={'wp-shell'+(playing?' wp-playing':'')+(story?' wp-reading':'')+(driving||tour||flight?' wp-driving':'')}>
+      {flight&&worldRef.current&&<Flight world={worldRef.current} flight={flight} en={locale==='en'}
+        exit={()=>{worldRef.current?.endFlight();setFlight(undefined)}}/>}
       {choosing&&worldRef.current&&<Garage world={worldRef.current} en={locale==='en'} choose={startDrive} close={()=>chooseCar(false)}/>}
       {tour&&worldRef.current&&<Walk world={worldRef.current} tour={tour} en={locale==='en'}
         exit={()=>{worldRef.current?.endTour();setTour(undefined)}}/>}
@@ -1070,7 +1087,7 @@ export const App: React.FC = () => {
         <div ref={mapContainerRef} className="wp-map-canvas" />
         <div aria-hidden="true" className={`wp-lens ${closeUp?'wp-macro':''} ${hour>=19.75?'wp-dusk':''}`}/>
         {manifest&&cityId==='alcobaca'&&!webglFailed&&(
-          <Views onPlace={focusPlace} onWalk={walkFreely} onDrive={showGarage} en={locale==='en'} city={journeyState==='CITY_WALK'||journeyState==='LANDMARK_FOCUS'}
+          <Views onPlace={focusPlace} onWalk={walkFreely} onDrive={showGarage} onFly={fly} en={locale==='en'} city={journeyState==='CITY_WALK'||journeyState==='LANDMARK_FOCUS'}
             onSound={on=>{mute(!on);worldRef.current?.surprises.sound(on)}}
             clouds={clouds} onClouds={setClouds} street={street} onStreet={toggleStreet}
             hour={hour} onHour={setHour} ambient={ambient} onAmbient={()=>setAmbient(!ambient)} onView={visit} onOrbit={orbit}/>

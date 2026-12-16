@@ -2,6 +2,8 @@ import {CameraGuard} from './CameraGuard';
 import {placeForBuilding,placeByKey,openSpace} from './Places';
 import {groundInlays} from './GroundInlays';
 import {Driver,driveSegments,type CarChoice,type Controls} from './Driver';
+import {Airspace,BalloonFlight,square,type FlightKey} from './BalloonFlight';
+import {Balloon} from './Balloon';
 import {fitOverview} from './StreetLots';
 import {roadGrade} from './RoadGrade';
 import {makeRoadNetwork} from './RoadNetwork';
@@ -64,6 +66,7 @@ import { StreetIndex } from '@/world/streetIndex';
 import { StyleIndex } from '@/world/houseStyles';
 
 export interface CityWorldCallbacks {
+  onBalloon?:()=>void;
   onDiscovery?: (id:'love'|'apple')=>void;
   onPlace?:(key:string)=>void;
   onSurprise?: (key?:Surprise)=>void;
@@ -357,9 +360,13 @@ export class CityWorldLayer implements CustomLayerInterface {
   private renderedView?:FootTour['view'];
   private settleTour=0;
   private driver?:Driver;
+  private flight?:BalloonFlight;
+  private balloon?:Balloon;
+  private airspace?:Airspace;
   private chasePitch=61;
   private guard?:CameraGuard;
   private interior=new THREE.PerspectiveCamera(60,1,.09,4500);
+  private flightLens=new THREE.PerspectiveCamera(40,1,2,6000);
   private eyeTarget=new THREE.Vector3();
   private cameraRange(zoom:number){
     const map=this.map!;
@@ -371,7 +378,7 @@ export class CityWorldLayer implements CustomLayerInterface {
     const map=this.map,guard=this.guard;
     if(!map||!guard)return;
     map.transformCameraUpdate=({zoom,pitch,bearing,center})=>{
-      if(this.driver||this.tour||zoom<16.25){guard.reset();return {}}
+      if(this.driver||this.tour||this.flight||zoom<16.25){guard.reset();return {}}
       const {x,y}=this.projection.lonLatToLocal(center.lng,center.lat);
       const safe=guard.constrain(x,y,this.cameraRange(zoom),pitch,bearing,map.isMoving()&&!map.isEasing());
       if(safe.blocked)return {center:map.getCenter(),zoom:map.getZoom(),pitch:map.getPitch(),bearing:map.getBearing()};
@@ -391,7 +398,7 @@ export class CityWorldLayer implements CustomLayerInterface {
   }
   startTour(){
     const map=this.map,realm=this.realm,bounds=this.terrain.getInnerBounds(3);
-    if(!map||!realm||!bounds||!this.life||!this.guard||this.driver||this.tour)return;
+    if(!map||!realm||!bounds||!this.life||!this.guard||this.driver||this.tour||this.flight)return;
     const tour=new FootTour(bounds,this.space,this.life.traffic,
       (x,y)=>realm.walkingGround(x,y)+.17,this.guard);
     const center=map.getCenter(),p=this.projection.lonLatToLocal(center.lng,center.lat);
@@ -436,8 +443,45 @@ export class CityWorldLayer implements CustomLayerInterface {
     this.map?.jumpTo({center:[lon,lat],bearing:t.bearing,pitch:52,zoom:19});
     this.map?.triggerRepaint();
   }
+  private launchHeight(){
+    return (this.realm?.walkingGround(square.x,square.y)??this.terrain.sampleElevationAtLocal(square.x,square.y,true))+.2;
+  }
+  startFlight(){
+    const area=this.airspace;
+    if(!area||!this.map||!this.balloon||this.tour||this.driver||this.flight||!area.contains(square.x,square.y))return;
+    this.guard?.reset();
+    this.flight=new BalloonFlight(area,this.launchHeight(),useWanderPopStore.getState().prefersReducedMotion);
+    this.flightFrame(0,()=>false);
+    return this.flight;
+  }
+  flightFrame(dt:number,held:(action:FlightKey)=>boolean){
+    const f=this.flight,map=this.map;
+    if(!f||!map||this.disposed)return;
+    this.chunkManager.visitDetailedGeometry((g,x,y)=>f.area.include(g,x,y));
+    const previous=f.z;
+    f.advance(dt,held);
+    const {lon,lat}=this.projection.localToLonLat(f.x,f.y);
+    const center=map.getCenter(),zoom=Math.min(22.35,Math.log2(this.cameraRange(0)/(61*f.rangeFactor)));
+    if(Math.abs(center.lng-lon)+Math.abs(center.lat-lat)>1e-9||Math.abs(map.getZoom()-zoom)>.001||
+      Math.abs(map.getPitch()-f.pitch)>.01||Math.abs(Math.sin((map.getBearing()-f.cameraBearing)*Math.PI/360))>.00001)
+      map.jumpTo({center:[lon,lat],bearing:f.cameraBearing,zoom,pitch:f.pitch});
+    // Re-linking after a free orbit can turn just the model while hovering.
+    if(previous!==f.z||!dt||this.balloon?.mesh.rotation.z!==-f.bearing*Math.PI/180)map.triggerRepaint();
+  }
+  endFlight(){
+    this.flight=undefined;
+    this.guard?.reset();
+    const map=this.map;
+    if(!map)return;
+    // Leave room above the canopy for the two sliders on short screens.
+    const {clientHeight:h,clientWidth:w}=map.getCanvas();
+    const offset=h<680?(w>h?6:11):0;
+    const {lon,lat}=this.projection.localToLonLat(square.x+offset,square.y+.32*offset);
+    map.jumpTo({center:[lon,lat],zoom:18.9,pitch:53,bearing:72});
+    map.triggerRepaint();
+  }
   startDrive(choice?:CarChoice){
-    if(this.tour)return;
+    if(this.tour||this.flight)return;
     if(!this.map||!this.life||!this.paving)return;
     const {lng,lat}=this.map.getCenter(),p=this.projection.lonLatToLocal(lng,lat);
     const roads=driveSegments({nodes:[...this.walkGraphData.nodes,...this.extraRoads.nodes],
@@ -616,7 +660,14 @@ export class CityWorldLayer implements CustomLayerInterface {
         fitOverview(overview);
         this.space.buildings(overview);
         if(this.manifest.cityId==='alcobaca'){
-          this.guard=new CameraGuard(overview,(x,y)=>this.terrain.sampleElevationAtLocal(x,y,true));
+          const ground=(x:number,y:number)=>this.terrain.sampleElevationAtLocal(x,y,true);
+          this.guard=new CameraGuard(overview,ground);
+          const bounds=this.terrain.getInnerBounds(0);
+          if(bounds){
+            this.airspace=new Airspace(overview,ground,bounds);
+            this.balloon=new Balloon(this.materials.getTravelerMaterial(),()=>{if(!this.disposed)this.map?.triggerRepaint()});
+            this.worldContentGroup.add(this.balloon.mesh);
+          }
           this.protectCamera();
         }
         this.chunkManager.setOverview(overview);
@@ -769,6 +820,7 @@ export class CityWorldLayer implements CustomLayerInterface {
     if (w.__wanderpopBench) delete w.__wanderpopBench;
     if(this.map&&this.guard)this.map.transformCameraUpdate=null;
     this.disposed=true;
+    this.balloon?.dispose();
     this.storyNave?.geometry.dispose();
     this.storyNave?.material.dispose();
     this.terrain.dispose();
@@ -1015,9 +1067,10 @@ export class CityWorldLayer implements CustomLayerInterface {
       this.chunkManager.root.children,
       true
     ).filter(hit=>hit.object.visible && hit.object.parent?.visible!==false);
-    const surprise=interactive&&this.manifest.cityId==='alcobaca'&&this.realm?.root.visible
+    const balloon=interactive&&this.balloon?.hit(this.raycaster,Math.min(hits[0]?.distance??Infinity,terrainHit?.distance??Infinity));
+    const surprise=!balloon&&interactive&&this.manifest.cityId==='alcobaca'&&this.realm?.root.visible
       ? this.traceSurprise(hits,terrainHit) : undefined;
-    return {hits,terrainHit,surprise};
+    return {hits,terrainHit,surprise,balloon};
   }
 
   private traceSurprise(hits:THREE.Intersection[],terrainHit?:THREE.Intersection){
@@ -1053,7 +1106,8 @@ export class CityWorldLayer implements CustomLayerInterface {
   }
 
   private hintAt(x:number,y:number){
-    const {hits,terrainHit,surprise}=this.traceScreen(x,y,true);
+    const {hits,terrainHit,surprise,balloon}=this.traceScreen(x,y,true);
+    if(balloon)return 'balloon' as const;
     if(surprise)return surprise.kind;
     for(const hit of hits){
       if(terrainHit&&terrainHit.distance+.2<hit.distance)break;
@@ -1067,7 +1121,12 @@ export class CityWorldLayer implements CustomLayerInterface {
   pickBuildingAtScreen(clientX: number, clientY: number,play=false): BuildingRecord | null {
     this.played=false;
     if (!this.map) return null;
-    const {hits,terrainHit,surprise}=this.traceScreen(clientX,clientY,play);
+    const {hits,terrainHit,surprise,balloon}=this.traceScreen(clientX,clientY,play);
+    if(balloon){
+      this.played=true;
+      this.callbacks.onBalloon?.();
+      return null;
+    }
     if(terrainHit) {
       const point=this.worldContentGroup.worldToLocal(terrainHit.point.clone());
       this.streetTarget=this.projection.localToLonLat(point.x,point.y);
@@ -1150,6 +1209,7 @@ export class CityWorldLayer implements CustomLayerInterface {
     const zoom = this.map.getZoom();
     const pitch = this.map.getPitch();
     const tour=this.tour;
+    const flight=this.flight;
 
     // Skip the depth pass outside the macro views.
     this.renderer.shadowMap.autoUpdate=zoom>16.9;
@@ -1178,11 +1238,12 @@ export class CityWorldLayer implements CustomLayerInterface {
     this.keyLight.intensity=(2.12+.67*elevation)*(1.-.83*night)*(1.-.34*overcast);
     this.rim.color.set(0xc9e3ff).lerp(new THREE.Color(0xffc597),warmth).lerp(new THREE.Color(0x92baff),night);
     this.rim.intensity=.46+.22*warmth-.23*night;
+    const skipReveal=!!this.driver||!!tour||store.prefersReducedMotion;
     if(this.houseMaterial){
       this.houseMaterial.userData.evening.value=night;
       const bearing=THREE.MathUtils.degToRad(this.map.getBearing());
       this.houseMaterial.userData.away.value.set(Math.sin(bearing),Math.cos(bearing));
-      this.chunkManager.advanceReveal(dtSec,!!this.driver||!!tour||store.prefersReducedMotion);
+      this.chunkManager.advanceReveal(dtSec,skipReveal);
     }
     const motion=this.houseMaterial?.userData.motion as THREE.Vector4 | undefined;
     if(motion) {
@@ -1195,7 +1256,7 @@ export class CityWorldLayer implements CustomLayerInterface {
         motion.y=point.x;
         motion.z=point.y;
       }
-      motion.x=this.driver||tour||store.prefersReducedMotion ? 10 : motion.x+dtSec;
+      motion.x=skipReveal ? 10 : motion.x+dtSec;
       if(motion.x<(motion.w<0 ? 4.36 : 2.05)) this.map.triggerRepaint();
     }
     if(this.groves)this.groves.root.visible=zoom>15.45;
@@ -1204,6 +1265,11 @@ export class CityWorldLayer implements CustomLayerInterface {
       this.worldContentGroup.add(this.square);
     }
     if(this.square)this.square.visible=zoom>=17 && this.terrain.root.visible;
+    if(this.balloon){
+      if(flight||(!tour&&!this.driver&&zoom>=16.25&&this.terrain.root.visible&&!this.storyNave?.visible))
+        this.balloon.update(this.launchHeight(),flight);
+      else this.balloon.mesh.visible=false;
+    }
     this.chunkManager.root.visible=zoom>=14;
     // 1. Stream chunks when zooming into city approach (zoom >= 13.4)
     if(zoom<13.4){if(this.realm)this.realm.root.visible=false;if(this.life)this.life.root.visible=false}
@@ -1233,12 +1299,12 @@ export class CityWorldLayer implements CustomLayerInterface {
         if(this.life.root.visible && this.life.update(focus.x,focus.y,animate?(this.driver?Math.min(.15,rawDtMs/1000):dtSec):0,range,THREE.MathUtils.smoothstep(zoom,15.85,16.55)) && animate)this.map.triggerRepaint();
       }
       this.keyLight.shadow.intensity=(.87-.26*overcast)*THREE.MathUtils.smoothstep(zoom,16.9,18);
-      this.worldContentGroup.position.y=-(tour?.z??this.driver?.z??this.terrain.sampleElevationAtLocal(focus.x,focus.y));
+      this.worldContentGroup.position.y=flight?-(flight.z+5.6):-(tour?.z??this.driver?.z??this.terrain.sampleElevationAtLocal(focus.x,focus.y));
       this.chunkManager.updateStreaming(center.lng, center.lat,zoom);
     }
 
     // 2. Advance traveler along pedestrian graph at 1.4 m/s * walkSpeedMultiplier
-    const activelyWalking = !tour&&
+    const activelyWalking = !tour&&!flight&&
       store.journeyState === 'CITY_WALK' && store.routeStatus === 'WALKING';
     const traffic=this.life?.traffic;
     const prev=traffic?.traveler;
@@ -1252,7 +1318,7 @@ export class CityWorldLayer implements CustomLayerInterface {
     if(traffic){
       if(!tour)[travLocal.x,travLocal.y]=this.space.nearest(travLocal.x,travLocal.y);
       const bearing=pose.bearingDeg*Math.PI/180;
-      traffic.traveler=zoom>=16&&store.journeyState==='CITY_WALK'?
+      traffic.traveler=!flight&&zoom>=16&&store.journeyState==='CITY_WALK'?
         {x:travLocal.x,y:travLocal.y,dx:Math.sin(bearing),dy:Math.cos(bearing),id:-1,car:false,v:tour?.velocity??(moving?1.4:0)}:undefined;
     }
     const travGroundZ = tour?.z??this.realm?.walkingGround(travLocal.x,travLocal.y)??this.terrain.sampleElevationAtLocal(
@@ -1269,7 +1335,7 @@ export class CityWorldLayer implements CustomLayerInterface {
       pose.bearingDeg,
       moving && !pose.atEnd,
       dtSec,
-      travelerScale,
+      flight?0:travelerScale,
       tour?tour.velocity/1.5:store.walkSpeedMultiplier,
       travGroundZ + (!tour&&this.drapedRoadsGroup.visible ? .19 : 0),
       zoom,store.prefersReducedMotion,!!tour
@@ -1392,10 +1458,18 @@ export class CityWorldLayer implements CustomLayerInterface {
     const driver=this.driver;
     const aspect=_gl.drawingBufferWidth/_gl.drawingBufferHeight;
     const walkCam=tour?.camera(dtSec,aspect<1);
-    if(walkCam||driver?.cockpit){
-      const lens=this.interior;
+    if(flight||walkCam||driver?.cockpit){
+      const lens=flight?this.flightLens:this.interior;
       lens.aspect=aspect;
-      if(walkCam){
+      if(flight){
+        // MapLibre clips against a ground plane at the balloon's altitude.
+        // Match its framing but keep the actual terrain inside the far plane.
+        const range=this.cameraRange(zoom),tilt=pitch*Math.PI/180;
+        const bearing=this.map.getBearing()*Math.PI/180,reach=range*Math.sin(tilt);
+        lens.fov=this.map.getVerticalFieldOfView();
+        lens.position.set(flight.x-reach*Math.sin(bearing),range*Math.cos(tilt),-flight.y+reach*Math.cos(bearing));
+        lens.lookAt(this.eyeTarget.set(flight.x,0,-flight.y));
+      }else if(walkCam){
         const {x,y,height,dx,dy,pitch,fov}=walkCam;
         lens.fov=fov;
         lens.position.set(x,height,-y);
@@ -1433,7 +1507,7 @@ export class CityWorldLayer implements CustomLayerInterface {
       this.map.triggerRepaint();
     this.renderer.render(this.scene, this.camera);
     if(this.hints){
-      if(!this.driver&&!tour&&zoom>=16.25&&this.realm?.root.visible){
+      if(!this.driver&&!tour&&!flight&&zoom>=16.25&&this.realm?.root.visible){
         const canvas=this.map.getCanvas();
         this.hints.draw(this.lastProjMatrix,this.worldContentGroup.matrixWorld,canvas.clientWidth,canvas.clientHeight,
           zoom,pitch,store.locale==='en',(x,y)=>this.terrain.sampleElevationAtLocal(x,y,true),
