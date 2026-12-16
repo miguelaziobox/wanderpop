@@ -409,3 +409,13 @@ Enter the city idle. Added fullscreen, independent horn touches, draggable sport
 - Commands — npm.cmd run typecheck, npm.cmd test, npm.cmd run build
 - Outcome — 194 tests, types and build passed. Browser verified idle entry, fullscreen and both sports. Simulated horn plus pedal.
 - Next — Check Android system bars and multitouch on hardware.
+
+<!-- task phase50-production -->
+### 2026-12-16 · all · done · Release the mobile controls update
+
+Pushed 18be75d to GitHub main and verified the linked Vercel production deployment.
+
+- Files — Release commit 18be75d and the project closeout documents
+- Commands — npm.cmd run typecheck, npm.cmd test, npm.cmd run build, git push origin main, node output/verify-vercel50.mjs https://wanderpop-lemon.vercel.app/
+- Outcome — 194 tests passed. 654 production HTTP checks passed. Served assets match the local build.
+- Next — Verify Android system bars and multitouch on a physical device.

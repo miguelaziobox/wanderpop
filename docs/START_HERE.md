@@ -6,7 +6,7 @@ Read this and the wanderpop-city skill first. Open only the files for the task. 
 
 - Windows PowerShell, npm.cmd, Vite 6 + React 19 + TypeScript + Zustand. MapLibre and Three.js share WebGL. Portuguese and English. Local preview defaults to port 4187 when explicitly started.
 - Alcobaça is the reference city. Óbidos is bundled with less coverage. Phase 40 has 2,244 source buildings (two bridge returns excluded), 43 places, 13 local stories, 41 views, 85 traffic circuits, a ten-stamp WanderPop Passport and interactive time and clouds. Toolbar includes A pé / Walk and Conduzir / Drive.
-- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 194 local tests. Release aeba93c passed 654 production HTTP checks.
+- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 194 local tests. Release 18be75d passed 654 production HTTP checks.
 - Local metres east/north/up, GeoJSON longitude then latitude. Keep per-city coordinates and identifiers isolated. Pipeline rebuilds replace chunks. Check paths and protect hand edits before generating.
 
 ## Find the relevant code
@@ -33,11 +33,11 @@ Read this and the wanderpop-city skill first. Open only the files for the task. 
 Bare filenames are under src/world. Quick checks are npm.cmd run typecheck, npm.cmd test and npm.cmd run build. Close out with the skill before finishing.
 
 ## Latest checkpoint
-<!-- task phase49-mobile -->
-2026-12-16 · all · done · Manual walk start and mobile controls
+<!-- task phase50-production -->
+2026-12-16 · all · done · Release the mobile controls update
 
-Enter the city idle. Added fullscreen, independent horn touches, draggable sports balls and racket or shot controls.
+Pushed 18be75d to GitHub main and verified the linked Vercel production deployment.
 
-**Checks** 194 tests, types and build passed. Browser verified idle entry, fullscreen and both sports. Simulated horn plus pedal.
+**Checks** 194 tests passed. 654 production HTTP checks passed. Served assets match the local build.
 
-**Next** Check Android system bars and multitouch on hardware.
+**Next** Verify Android system bars and multitouch on a physical device.

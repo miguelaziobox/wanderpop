@@ -822,3 +822,14 @@ Enter the city idle. Added fullscreen, independent horn touches, draggable sport
 **Next** Check Android system bars and multitouch on hardware.
 
 **Files** src/app/App.tsx, src/camera/CameraCoordinator.ts, src/components/{MapControls,Drive,Sports,FullscreenButton}.tsx, sports.css, src/styles.css, src/locales, tests/unit/phase38.test.ts
+
+<!-- task phase50-production -->
+### 2026-12-16 · all · done · Release the mobile controls update
+
+Pushed 18be75d to GitHub main and verified the linked Vercel production deployment.
+
+**Checks** 194 tests passed. 654 production HTTP checks passed. Served assets match the local build.
+
+**Next** Verify Android system bars and multitouch on a physical device.
+
+**Files** Release commit 18be75d and the project closeout documents

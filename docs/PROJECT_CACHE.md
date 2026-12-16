@@ -24,8 +24,8 @@ Browser app "WanderPop — Alcobaça": MapLibre GL map + Three.js (CustomLayer, 
 
 ## Phase 43 Vercel production
 
-- Production runs at [wanderpop-lemon.vercel.app](https://wanderpop-lemon.vercel.app). The Vercel project tracks the GitHub `main` branch. The driving release at `aeba93c` was verified on the production domain.
-- The release built locally and passed 193 tests. The public domain passed 654 HTTP checks. City data, compiled assets, a house model, terrain data and story audio matched the local build.
+- Production runs at [wanderpop-lemon.vercel.app](https://wanderpop-lemon.vercel.app). The Vercel project tracks the GitHub `main` branch. The mobile controls release at `18be75d` was verified on the production domain.
+- The release built locally and passed 194 tests. The public domain passed 654 HTTP checks. City data, compiled assets, a house model, terrain data and story audio matched the local build.
 
 ## Phase 41 GitHub and Vercel preparation
 
@@ -295,3 +295,6 @@ Old-dataset backup (Phase 10): `C:\Users\b550xe\AppData\Local\Temp\claude\s\3928
 
 <!-- task phase49-mobile -->
 - 2026-12-16 · all · done · Manual walk start and mobile controls — Enter the city idle. Added fullscreen, independent horn touches, draggable sports balls and racket or shot controls. — 194 tests, types and build passed. Browser verified idle entry, fullscreen and both sports. Simulated horn plus pedal.
+
+<!-- task phase50-production -->
+- 2026-12-16 · all · done · Release the mobile controls update — Pushed 18be75d to GitHub main and verified the linked Vercel production deployment. — 194 tests passed. 654 production HTTP checks passed. Served assets match the local build.
