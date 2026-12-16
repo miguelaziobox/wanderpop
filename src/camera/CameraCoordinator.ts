@@ -53,7 +53,8 @@ export class CameraCoordinator {
     const entry = this.manifest.cityEntryCamera;
 
     store.setJourneyState('REGIONAL_APPROACH');
-    store.setCameraFollowsTraveler(true);
+    store.setCameraFollowsTraveler(false);
+    store.resetWalkToIdle();
 
     if (reduced) {
       this.map.jumpTo({
@@ -62,7 +63,7 @@ export class CameraCoordinator {
         pitch: this.manifest.cityId==='alcobaca'?55:entry.pitch,
         bearing: entry.bearing,
       });
-      store.startWalk('approach');
+      store.setJourneyState('CITY_WALK');
       return;
     }
 
@@ -91,7 +92,7 @@ export class CameraCoordinator {
         cur.journeyState === 'REGIONAL_APPROACH' ||
         cur.journeyState === 'CITY_TRANSITION'
       ) {
-        cur.startWalk('approach');
+        cur.setJourneyState('CITY_WALK');
         this.map.triggerRepaint();
       }
     });

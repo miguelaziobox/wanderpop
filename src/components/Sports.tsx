@@ -1,5 +1,5 @@
 import {PadInputs} from './padInputs';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef,useState,type PointerEvent} from 'react';
 import {Match,type Sport,type Difficulty} from './match';
 import {court,paintMatch} from './matchArt';
 import './sports.css';
@@ -22,6 +22,35 @@ export default function Sports({sport,en,muted,exit}:{sport:Sport;en:boolean;mut
   const stop=useRef(exit);stop.current=exit;
   const frozen=useRef(false);frozen.current=paused;
   const pressed=useRef(0);
+  const direction=useRef({id:-1,x:0,y:0});
+  const handle=useRef<HTMLSpanElement>(null);
+  function releaseStick(){
+    direction.current={id:-1,x:0,y:0};
+    if(handle.current)handle.current.style.transform='';
+  }
+  function moveStick(e:PointerEvent<HTMLDivElement>){
+    const stick=direction.current;
+    if(stick.id!==e.pointerId)return;
+    const rect=e.currentTarget.getBoundingClientRect();
+    const x=e.clientX-rect.left-rect.width/2;
+    const y=e.clientY-rect.top-rect.height/2;
+    const distance=Math.hypot(x,y);
+    const radius=rect.width*.29;
+    const scale=Math.min(1,Math.max(0,(distance-4)/(radius-4)))/(distance||1);
+    stick.x=x*scale;
+    stick.y=y*scale;
+    if(handle.current)handle.current.style.transform='translate('+stick.x*radius+'px,'+stick.y*radius+'px)';
+  }
+  function endStick(e:PointerEvent<HTMLDivElement>){
+    if(direction.current.id===e.pointerId)releaseStick();
+  }
+  useEffect(()=>{
+    if(paused||hud.end||!level){
+      releaseStick();
+      held.current.clear();
+      pressed.current=0;
+    }
+  },[paused,hud.end,level]);
   const audio=useRef<AudioContext|null>(null);
   function hit(){
     if(!muted&&typeof AudioContext!=='undefined'){
@@ -74,7 +103,12 @@ export default function Sports({sport,en,muted,exit}:{sport:Sport;en:boolean;mut
         const hitDown=keys.has('hit')||now<pressed.current;
         if(!hitDown)waitForRelease=false;
         if(game.pause>0&&hitDown)waitForRelease=true;
-        game.advance((now-last)*.001,{x:+keys.has('right')-+keys.has('left'),y:+keys.has('down')-+keys.has('up'),hit:hitDown&&!waitForRelease});
+        const stick=direction.current;
+        game.advance((now-last)*.001,{
+          x:stick.id===-1?+keys.has('right')-+keys.has('left'):stick.x,
+          y:stick.id===-1?+keys.has('down')-+keys.has('up'):stick.y,
+          hit:hitDown&&!waitForRelease
+        });
         ctx.drawImage(background,0,0);paintMatch(ctx,game);
         const [us,cpu]=game.scores,point=game.pause>0?game.last:-1;
         const id=[us,cpu,point,game.serve].join('/');
@@ -91,8 +125,6 @@ export default function Sports({sport,en,muted,exit}:{sport:Sport;en:boolean;mut
     };
   },[round,tennis,sport,muted,level]);
   const selectLevel=()=>{pause(false);choose(undefined);score({us:0,cpu:0,serve:true,end:false,point:-1})};
-  const pad=(action:string,label:string,text:string)=><button key={action} aria-label={label} data-pad={action}
-    {...held.current.pad(action,action==='hit'?hit:undefined)}>{text}</button>;
   const action=tennis?(hud.serve?tr('Servir','Serve'):tr('Bater','Hit')):tr('Rematar','Shoot');
   return <dialog ref={dialog} className="wp-sport" aria-label={title} onCancel={e=>{e.preventDefault();exit()}}>
     <header><button onClick={exit}>× {tr('Sair','Exit')}</button>
@@ -119,12 +151,26 @@ export default function Sports({sport,en,muted,exit}:{sport:Sport;en:boolean;mut
         {hud.end&&<button onClick={()=>{pause(false);replay(round+1)}}>{tr('Jogar outra vez','Play again')}</button>}
       </div>}
     </div>
-    <footer inert={!level||paused||hud.end}><div className="sport-arrows">
-      {pad('left',tr('Esquerda','Left'),'←')}{pad('up',tr('Frente','Up'),'↑')}{pad('right',tr('Direita','Right'),'→')}{pad('down',tr('Recuar','Down'),'↓')}
-    </div>
+    <footer inert={!level||paused||hud.end}>
+      <div className="sport-stick" role="group" aria-label={tr('Arrasta para mover','Drag to move')}
+        onContextMenu={e=>e.preventDefault()}
+        onPointerDown={e=>{
+          if(direction.current.id!==-1)return;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          direction.current.id=e.pointerId;
+          moveStick(e);
+        }}
+        onPointerMove={moveStick} onLostPointerCapture={endStick} onPointerCancel={endStick} onPointerUp={endStick}>
+        <span ref={handle} className={tennis?'tennis-ball':'football-ball'} aria-hidden="true"/>
+      </div>
       <div><b>{tennis?tr('Primeiro a 5 pontos','First to 5 points'):tr('Primeiro a 3 golos','First to 3 goals')}</b>
-        <span>{tennis?tr('Mantém o botão premido para devolver a bola.','Hold to return the ball.'):level==='easy'?tr('Aproxima-te e remata. A pontaria é automática.','Get close and shoot. Aiming is automatic.'):tr('Aproxima-te da bola e aponta com as setas.','Run to the ball and aim with the arrows.')}</span>
+        <span>{tennis?tr('Arrasta a bola para te moveres. Mantém a raquete premida para devolver.','Drag the ball to move. Hold the racket to return.'):level==='easy'?tr('Arrasta a bola para correr. Remata com pontaria automática.','Drag the ball to run. Shoot with auto aim.'):tr('Arrasta a bola para correr e apontar.','Drag the ball to run and aim.')}</span>
         <small>WASD / ↑↓←→  ·  {tr('Espaço','Space')}  ·  P</small>
-      </div>{pad('hit',action,action)}</footer>
+      </div>
+      <button data-pad="hit" aria-label={action} {...held.current.pad('hit',hit)}>
+        {tennis?<span className="sport-racket" aria-hidden="true"/>:<span className="football-ball" aria-hidden="true"/>}
+        {action}
+      </button>
+    </footer>
   </dialog>
 }

@@ -105,3 +105,24 @@ it('keeps held keys and simultaneous touches independent while sliding or cancel
   expect(keys.has('right')).toBe(true);
   keys.clear();expect(keys.has('right')).toBe(false);
 });
+
+it('sounds the horn on each second-finger press while keeping any pedal held',()=>{
+  const keys=new PadInputs<string>();
+  const finger=(pointerId:number)=>({
+    pointerId,currentTarget:{dataset:{},setPointerCapture(){}}
+  } as unknown as React.PointerEvent<HTMLButtonElement>);
+  for(const action of ['gas','brake','reverse']){
+    const pedal=keys.pad(action);
+    let sounds=0;
+    const horn=keys.pad('horn',()=>sounds++);
+    pedal.onPointerDown(finger(1));
+    horn.onPointerDown(finger(2));
+    expect(sounds).toBe(1);
+    horn.onPointerUp(finger(2));
+    horn.onPointerDown(finger(3));
+    horn.onPointerCancel(finger(3));
+    expect(sounds).toBe(2);
+    expect(keys.has(action)).toBe(true);
+    pedal.onPointerUp(finger(1));
+  }
+});

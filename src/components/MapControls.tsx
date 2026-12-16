@@ -90,7 +90,7 @@ export const MapControls: React.FC<MapControlsProps> = ({
                 ? '❚❚ ' + t.pauseWalk
                 : routeStatus === 'COMPLETED'
                   ? '↺ ' + t.replayWalk
-                  : '▶ ' + t.playWalk}
+                  : '▶ ' + (routeStatus === 'IDLE' ? t.startWalk : t.playWalk)}
             </button>
 
             <button

@@ -1,3 +1,4 @@
+import {FullscreenButton} from '@/components/FullscreenButton';
 import explorerIcon from '@/character/explorer.svg?raw';
 import {mapDensity} from './display';
 import type {Sport} from '@/components/match';
@@ -576,7 +577,7 @@ export const App: React.FC = () => {
             const st=useWanderPopStore.getState();
             if(cityId!=='alcobaca')return;
             if(map.getZoom()>=16.25 && st.journeyState==='REGIONAL_EXPLORE'){
-              st.pauseWalk('map');
+              if(st.routeStatus==='WALKING')st.pauseWalk('map');
               st.setCameraFollowsTraveler(false);
               st.setJourneyState('CITY_WALK');
             }else if(map.getZoom()<13.4 && st.journeyState==='CITY_WALK'){
@@ -881,7 +882,7 @@ export const App: React.FC = () => {
     st.closeLandmarkPanel();
     st.setCameraFollowsTraveler(false);
     if(zoom<14)st.resetWalkToIdle();
-    else st.pauseWalk('view');
+    else if(st.routeStatus!=='IDLE')st.pauseWalk('view');
     st.setJourneyState(zoom<14?'REGIONAL_EXPLORE':'CITY_WALK');
     const duration=st.prefersReducedMotion?0:Math.abs(map.getZoom()-zoom)>4?3450:2100;
     const center:[number,number]=[lon,lat];
@@ -1015,6 +1016,7 @@ export const App: React.FC = () => {
         </div>
 
         <div className="wp-top-actions">
+          <FullscreenButton en={locale==='en'}/>
           {manifest&&cityId==='alcobaca'&&!webglFailed&&<Passport book={book} en={locale==='en'} go={k=>{
             const world=worldRef.current;
             if(!world)return;

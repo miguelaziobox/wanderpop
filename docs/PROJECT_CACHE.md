@@ -292,3 +292,6 @@ Old-dataset backup (Phase 10): `C:\Users\b550xe\AppData\Local\Temp\claude\s\3928
 
 <!-- task phase48-production -->
 - 2026-12-16 · all · done · Publish driving update to production — Pushed aeba93c to GitHub main. The linked Vercel deployment serves the new driving build at wanderpop-lemon.vercel.app. — 193 tests and 654 production HTTP checks passed. Served assets match the local build.
+
+<!-- task phase49-mobile -->
+- 2026-12-16 · all · done · Manual walk start and mobile controls — Enter the city idle. Added fullscreen, independent horn touches, draggable sports balls and racket or shot controls. — 194 tests, types and build passed. Browser verified idle entry, fullscreen and both sports. Simulated horn plus pedal.

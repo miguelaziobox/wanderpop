@@ -6,7 +6,7 @@ Read this and the wanderpop-city skill first. Open only the files for the task. 
 
 - Windows PowerShell, npm.cmd, Vite 6 + React 19 + TypeScript + Zustand. MapLibre and Three.js share WebGL. Portuguese and English. Local preview defaults to port 4187 when explicitly started.
 - Alcobaça is the reference city. Óbidos is bundled with less coverage. Phase 40 has 2,244 source buildings (two bridge returns excluded), 43 places, 13 local stories, 41 views, 85 traffic circuits, a ten-stamp WanderPop Passport and interactive time and clouds. Toolbar includes A pé / Walk and Conduzir / Drive.
-- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 193 local tests. Release aeba93c passed 654 production HTTP checks.
+- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 194 local tests. Release aeba93c passed 654 production HTTP checks.
 - Local metres east/north/up, GeoJSON longitude then latitude. Keep per-city coordinates and identifiers isolated. Pipeline rebuilds replace chunks. Check paths and protect hand edits before generating.
 
 ## Find the relevant code
@@ -27,17 +27,17 @@ Read this and the wanderpop-city skill first. Open only the files for the task. 
 | Viajante | src/character/{Explorer.ts, Traveler.ts, explorer.svg}, src/materials/MaterialPalette.ts, tests/unit/explorer.test.ts |
 | People, vehicles, routing | StreetLife.ts, WalkSpace.ts, Traffic.ts, src/character/RouteFollower.ts |
 | Parks and sports | Parks.ts, Castle.ts, tools/geo/alcobaca_parks.py, src/components/Sports.tsx, match.ts, matchArt.ts, tests/unit/phase37.test.ts |
-| Touch and rendering | src/app/display.ts, src/components/padInputs.ts, src/styles.css, tests/unit/phase38.test.ts |
+| Touch and rendering | src/app/display.ts, src/components/{FullscreenButton.tsx,padInputs.ts}, src/styles.css, tests/unit/phase38.test.ts |
 | Regression | tests/unit, search feature name or phase number |
 
 Bare filenames are under src/world. Quick checks are npm.cmd run typecheck, npm.cmd test and npm.cmd run build. Close out with the skill before finishing.
 
 ## Latest checkpoint
-<!-- task phase48-production -->
-2026-12-16 · all · done · Publish driving update to production
+<!-- task phase49-mobile -->
+2026-12-16 · all · done · Manual walk start and mobile controls
 
-Pushed aeba93c to GitHub main. The linked Vercel deployment serves the new driving build at wanderpop-lemon.vercel.app.
+Enter the city idle. Added fullscreen, independent horn touches, draggable sports balls and racket or shot controls.
 
-**Checks** 193 tests and 654 production HTTP checks passed. Served assets match the local build.
+**Checks** 194 tests, types and build passed. Browser verified idle entry, fullscreen and both sports. Simulated horn plus pedal.
 
-**Next** Continue real-device driving checks when available.
+**Next** Check Android system bars and multitouch on hardware.

@@ -3,6 +3,7 @@ export interface LocaleStrings {
   tagline: string;
   exploreCity: (cityName: string) => string;
   returnRegional: string;
+  startWalk: string;
   playWalk: string;
   pauseWalk: string;
   replayWalk: string;
@@ -43,6 +44,7 @@ export const ptPT: LocaleStrings = {
   tagline: 'Explore uma cidade em papel e madeira que se desdobra à sua volta.',
   exploreCity: (cityName) => `Explorar ${cityName}`,
   returnRegional: 'Mapa regional',
+  startWalk: 'Iniciar passeio',
   playWalk: 'Continuar passeio',
   pauseWalk: 'Pausar passeio',
   replayWalk: 'Repetir passeio',

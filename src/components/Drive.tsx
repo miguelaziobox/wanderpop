@@ -10,7 +10,7 @@ const bindings:Record<string,keyof Controls>={
   KeyD:'right',ArrowRight:'right',Space:'brake'
 };
 export function Drive({world,d,en,exit}:{world:CityWorldLayer;d:Driver;en:boolean;exit:()=>void}){
-  const inputs=useRef(new PadInputs<keyof Controls>());
+  const inputs=useRef(new PadInputs<keyof Controls|'horn'>());
   const street=()=>d.roadName||(d.nearbyStreet?(en?'Near · ':'Perto de · ')+d.nearbyStreet:en?'Unnamed road':'Via sem nome');
   const [dash,setDash]=useState({speed:0,metres:0,name:street(),hit:''});
   const [inside,setInside]=useState(d.cockpit);
@@ -119,7 +119,9 @@ export function Drive({world,d,en,exit}:{world:CityWorldLayer;d:Driver;en:boolea
           <path d="M0 -105V-83" stroke="#ffe5ab" strokeWidth="10"/>
         </g>
       </svg>
-      <button className="drive-horn" onClick={horn} aria-label={en?'Honk':'Buzinar'} title={en?'Honk (H)':'Buzinar (H)'}>
+      <button className="drive-horn"
+        {...inputs.current.pad('horn',horn)}
+        onClick={e=>{if(e.detail===0)horn()}} aria-label={en?'Honk':'Buzinar'} title={en?'Honk (H)':'Buzinar (H)'}>
         <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M5 18Q13 17 20 9L24 25Q15 21 5 23Z" fill="#efb65c"/>
           <circle cx="6" cy="21" r="4" fill="currentColor"/><path d="M24 7l2-4m0 9 4-2m-2 7h3"/>

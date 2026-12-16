@@ -5,6 +5,7 @@ export const en: LocaleStrings = {
   tagline: 'Wander through a real city that unfolds in paper and wood around you.',
   exploreCity: (cityName) => `Explore ${cityName}`,
   returnRegional: 'Regional map',
+  startWalk: 'Start walk',
   playWalk: 'Resume walk',
   pauseWalk: 'Pause walk',
   replayWalk: 'Replay walk',

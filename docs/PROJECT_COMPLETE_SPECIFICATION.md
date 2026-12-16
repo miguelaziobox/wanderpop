@@ -811,3 +811,14 @@ Pushed aeba93c to GitHub main. The linked Vercel deployment serves the new drivi
 **Next** Continue real-device driving checks when available.
 
 **Files** Release commit aeba93c and project closeout documents
+
+<!-- task phase49-mobile -->
+### 2026-12-16 · all · done · Manual walk start and mobile controls
+
+Enter the city idle. Added fullscreen, independent horn touches, draggable sports balls and racket or shot controls.
+
+**Checks** 194 tests, types and build passed. Browser verified idle entry, fullscreen and both sports. Simulated horn plus pedal.
+
+**Next** Check Android system bars and multitouch on hardware.
+
+**Files** src/app/App.tsx, src/camera/CameraCoordinator.ts, src/components/{MapControls,Drive,Sports,FullscreenButton}.tsx, sports.css, src/styles.css, src/locales, tests/unit/phase38.test.ts
