@@ -32,6 +32,75 @@ const lane={pts:[[-20,0],[60,0],[60,2.1],[-20,2.1],[-20,0]] as [number,number][]
 const gas={gas:true,brake:false,left:false,right:false,reverse:false};
 const parked={x:0,y:0,dx:1,dy:0,id:-2,v:0,car:true};
 
+it('meters approaching streets, keeps all cars visible and releases them after the player passes',()=>{
+ const routes=[4,11,18,25].map(x=>({...lane,
+   pts:lane.pts.map(([u,v]):[number,number]=>[x-v,u])}));
+ const traffic=new Traffic(routes);
+ const player={...parked,v:10};
+ traffic.driver=player;
+ const cars=[...traffic.agents];
+ for(let i=0;i<80;i++){
+   const before=cars.map(a=>a.y);
+   traffic.advance(.05);
+   expect(traffic.agents).toHaveLength(4);
+   expect(cars.filter(a=>a.y>-12).length).toBeLessThanOrEqual(2);
+   cars.forEach((car,j)=>{
+     expect(traffic.agents[j]===car).toBe(true);
+     expect(Math.abs(car.y-before[j])).toBeLessThan(.26);
+     expect(overlap(player,car)).toBe(false);
+   });
+ }
+ expect(cars.filter(a=>a.y>-12)).toHaveLength(2);
+ for(let i=0;i<160;i++){
+   player.x+=.5;
+   traffic.advance(.05);
+   for(const a of cars)expect(overlap(player,a)).toBe(false);
+ }
+ expect(cars.every(a=>a.y>0)).toBe(true);
+});
+
+it('moves excess cars out of an already crowded approach without teleporting',()=>{
+ const routes=[4,11,18,25].map(x=>({...lane,seed:13/lane.length,
+   pts:lane.pts.map(([u,v]):[number,number]=>[x-v,u])}));
+ const traffic=new Traffic(routes);
+ traffic.driver={...parked,v:10};
+ for(const car of traffic.agents)car.v=0;
+ for(let i=0;i<80;i++){
+   const before=traffic.agents.map(a=>a.y);
+   traffic.advance(.05);
+   traffic.agents.forEach((car,j)=>expect(Math.abs(car.y-before[j])).toBeLessThan(.26));
+ }
+ expect(traffic.agents).toHaveLength(4);
+ expect(traffic.agents.filter(a=>a.y>-12).length).toBeLessThanOrEqual(2);
+});
+
+it('holds crossing traffic for a predicted left turn and lets it proceed when the child straightens',()=>{
+ const traffic=new Traffic([{...lane,pts:lane.pts.map(([x,y]):[number,number]=>[x,y+8]),seed:12/lane.length}]);
+ const player={...parked,v:6,steer:.25};
+ traffic.driver=player;
+ const car=traffic.agents[0];
+ for(let i=0;i<80;i++)traffic.advance(.05);
+ expect(car.x).toBeLessThan(6);
+ expect(car.v).toBeLessThan(.2);
+ player.steer=0;
+ for(let i=0;i<60;i++)traffic.advance(.05);
+ expect(car.x).toBeGreaterThan(10);
+});
+
+it('backs a stopped queue away when the child needs reverse gear',()=>{
+ const traffic=new Traffic([14,8].map(d=>({...lane,seed:d/lane.length})));
+ traffic.driver={...parked,reversing:true};
+ for(const a of traffic.agents)a.v=0;
+ for(let i=0;i<100;i++){
+   traffic.advance(.05);
+   const [first,second]=traffic.agents;
+   expect(overlap(first,second)).toBe(false);
+   expect(overlap(first,traffic.driver)).toBe(false);
+ }
+ expect(traffic.agents[0].x).toBeLessThan(-9);
+ expect(traffic.agents[1].x).toBeLessThan(-14);
+});
+
 it('follows a slower car in lane, brakes early and resumes',()=>{
  const t=new Traffic([{...lane,seed:32/lane.length,speed:2}]);
  const d=new Driver(()=>0,new WalkSpace(),t,[]);

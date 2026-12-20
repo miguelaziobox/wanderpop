@@ -1,5 +1,6 @@
 import {places,groups,type Place} from '@/world/Places';
-import { useState, useRef, useEffect } from 'react';
+import {useState,type ReactNode} from 'react';
+import {TravelBag,Choice,Token} from './TravelBag';
 
 export const views = [
   ['Portugal','Portugal',-8.12,39.58,6.1,0,0],
@@ -59,19 +60,14 @@ export function Village(){
 }
 
 type Props={onPlace:(p:Place)=>void;onDrive:()=>void;onFly:()=>void;onWalk:()=>void;clouds:number;onClouds:(n:number)=>void;street:boolean;onStreet:()=>void;en:boolean; city:boolean; hour:number; onHour:(n:number)=>void; ambient:boolean; onAmbient:()=>void; onView:(v:View)=>void; onOrbit:()=>void};
-export function Views({onPlace,onDrive,onFly,onWalk,onSound,street,onStreet,clouds,onClouds,en,city,hour,onHour,ambient,onAmbient,onView,onOrbit}:Props&{onSound:(on:boolean)=>void}){
+type Extras={
+  sound:boolean;onSound:(on:boolean)=>void;onPassport?:()=>void;count:number;onAbout:()=>void;
+  onLanguage:()=>void;alcobaca:boolean;journey:(close:(fn:()=>void)=>()=>void)=>ReactNode;
+};
+export function Views(props:Props&Extras){
+  const {onPlace,onDrive,onFly,onWalk,onSound,sound,street,onStreet,clouds,onClouds,en,city,hour,onHour,ambient,onAmbient,onView,onOrbit}=props;
   const [directory,browse]=useState(false);
-  const [open,toggle]=useState(false);
-  const [sound,setSound]=useState(true);
-  const el=useRef<HTMLDivElement>(null);
-  useEffect(()=>{
-    if(!open)return;
-    const dismiss=(e:PointerEvent)=>{if(!el.current?.contains(e.target as Node))toggle(false)};
-    const escape=(e:KeyboardEvent)=>{if(e.key==='Escape'){toggle(false);el.current?.querySelector('button')?.focus()}};
-    document.addEventListener('pointerdown',dismiss);
-    document.addEventListener('keydown',escape);
-    return ()=>{document.removeEventListener('pointerdown',dismiss);document.removeEventListener('keydown',escape)};
-  },[open]);
+  const t=(pt:string,english:string)=>en?english:pt;
   const evening=hour>=19.75;
   const motion=ambient?(en?'Freeze street life':'Parar movimento nas ruas'):(en?'Animate street life':'Animar as ruas');
   const level=street?(en?'Return overhead':'Vista aérea'):(en?'Street level':'Ao nível da rua');
@@ -80,60 +76,63 @@ export function Views({onPlace,onDrive,onFly,onWalk,onSound,street,onStreet,clou
   const display=String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.round(hour%1*60)).padStart(2,'0');
   const light=evening?(en?'Daylight':'Dia'):(en?'Dusk':'Anoitecer');
   const orbit=en?'Orbit camera':'Rodar câmara';
-  return <div ref={el} className="wp-views">
-    <button aria-expanded={open} onClick={()=>toggle(!open)} data-testid="views">
-      <svg viewBox="0 0 24 24"><path d="M3 5L9 3L15 5L21 3V19L15 21L9 19L3 21ZM9 3V19M15 5V21"/></svg>
-      {en?'Views':'Vistas'}<svg viewBox="0 0 24 24"><path d={open?'M7 15l5-5 5 5':'M7 10l5 5 5-5'}/></svg>
-    </button>
-    {city&&<button data-testid="sound" aria-label={sound?(en?'Mute sounds':'Silenciar'):(en?'Enable sounds':'Ativar som')} aria-pressed={sound}
-      onClick={()=>{onSound(!sound);setSound(!sound)}}>
-      <svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path d={sound?'M15 8Q19 12 15 16M18 5Q25 12 18 19':'M16 9L22 15M16 15L22 9'}/></svg>
-    </button>}
-    {open&&<div className="wp-view-list">
+  return <TravelBag en={en}>{({page,go,choose})=>{
+    if(page==='main')return <>
+      {props.alcobaca&&city&&<>
+        <Choice test="walk" icon="walk" label={t('A pé','Walk')} hint={t('Passeio a pé','Free walk')} run={choose(onWalk)}/>
+        <Choice test="drive" icon="drive" label={t('Conduzir','Drive')} run={choose(onDrive)}/>
+        <Choice test="fly" icon="fly" label={t('Voar','Fly')} hint={t('Voar de balão','Fly in a balloon')} run={choose(onFly)}/>
+      </>}
+      {props.alcobaca&&<Choice test="views" icon="map" label={t('Vistas','Views')} run={()=>go('views')}/>}
+      {props.onPassport&&<Choice test="passport" icon="passport" label={t('Passaporte','Passport')}
+        count={props.count+'/10'} run={choose(props.onPassport)}/>}
+      <Choice test="more" icon="settings" label={t('Mais','More')} run={()=>go('more')}/>
+    </>;
+    if(page==='views')return <div className="wp-view-list">
       <nav className="wp-place-switch">
-        <button aria-pressed={!directory} onClick={()=>browse(false)}>{en?'Views':'Vistas'}</button>
-        <button data-testid="places" aria-pressed={directory} onClick={()=>browse(true)}>{en?'Places':'Locais'}</button>
+        <button aria-pressed={!directory} onClick={()=>browse(false)}>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          {en?'Views':'Vistas'}
+        </button>
+        <button data-testid="places" aria-pressed={directory} onClick={()=>browse(true)}>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9A8 8 0 0 1 20 9Q20 14 12 22Z"/><circle cx="12" cy="9" r="3"/></svg>
+          {en?'Places':'Locais'}
+        </button>
       </nav>
       {directory?groups.map((titles,g)=><section className="wp-place-group" key={g}>
         <small>{titles[en?1:0]}</small>
-        {places.filter(p=>p.group===g).map(p=><button key={p.key} data-testid={'place-'+p.key} onClick={()=>{toggle(false);onPlace(p)}}>{p.name}</button>)}
-      </section>):views.map((view,i)=><button key={view[0]} data-testid={'view-'+i} onClick={()=>{toggle(false);onView(view)}}>
+        {places.filter(p=>p.group===g).map(p=><button key={p.key} data-testid={'place-'+p.key} onClick={choose(()=>onPlace(p))}>{p.name}</button>)}
+      </section>):views.map((view,i)=><button key={view[0]} data-testid={'view-'+i} onClick={choose(()=>onView(view))}>
         <small>{String(i+1).padStart(2,'0')}</small>{view[en?1:0]}
       </button>)}
-    </div>}
-    {city&&<>
-      <button title={light} aria-label={light} onClick={()=>onHour(evening?14:21)} data-testid="light">
-        <svg viewBox="0 0 24 24">{evening?<><circle cx="12" cy="12" r="4"/><path d="M12 2V5M12 19V22M2 12H5M19 12H22M5 5L7 7M17 17L19 19M19 5L17 7M5 19L7 17"/></>:<path d="M20 15A9 9 0 0 1 9 3A9 9 0 1 0 20 15ZM17 3V9M14 6H20"/>}</svg>
-      </button>
-      <button title={orbit} aria-label={orbit} onClick={onOrbit} data-testid="orbit">
-        <svg viewBox="0 0 24 24"><path d="M7 10C-2 12 1 19 12 19S25 12 17 10M5 7L8 10L6 13M10 6H15V14H10Z"/></svg>
-      </button>
-      <button title={motion} aria-label={motion} onClick={onAmbient} aria-pressed={ambient} data-testid="ambient">
-        <svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M3 11H7L11 7L15 12H20M12 9L10 15L5 21M10 15L16 17L17 22"/></svg>
-      </button>
-      <button data-testid="walk" title={en?'Free walk':'Passeio a pé'} aria-label={en?'Free walk':'Passeio a pé'} onClick={()=>{toggle(false);onWalk()}}>
-        <svg viewBox="0 0 24 24"><path d="M5 5Q8 1 10 5Q11 8 9 13L5 12Q3 8 5 5ZM5 15L9 16Q8 21 5 18ZM15 8Q18 4 20 9Q21 12 19 15L15 16Q13 11 15 8ZM15 19L19 18Q20 22 17 22Z"/></svg><span className="drive-label">{en?'Walk':'A pé'}</span>
-      </button>
-      <button data-testid="drive" title={en?'Drive':'Conduzir'} aria-label={en?'Drive':'Conduzir'} onClick={onDrive}>
-        <svg viewBox="0 0 24 24"><path d="M3 17V11L6 5H18L21 11V17H3ZM4 10H20M5 17V20H7V17M17 17V20H19V17M6 14H8M16 14H18"/></svg><span className="drive-label">{en?'Drive':'Conduzir'}</span>
-      </button>
-      <button data-testid="fly" title={en?'Fly in a balloon':'Voar de balão'} aria-label={en?'Fly in a balloon':'Voar de balão'} onClick={()=>{toggle(false);onFly()}}>
-        <svg viewBox="0 0 24 24"><path d="M9 17C7 14 4 12 4 8a8 7 0 0 1 16 0c0 4-3 6-5 9ZM11 17C6 8 10 1 12 1s6 7 1 16M10 19v3h4v-3"/></svg><span className="drive-label">{en?'Fly':'Voar'}</span>
-      </button>
-      <button title={level} aria-label={level} onClick={onStreet} data-testid="street">
-        <svg viewBox="0 0 24 24"><path d={street?'M4 13L12 5L20 13M12 5V20':'M2 19L10 6H14L22 19ZM12 10V12M12 15V18'}/></svg>
-      </button>
+    </div>;
+    if(page==='route')return props.journey(choose);
+    if(page==='weather')return <div className="kit-weather">
       <label title={cover} className="wp-sun wp-clouds">
-        <svg viewBox="0 0 24 24"><path d="M6 18a4 4 0 0 1 0-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9Z"/></svg>
+        <strong>{cover}</strong>
         <input type="range" min="0" max="100" aria-label={cover} aria-valuetext={clouds+'%'} value={clouds}
           data-testid="clouds" onChange={e=>onClouds(Number(e.target.value))}/>
         <output>{clouds}%</output>
       </label>
-      <label className="wp-sun" title={time}>
+      <label className="wp-sun" title={time}><strong>{time}</strong>
         <input type="range" min="6" max="22" step=".25" aria-label={time} aria-valuetext={display} value={hour}
           data-testid="hour" onChange={e=>onHour(Number(e.target.value))}/>
         <output>{display}</output>
       </label>
-    </>}
-  </div>
+
+      <button onClick={()=>onHour(evening?14:21)} data-testid="light"><Token icon="weather"/>{light}</button>
+    </div>;
+    return <div className="kit-options">
+      {city&&<button data-testid="route" onClick={()=>go('route')}><Token icon="route"/>{t('Passeio','Tour')}</button>}
+      {city&&props.alcobaca&&<>
+        <button data-testid="weather" onClick={()=>go('weather')}><Token icon="weather"/>{t('Tempo','Weather')}</button>
+        <button data-testid="sound" aria-pressed={sound} onClick={()=>onSound(!sound)}><Token icon="sound"/>{sound?t('Silenciar','Mute'):t('Ativar som','Sound on')}</button>
+        <button data-testid="ambient" aria-pressed={ambient} onClick={onAmbient}><Token icon="walk"/>{motion}</button>
+        <button data-testid="orbit" onClick={choose(onOrbit)}><Token icon="camera"/>{orbit}</button>
+        <button data-testid="street" onClick={choose(onStreet)}><Village/>{level}</button>
+      </>}
+      <button onClick={props.onLanguage} data-testid="language"><b>{t('EN','PT')}</b>{t('English','Português')}</button>
+      <button onClick={choose(props.onAbout)} data-testid="about"><span className="wp-info">i</span>{t('Sobre e cidades','About & cities')}</button>
+    </div>
+  }}</TravelBag>
 }

@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import './cameraAxes.css';
+import {Token} from './TravelBag';
 
 const directions = [
   ['up', 0, 4, 'Inclinar para o horizonte', 'Tilt toward horizon'],
@@ -8,7 +9,8 @@ const directions = [
   ['left', -6, 0, 'Rodar à esquerda', 'Rotate left'],
 ] as const;
 
-export function CameraAxes({en, adjust}: {
+export function CameraAxes({en, adjust, zoomIn,zoomOut}: {
+  zoomIn?:()=>void;zoomOut?:()=>void;
   en: boolean;
   adjust: (bearing: number, pitch: number) => void;
 }) {
@@ -28,17 +30,28 @@ export function CameraAxes({en, adjust}: {
     };
   }, []);
 
+  const host=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    if(!open)return;
+    const dismiss=(e:PointerEvent)=>{if(!host.current?.contains(e.target as Node)){stop();setOpen(false)}};
+    const escape=(e:KeyboardEvent)=>{if(e.key==='Escape'){stop();setOpen(false);e.stopPropagation()}};
+    document.addEventListener('pointerdown',dismiss,true);
+    window.addEventListener('keydown',escape,true);
+    return ()=>{
+      document.removeEventListener('pointerdown',dismiss,true);
+      window.removeEventListener('keydown',escape,true);
+    }
+  },[open]);
   const label = en ? 'Rotate and tilt camera' : 'Rodar e inclinar a vista';
-  return <div className="camera-axes" onContextMenu={e => e.preventDefault()}>
+  return <div ref={host} className="camera-axes" onContextMenu={e => e.preventDefault()}>
     <button type="button" className="wp-zoom-btn" data-testid="camera-axes"
       aria-label={label} title={label} aria-expanded={open}
       onClick={() => {stop(); setOpen(!open)}}>
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="2"/>
-        <path d="M12 9V2m-3 3 3-3 3 3M12 15v7m-3-3 3 3 3-3M9 12H2m3-3-3 3 3 3m10-3h7m-3-3 3 3-3 3"/>
-      </svg>
+      <Token icon={zoomIn?'compass':'camera'}/>
     </button>
     {open && <div className="camera-pad" role="group" aria-label={label}>
+      {zoomIn&&<button type="button" className="kit-in" data-testid="zoom-in-btn" onClick={zoomIn} aria-label={en?'Zoom in':'Aproximar'}>+</button>}
+      {zoomOut&&<button type="button" className="kit-out" data-testid="zoom-out-btn" onClick={zoomOut} aria-label={en?'Zoom out':'Afastar'}>−</button>}
       {directions.map(([id, turn, tilt, pt, english], index) =>
         <button type="button" key={id} data-axis={id} aria-label={en ? english : pt}
           title={en ? english : pt}

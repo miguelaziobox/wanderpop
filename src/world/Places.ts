@@ -51,7 +51,7 @@ export const places=[
   site(4,'modelo','Continente Modelo',88,1095,'O grande edifício comercial a norte distingue-se pelo letreiro vermelho e azul.','The large store to the north stands out for its red and blue signs.',[980225944],170),
   site(4,'aldi','ALDI',723,-384,'A fachada cinzenta e as portas de vidro abrem para o parque de estacionamento.','A grey façade and glazed doors face the car park.',[1096667576],-130),
   site(4,'spar','SPAR',343,328,'Esta loja de bairro ocupa o rés do chão de um edifício com varandas.','This neighbourhood shop sits beneath a row of apartment balconies.',[863755859],160),
-  site(4,'auchan','My Auchan · O Forno',249,284,'Neste quarteirão convivem lojas, restauração e habitação. Procura a entrada do centro comercial.','Shops, restaurants and homes share this block. Find the shopping centre entrance.',[278570748],160),
+  site(4,'auchan','Centro Comercial Gafa',249,284,'Procura a faixa escura por cima das montras e conta as varandas brancas e pretas. O My Auchan e O Forno ficam neste quarteirão.','Look for the dark band above the shops and count the black and white balconies. My Auchan and O Forno are on this block.',[278570748],160),
   site(4,'despensa','Despensa',-24,78,'Uma mercearia no centro da cidade, a poucos passos do mosteiro.','A town-centre grocery a short walk from the monastery.',[1120540617],95)
 ];
 // Detached school buildings share the parent campus description.

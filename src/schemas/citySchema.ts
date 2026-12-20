@@ -50,8 +50,8 @@ export const BuildingRecordSchema = z.object({
   heightSource: FeatureConfidenceSchema,
   /** Base of the solid above local ground (building:part min_height); 0 for whole buildings. */
   minHeightM: z.number().nonnegative().default(0),
-  /** osm (primary) → overture (gap-fill) → lidar (measured from DGT LiDAR where both lack it) */
-  footprintSource: z.enum(['osm', 'overture', 'lidar']).default('osm'),
+  /** Manual outlines are local interpretations of street and elevation references. */
+  footprintSource: z.enum(['osm', 'overture', 'lidar', 'manual']).default('osm'),
   osmType: z.enum(['way', 'relation', 'overture', 'lidar']).optional(),
   partOf: z.string().nullable().optional(),
   areaM2: z.number().nonnegative().optional(),
@@ -126,6 +126,7 @@ export const WalkEdgeSchema = z.object({
   to: z.string(),
   lengthM: z.number().nonnegative(),
   highway: z.string(),
+  lanes: z.number().int().positive().optional(),
   name: z.string().nullable().optional(),
   osmId: z.string().optional(),
 });

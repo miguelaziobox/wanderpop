@@ -1,8 +1,9 @@
+import {Token} from './TravelBag';
 import {DriveGestures} from './driveGestures';
 import {PadInputs} from './padInputs';
 import {useEffect,useRef,useState} from 'react';
 import type {CityWorldLayer} from '@/world/CityWorld';
-import type {Controls,Driver} from '@/world/Driver';
+import {streetLabel,type Controls,type Driver} from '@/world/Driver';
 import './drive.css';
 
 const bindings:Record<string,keyof Controls>={
@@ -11,7 +12,7 @@ const bindings:Record<string,keyof Controls>={
 };
 export function Drive({world,d,en,exit}:{world:CityWorldLayer;d:Driver;en:boolean;exit:()=>void}){
   const inputs=useRef(new PadInputs<keyof Controls|'horn'>());
-  const street=()=>d.roadName||(d.nearbyStreet?(en?'Near · ':'Perto de · ')+d.nearbyStreet:en?'Unnamed road':'Via sem nome');
+  const street=()=>streetLabel(d,en);
   const [dash,setDash]=useState({speed:0,metres:0,name:street(),hit:''});
   const [inside,setInside]=useState(d.cockpit);
   const [hint,showHint]=useState(true);
@@ -20,6 +21,8 @@ export function Drive({world,d,en,exit}:{world:CityWorldLayer;d:Driver;en:boolea
     return ()=>clearTimeout(timer);
   },[]);
   const wheel=useRef<SVGGElement>(null);
+  const cursor=useRef<{x:number;y:number} | undefined>(undefined);
+  const streetSign=useRef<HTMLOutputElement>(null);
   const gestures=useRef(new DriveGestures()).current;
   const horn=()=>world.surprises.cue('car');
   const clearInputs=()=>{inputs.current.clear();gestures.clear()};
@@ -53,6 +56,16 @@ export function Drive({world,d,en,exit}:{world:CityWorldLayer;d:Driver;en:boolea
       last=now;
       if(now-display>90){
         display=now;
+        const sign=streetSign.current,point=cursor.current;
+        if(sign&&point){
+          const name=world.drivingStreetAt(point.x,point.y);
+          sign.hidden=!name;
+          if(name){
+            sign.textContent=name;
+            sign.style.left=Math.max(6,Math.min(point.x-sign.offsetWidth/2,innerWidth-sign.offsetWidth-6))+'px';
+            sign.style.top=(point.y<55?point.y+22:point.y-46)+'px';
+          }
+        }
         setDash({speed:Math.round(d.v*3.6),metres:Math.floor(d.distance),name:street(),hit:d.contact});
       }
       frame=requestAnimationFrame(animate);
@@ -66,17 +79,34 @@ export function Drive({world,d,en,exit}:{world:CityWorldLayer;d:Driver;en:boolea
       window.removeEventListener('blur',clear);document.removeEventListener('visibilitychange',clear);
     };
   },[world,d]);
-  const pad=(action:keyof Controls,label:string,icon:string)=><button aria-label={label} data-action={action}
-    {...inputs.current.pad(action)}>{icon}</button>;
+  const pad=(action:keyof Controls,label:string,text:string)=><button aria-label={label} data-action={action}
+    {...inputs.current.pad(action)}>
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      {action==='brake'?<path fill="currentColor" d="M7 2H17L22 7V17L17 22H7L2 17V7Z"/>:
+        <path d="M12 21V3M4 11L12 3L20 11" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>}
+    </svg>
+    {text}
+  </button>;
   const notices:Record<string,string>=en?{traffic:'Traffic ahead',edge:'Road edge',wall:'Obstacle',person:'Pedestrian'}:
     {traffic:'Trânsito',edge:'Limite da estrada',wall:'Obstáculo',person:'Peão'};
   return <section className="wp-drive"
     onPointerDown={e=>{if(!inside)gestures.startView(e)}}
-    onPointerMove={e=>{gestures.moveWheel(e);if(!inside)gestures.moveView(e,d)}}
+    onPointerMove={e=>{
+      gestures.moveWheel(e);
+      if(!inside)gestures.moveView(e,d);
+      if(e.pointerType==='mouse'&&!e.buttons&&e.target===e.currentTarget){
+        cursor.current={x:e.clientX,y:e.clientY};
+      }else{
+        cursor.current=undefined;
+        if(streetSign.current)streetSign.current.hidden=true;
+      }
+    }}
+    onPointerLeave={()=>{cursor.current=undefined;if(streetSign.current)streetSign.current.hidden=true}}
     onPointerUp={e=>gestures.release(e.pointerId)}
     onPointerCancel={e=>gestures.release(e.pointerId)}
     onLostPointerCapture={e=>gestures.release(e.pointerId)}
     onWheel={e=>{if(!inside)d.adjustView(0,Math.exp(Math.sign(e.deltaY)*.08))}} onContextMenu={e=>e.preventDefault()} aria-label={en?'Driving':'Condução'}>
+    <output hidden ref={streetSign} className="drive-street-sign"/>
     {inside&&<div className="cockpit" aria-hidden="true">
       <svg viewBox="0 0 1000 220" preserveAspectRatio="none">
         <path d="M0 56Q500 -30 1000 56V220H0Z" fill={d.choice.color}/>
@@ -88,7 +118,10 @@ export function Drive({world,d,en,exit}:{world:CityWorldLayer;d:Driver;en:boolea
     <div className="drive-top">
       <button onClick={exit} data-testid="park">✕ {en?'Exit':'Sair'}</button>
       <strong>{dash.name||'Alcobaça'}</strong>
-      <button onClick={switchCamera} data-testid="camera" title="C" aria-pressed={inside}>{inside?(en?'Chase':'Exterior'):(en?'Cockpit':'Interior')}</button>
+      <button onClick={switchCamera} data-testid="camera" title="C" aria-label={inside?(en?'Chase':'Exterior'):(en?'Cockpit':'Interior')} aria-pressed={inside}>
+        <Token icon="camera"/>
+        {inside?(en?'Chase':'Exterior'):(en?'Cockpit':'Interior')}
+      </button>
       <button onClick={reset} title="R">↶ {en?'Turn around':'Inverter'}</button>
     </div>
     <div className="drive-meter" data-testid="speed"><b>{dash.speed<0?'R ':''}{Math.abs(dash.speed)}</b> km/h <span>{dash.metres} m</span></div>
@@ -122,10 +155,7 @@ export function Drive({world,d,en,exit}:{world:CityWorldLayer;d:Driver;en:boolea
       <button className="drive-horn"
         {...inputs.current.pad('horn',horn)}
         onClick={e=>{if(e.detail===0)horn()}} aria-label={en?'Honk':'Buzinar'} title={en?'Honk (H)':'Buzinar (H)'}>
-        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M5 18Q13 17 20 9L24 25Q15 21 5 23Z" fill="#efb65c"/>
-          <circle cx="6" cy="21" r="4" fill="currentColor"/><path d="M24 7l2-4m0 9 4-2m-2 7h3"/>
-        </svg>
+        <Token icon="sound"/>
       </button>
       </div>
       <div className="pedals">

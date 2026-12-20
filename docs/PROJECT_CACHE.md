@@ -1,7 +1,7 @@
 # WanderPop project archive
 
 Read [START_HERE.md](START_HERE.md) first. For a short extract run `node tools/project-context.mjs find "phase 40"` from the project root. This archive preserves past decisions and checks. Use the latest checkpoint and the referenced code to confirm current behaviour.
-> **Maintenance rule:** after every task/update/creation, update this file (sections 3–9 as needed + append a line to §8 History) and the full specification. Last updated: 2026-12-16.
+> **Maintenance rule:** after every task/update/creation, update this file (sections 3–9 as needed + append a line to §8 History) and the full specification. Last updated: 2026-12-20.
 
 ## 1. What it is
 Browser app "WanderPop — Alcobaça": MapLibre GL map + Three.js (CustomLayer, shared WebGL context) 3D miniature of Alcobaça, Portugal, built from real data. Stack: Vite 6, React 19, TypeScript strict, zustand 5 (`useShallow` from `zustand/react/shallow`), MapLibre 5, Three 0.174, zod, vitest. Languages pt-PT / en (`src/locales`). The Git remote is [miguelaziobox/wanderpop](https://github.com/miguelaziobox/wanderpop).
@@ -322,3 +322,75 @@ Old-dataset backup (Phase 10): `C:\Users\b550xe\AppData\Local\Temp\claude\s\3928
 
 <!-- task phase58-tablet-production -->
 - 2026-12-16 · all · done · Release tablet camera controls — Pushed 0d2f8cb to GitHub main and verified the linked Vercel deployment. — 208 tests and 656 production HTTP checks passed. Served assets match the local build.
+
+<!-- task phase59-child-driving -->
+- 2026-12-17 · alcobaca · done · Child-friendly driving and street signs — Clear moving cars within 32 m while driving. Show named roads on hover in map and car views. Added pedal, camera, walking and menu icons. — 209 tests and build passed. Chrome checked named streets, driving and mobile icons.
+
+<!-- task phase60-yielding-traffic -->
+- 2026-12-17 · alcobaca · done · Coordinate traffic around the driver — Replaced car removal with steering and reverse prediction. Two nearby cars take priority. Others slow or back up along their lane when clear. — 212 tests and build passed. Chrome counted 332 traffic cars before, during and after driving.
+
+<!-- task phase61-street-labels -->
+- 2026-12-17 · alcobaca · done · Label every road — Map and dashboard use mapped names or local WP codes with nearby names. Vehicle pavement takes priority over paths. — 213 tests and build passed. Chrome checked named and unnamed roads at different zoom levels and in driving mode.
+
+<!-- task phase62-camoes -->
+- 2026-12-17 · alcobaca · done · Correct Rua Luís de Camões — Assigned Rua Luís de Camões to way/119965897 using the reported street and postal location. Unnamed roads show only their WP code. — 214 tests and build passed. Chrome checked Camões and Vieira Natividade separately and the driving label.
+
+<!-- task phase63-abbey -->
+- 2026-12-17 · alcobaca · done · Monastery interior — Ten stylised 3D rooms, guided walks, 30 finds, PT/EN stories and separate stamps. — 217 tests and build passed. Chrome checked progress, guide, re-entry and full EN kitchen.
+
+<!-- task phase64-abbey-plan -->
+- 2026-12-18 · alcobaca · done · Rebuild abbey from references — Remodelled ten interiors, mapped reciprocal passages and routed visits via the cloister. — 218 tests and build passed. Chrome checked rooms, walking, guide and 30 finds.
+
+<!-- task phase65-abbey-card -->
+- 2026-12-18 · alcobaca · done · Cardboard interiors — Shared exterior fibres, curved ribs, layered piers, window light, contact shadows and detailed furnishings. — 220 tests and build passed. Chrome checked ten rooms, 30 finds and emulated touch.
+
+<!-- task phase66-abbey-entry -->
+- 2026-12-18 · alcobaca · done · Abbey entrances — 78 m model nave, central pews only, solid dorm landing and animated arrivals. — 223 tests and build passed. Chrome checked stairs, door transitions and 30 finds.
+
+<!-- task phase67-ui-concepts -->
+- 2026-12-20 · alcobaca · done · Four UI concepts — Reference images only. Travel bar, fan, paper tabs and backpack. App unchanged. — Reviewed tablet and phone mockups. 223 tests last passed in phase 66.
+
+<!-- task phase68-travel-bag -->
+- 2026-12-20 · alcobaca · done · Traveller backpack UI — Animated fan, paper and wood controls, compact compass and contextual monastery menu. — 227 tests and build passed. Chrome checked PT/EN, touch, reduced motion and vehicles.
+
+<!-- task phase69-brand-concepts -->
+- 2026-12-20 · alcobaca · done · Brand previews — Four boards. Monastery plaque, luggage tag, tile and pop-up book. — Reviewed tablet and phone concepts.
+
+<!-- task phase70-book-logo -->
+- 2026-12-20 · alcobaca · done · Pop-up book logo — City ribbon on desktop and tablet. Compact artwork on phones. — 228 tests and build passed. Chrome checked both cities and six screen sizes.
+
+<!-- task phase71-market-district -->
+- 2026-12-20 · alcobaca · done · Camões, Brilhante and Gafa — Eight villas, split market frontage, Gafa and blue neighbour. Shared collision plan. — 231 tests passed, build OK, five Chrome views.
+
+<!-- task phase72-nave-concepts -->
+- 2026-12-20 · alcobaca · done · Abbey nave concepts — Four concept images. Ivory paper, birch, kraft and pop-up. — Visually checked four views.
+
+<!-- task phase73-kraft-abbey -->
+- 2026-12-20 · alcobaca · done · Abbey concept gallery — Selected kraft nave 03 and nine new room images. No app changes. — Ten 1536 × 1024 PNGs and gallery packaged.
+
+<!-- task phase74-kraft-rooms -->
+- 2026-12-20 · alcobaca · done · Kraft rooms — Ten rooms in layered kraft and birch. Furniture unfolds on entry. — 234 tests, build, 10 rooms, touch guide and gallery passed.
+
+<!-- task phase75-church-map -->
+- 2026-12-20 · alcobaca · done · Abbey map and church — One church, nine chapels, distinct tombs, St Bernard and map jumps. — 235 tests, build, 10 jumps, walking and guide passed.
+
+<!-- task phase76-map-hints -->
+- 2026-12-20 · alcobaca · done · Map hints — Pinned full screen and added grouped, tappable arrows for city activities. — 238 tests and build passed. Chrome desktop and emulated touch checked.
+
+<!-- task phase77-detail -->
+- 2026-12-20 · alcobaca · done · Hints and clarity — No tree or folding house arrows. Gentle contrast and sharpening. — 239 tests, build, Chrome and touch emulation passed.
+
+<!-- task phase78-colour -->
+- 2026-12-20 · alcobaca · done · Colour and hints — No horn arrows. Cool shadows, warm highlights, soft vignette. — 239 tests, build and Chrome touch checks passed.
+
+<!-- task phase79-focus -->
+- 2026-12-20 · alcobaca · done · Depth of field — Dim macro blur with the same masks. Focus stays bright. — 239 tests, build, Chrome and touch emulation passed.
+
+<!-- task phase80-pedro-quarter -->
+- 2026-12-20 · alcobaca · done · D. Pedro I block — Two wings, shops, passage, parking and trees by the school. — 240 tests, build and six Chrome views passed.
+
+<!-- task phase81-ic9 -->
+- 2026-12-20 · alcobaca · done · EN 8 to IC9 — Two slips and 790 m of access to the east edge, cars only. — 241 tests, build and four Chrome views passed.
+
+<!-- task phase82-open-preview -->
+- 2026-12-20 · alcobaca · done · Open local preview — Opened WanderPop in the Codex browser. — Verified title and interactive map controls.

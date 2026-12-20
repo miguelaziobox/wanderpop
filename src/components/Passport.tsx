@@ -1,6 +1,9 @@
-import {useCallback,useEffect,useRef,useState} from 'react';
+import {MapTools} from './FullscreenButton';
+import {useImperativeHandle,useCallback,useEffect,useRef,useState} from 'react';
 import {keys,names,restore,storageKey,type Stamp} from './passportData';
 import './passport.css';
+import {Collection} from '@/abbey/Collection';
+import {readProgress} from '@/abbey/layout';
 
 export function usePassport(sound:(index:number)=>void){
   const [progress,setProgress]=useState(()=>{
@@ -56,8 +59,10 @@ function Seal({id,earned}:{id:Stamp;earned:boolean}){
   </svg>
 }
 
-export function Passport({book,en,go}:{book:ReturnType<typeof usePassport>;en:boolean;go:(k:Stamp)=>void}){
+export function Passport({book,en,go,opener}:{opener:React.Ref<()=>void>;book:ReturnType<typeof usePassport>;en:boolean;go:(k:Stamp)=>void}){
   const dialog=useRef<HTMLDialogElement>(null);
+  const [opened,setOpened]=useState(false);
+  const [abbey,setAbbey]=useState(false);
   const {collected,latest,temporary,streets}=book;
   const [selected,select]=useState<Stamp>('monastery');
   const count=collected.length,complete=count===keys.length;
@@ -65,18 +70,17 @@ export function Passport({book,en,go}:{book:ReturnType<typeof usePassport>;en:bo
   const title=en?'Passport':'Passaporte';
   const name=(k:Stamp)=>names[k][en?1:0];
   const open=()=>{
+    setAbbey(false);
     select(latest??keys.find(k=>!collected.includes(k))??'monastery');
     dialog.current?.showModal();
+    setOpened(true);
   };
+  useImperativeHandle(opener,()=>open);
   return <>
-    <button className="wp-chip-btn wp-book-btn" onClick={open} aria-label={title+' '+count+'/'+keys.length} title={title} aria-haspopup="dialog">
-      <svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="2" y="1.5" width="16" height="19" rx="2"/><circle cx="10" cy="9" r="4.5"/><path d="M6 16.5H14M5.5 9H15M10 4.5Q6 9 10 13.5Q14 9 10 4.5"/></svg>
-      <span>{title}</span><b>{count}/{keys.length}</b>
-    </button>
     <div role="status" className="wp-stamped">{latest&&<button key={latest} onClick={open}>
       <Seal id={latest} earned/><span>{printed===keys.length?(en?'Passport complete!':'Passaporte completo!'):(en?'New stamp':'Novo carimbo')} · {printed}/{keys.length}<strong>{name(latest)}</strong></span>
     </button>}</div>
-    <dialog className="wp-book" ref={dialog} aria-labelledby="book-title" onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
+    <dialog className="wp-book" ref={dialog} aria-labelledby="book-title" onClose={()=>setOpened(false)} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
       <div className="wp-spread">
         <div className="wp-fold" aria-hidden="true"><span>WanderPop</span>✦<b>PORTUGAL</b></div>
         <button className="wp-book-close" aria-label={en?'Close':'Fechar'} onClick={()=>dialog.current?.close()}>×</button>
@@ -96,6 +100,8 @@ export function Passport({book,en,go}:{book:ReturnType<typeof usePassport>;en:bo
           <p>{temporary?(en?'Saved for this session only.':'Apenas nesta sessão.'):(en?'Saved in this browser.':'Guardado neste navegador.')}</p>
         </section>
         <section className="wp-page">
+          <button className="abbey-tab" onClick={()=>setAbbey(!abbey)}>{abbey?(en?'← City':'← Cidade'):(en?'Monastery →':'Mosteiro →')}</button>
+          {abbey?<Collection data={readProgress()} en={en}/>:<>
           <h3>{en?'My discoveries':'As minhas descobertas'}</h3>
           <p>{complete?(en?'All ten stamps are yours. Choose a favourite to revisit.':'Já tens os dez carimbos. Escolhe uma descoberta para repetir.'):en?'Choose a stamp for a clue. Earn it on the map.':'Escolhe um carimbo para ver a pista. Ganha-o no mapa.'}</p>
           <div className="wp-seals">{keys.map(k=>{
@@ -110,8 +116,10 @@ export function Passport({book,en,go}:{book:ReturnType<typeof usePassport>;en:bo
               {selected==='streets'&&<small className="wp-street-count">{streets.length}/10 · {streets[streets.length-1]??(en?'Start exploring':'Começa a explorar')}</small>}</span>
             <button onClick={()=>{dialog.current?.close();go(selected)}}>{selected==='founding'?(en?'Open charter':'Abrir carta'):selected==='photo'?(en?'Create':'Criar'):selected==='night'?(en?'Dusk':'Anoitecer'):selected==='streets'?(en?'Next street':'Outra rua'):(en?'Go there':'Ir até lá')} →</button>
           </div>
+          </>}
         </section>
       </div>
+      {opened&&<MapTools en={en}/>}
     </dialog>
   </>
 }

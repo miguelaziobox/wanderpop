@@ -1,0 +1,76 @@
+/* A pair of cut-paper tabs, independent of the backpack. */
+.wp-shell .wp-map-tools{
+  position:fixed;top:max(14px,env(safe-area-inset-top));right:var(--kit-side);z-index:96;
+  display:flex;gap:8px;align-items:center;pointer-events:auto;
+}
+.wp-shell .wp-map-tools>button:is(.wp-fullscreen,.wp-show-hints){
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  min-width:46px;height:46px;padding:0;border:1px solid #ac723f;border-top-color:#fff1cf;
+  border-radius:15px;cursor:pointer;touch-action:manipulation;box-shadow:var(--cut);
+  background:var(--card);color:var(--kit-ink);font:800 15px var(--wp-font-sans);
+}
+.wp-shell .wp-map-tools>button.wp-show-hints{padding:0 12px 0 7px}
+.wp-shell .wp-map-tools>button[aria-pressed=true]{
+  background:var(--fibres),linear-gradient(#287766,#10483f);color:#fff3d4;border-color:#0f443c;
+}
+.wp-shell .wp-map-tools>button:active{transform:translateY(3px);box-shadow:0 1px #88552e}
+.wp-shell:has(dialog[open])>.wp-map-tools{display:none}
+.wp-shell :is(.drive-top,.walk-top,.wp-flight>header,.abbey-visit>header){padding-right:58px}
+.wp-shell :is(.wp-story,.wp-sport)>header{padding-right:66px}
+@media(max-width:800px){
+  .wp-shell .wp-flight .flight-meter{position:static;transform:none}
+  .wp-shell .wp-flight>header{gap:4px}
+  .wp-shell .wp-modal-backdrop{padding-top:74px}
+  .wp-shell .wp-modal-paper{max-height:calc(100dvh - 100px)}
+}
+@media(max-width:900px){
+  .wp-shell .wp-book{top:60px;max-height:calc(100dvh - 80px)}
+  .wp-shell .abbey-scrim article header{padding-right:46px}
+}
+@media(max-width:600px),(max-height:520px){
+  .wp-shell .wp-map-tools{top:max(10px,env(safe-area-inset-top));gap:6px}
+  .wp-shell .wp-map-tools>button:is(.wp-fullscreen,.wp-show-hints){min-width:44px;height:44px;padding:0;border-radius:14px}
+  .wp-show-hints span{display:none}
+}
+@media(max-width:355px){
+  .wp-shell .flight-meter span{min-width:55px;padding:0 2px}
+  .wp-shell .wp-flight .flight-meter{padding-inline:0}
+  .wp-shell .wp-walk .walk-options button{min-width:48px;padding-inline:3px}
+  .wp-shell .abbey-visit>header strong{font-size:14px;padding-inline:4px}
+}
+
+/* Each point stays still under the finger while only its paper arrow bobs. */
+.show-pistas .wp-target.wp-arrow{opacity:1;pointer-events:auto}
+.show-pistas .wp-target.wp-arrow:before{
+  position:absolute;inset:1px 3px 3px;pointer-events:none;border:0;border-radius:0;box-shadow:none;
+  background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 38'%3E%3Cpath d='M12 4Q12 3 14 3H22Q24 3 24 5V17H32L18 35 4 17H12Z' fill='%23ffcb51' stroke='%23fffae5' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M18 3H24V17H32L18 35Z' fill='%23ed8229'/%3E%3Cpath d='M12 4Q12 3 14 3H22Q24 3 24 5V17H32L18 35 4 17H12Z' fill='none' stroke='%2319423a' stroke-width='2.3' stroke-linejoin='round'/%3E%3C/svg%3E");
+  filter:drop-shadow(0 2px 2px #40230d88);animation:hint-float 1.65s ease-in-out infinite;
+}
+.show-pistas .wp-target .wp-find{pointer-events:none;top:17px;left:-1px;scale:.7}
+.show-pistas .wp-target.wp-arrow:after{
+  inset:auto 14px 0;height:4px;background:#32170961;border:0;box-shadow:0 0 0 1px #fff6;
+}
+.show-pistas .wp-target[data-count]:after{
+  content:attr(data-count);inset:-4px -3px auto auto;min-width:20px;height:20px;
+  padding:0 2px;box-shadow:0 1px 3px #38180780;border:1px solid #fff4d5;
+  color:#fff9dd;background:#124e44;font:800 12px/20px var(--wp-font-sans)
+}
+.show-pistas .wp-target.wp-arrow span{display:none;max-width:min(222px,85vw);white-space:normal;text-wrap:balance}
+.show-pistas .wp-target.wp-arrow:is(:hover,:focus-visible,.near):not([aria-expanded=true]){z-index:4}
+.show-pistas .wp-target.wp-arrow:is(:hover,:focus-visible,.near):not([aria-expanded=true]) span{display:block;width:max-content}
+.wp-hints .wp-hint-choices:not([hidden]){
+  position:absolute;z-index:8;pointer-events:auto;touch-action:pan-y;overflow-y:auto;
+  width:min(216px,calc(100% - 12px));max-height:min(260px,calc(100% - 85px));
+  display:grid;gap:5px;padding:7px;background:var(--birch);box-shadow:var(--edge);
+  border:1px solid #a56a39;border-radius:16px;
+}
+.wp-hint-choices button{
+  cursor:pointer;min-height:44px;border:1px solid #cb955a;border-radius:10px;padding:6px;
+  font:700 14px/1.2 var(--wp-font-sans);background:var(--card);color:var(--kit-ink)
+}
+.wp-hint-choices button:is(:hover,:focus-visible){background:#18594d;color:#fff4d6}
+@media(hover:hover){
+  .show-pistas .wp-target.wp-arrow:is(:hover,:focus-visible):before{animation:none;scale:1.13}
+}
+@keyframes hint-float{0%,100%{transform:translateY(-7px);opacity:.74}55%{transform:translateY(1px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.show-pistas .wp-target.wp-arrow:before{animation:none}}

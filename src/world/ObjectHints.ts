@@ -4,9 +4,11 @@ import type {BuildingRecord} from '@/schemas/citySchema';
 import type {Ground} from './PublicRealm';
 
 import {placeForBuilding,places,placeByKey,type Place} from './Places';
-type Kind=Surprise|'house'|'place';
+type Kind=Surprise|'house'|'place'|'balloon';
+type Discovery='apple'|'love';
 type Target={key:string;kind:Kind;x:number;y:number;z:number;car?:{x:number;y:number}};
-type Button={el:HTMLButtonElement;target:Target;u:number;v:number};
+type Hint=Target|{kind:'discovery';key:Discovery;x:number;y:number;z:number};
+type Button={el:HTMLButtonElement;target:Hint;u:number;v:number;others:Hint[]};
 // All faces of a merged building carry the same record index.
 export function buildingAtHit(hit:T.Intersection):BuildingRecord|undefined{
   const records=hit.object.userData.simpleRecords as BuildingRecord[]|undefined;
@@ -15,9 +17,17 @@ export function buildingAtHit(hit:T.Intersection):BuildingRecord|undefined{
   if(index)return records[Math.round(index.getX(hit.face.a))];
 }
 
-function caption(kind:Kind|'balloon',en:boolean){
+function caption(kind:Kind,en:boolean){
   if(kind==='balloon')return en?'Fly in a balloon':'Voar de balão';
   return kind==='place'?(en?'Place':'Local'):kind==='house'?(en?'Unfold house':'Desdobrar casa'):spots[kind][en?1:0];
+}
+function targetName(t:Hint,en:boolean){
+  if(t.kind==='discovery')return t.key==='apple'?(en?'Golden apple':'Maçã dourada'):'Pedro & Inês';
+  if(t.kind==='place')return placeByKey(t.key.slice(4))!.name;
+  if(t.kind==='bells')return en?'Visit the monastery':'Visitar o Mosteiro';
+  if(t.kind==='castle')return en?'Castle of Alcobaça':'Castelo de Alcobaça';
+  if(t.kind==='football')return en?'Play football':'Jogar futebol';
+  return caption(t.kind,en);
 }
 
 export function nearestHint<T extends {u:number;v:number}>(buttons:Iterable<T>,x:number,y:number){
@@ -43,6 +53,24 @@ export function fixedTargets(){
   return out;
 }
 
+// These places already have a live object at their entrance or on the pitch.
+// Both routes lead to the same stories, games and place cards.
+const represented=new Set(['abbey','castle','stadium','tennis','artur']);
+export function placeTargets():Target[]{
+  return places.filter(p=>!represented.has(p.key)).map(p=>({
+    kind:'place',key:'poi:'+p.key,x:p.x,y:p.y,z:p.key==='garden'?1.5:9
+  }));
+}
+
+// Everyday objects still respond to touch, hover and keyboard without an arrow.
+export function hasHintArrow(kind:Hint['kind']){
+  return kind!=='leaves'&&kind!=='house'&&kind!=='car';
+}
+
+export function hintCollision<T extends {u:number;v:number}>(points:T[],u:number,v:number,gap:number){
+  return points.find(p=>(p.u-u)**2+(p.v-v)**2<gap*gap);
+}
+
 // Project with the very same local transform as the 3D layer. Reuse DOM
 // buttons so moving cars retain keyboard focus and a tap never pans the map.
 export class ObjectHints {
@@ -57,6 +85,44 @@ export class ObjectHints {
   private root=document.createElement('div');
   private buttons=new Map<string,Button>();
   private fixed=fixedTargets();
+  private places=placeTargets();
+  private showing=false;
+  private choices=document.createElement('div');
+  private expanded?:Button;
+  private select(t:Hint){
+    if(t.kind==='discovery')this.discover?.(t.key);
+    else this.activate(t);
+  }
+  private closeChoices=()=>{
+    this.expanded?.el.setAttribute('aria-expanded','false');
+    this.expanded=undefined;
+    this.choices.hidden=true;
+    this.choices.replaceChildren();
+  };
+  private open(button:Button){
+    const wasOpen=this.expanded===button;
+    this.closeChoices();
+    if(!this.showing||!button.others.length){this.select(button.target);return}
+    if(wasOpen)return;
+    this.expanded=button;
+    button.el.setAttribute('aria-expanded','true');
+    for(const t of [button.target,...button.others]){
+      const name=targetName(t,this.en);
+      const el=document.createElement('button');
+      el.type='button';el.textContent=name;el.dataset.key=t.key;
+      el.onclick=e=>{e.stopPropagation();this.closeChoices();this.select(t)};
+      this.choices.append(el);
+    }
+    this.choices.hidden=false;
+    this.choices.style.left=Math.max(6,Math.min(button.u-100,this.container.clientWidth-this.choices.offsetWidth-6))+'px';
+    const h=this.choices.offsetHeight;
+    const top=button.v>h+90?button.v-h-26:button.v+24;
+    this.choices.style.top=Math.max(66,Math.min(top,this.container.clientHeight-h-10))+'px';
+    this.choices.querySelector('button')?.focus({preventScroll:true});
+  }
+  private dismiss=(e:PointerEvent)=>{
+    if(this.expanded&&!this.choices.contains(e.target as Node)&&!this.expanded.el.contains(e.target as Node))this.closeChoices();
+  };
   private trees:Target[]=[];
   private p=new T.Vector4();
   private matrix=new T.Matrix4();
@@ -85,11 +151,13 @@ export class ObjectHints {
     this.lastTrace=performance.now();
     this.hover.classList.toggle('near',!!kind);
     if(!kind)return;
-    this.hover.dataset.kind=typeof kind==='string'?kind:'place';
+    const street=typeof kind!=='string'&&'street' in kind;
+    this.hover.dataset.kind=typeof kind==='string'?kind:street?'street':'place';
     const label=typeof kind==='string'?caption(kind,this.en):kind.name;
     const span=this.hover.firstElementChild!;
     if(span.textContent!==label)span.textContent=label;
-    this.hover.style.setProperty('--shift',Math.max(82-x,Math.min(0,this.container.clientWidth-x-82))+'px');
+    const margin=street?span.clientWidth/2+6:82;
+    this.hover.style.setProperty('--shift',Math.max(margin-x,Math.min(0,this.container.clientWidth-x-margin))+'px');
     this.hover.classList.toggle('below',y<66);
   };
   private pointer?:{x:number;y:number};
@@ -133,16 +201,22 @@ export class ObjectHints {
   };
   private exit=(e:PointerEvent)=>{if(e.pointerType!=='touch')this.leave()};
   constructor(private container:HTMLElement,private activate:(target:Target)=>void,
-    private pick:(x:number,y:number)=>Kind|'balloon'|Place|undefined,
+    private pick:(x:number,y:number)=>Kind|Place|{street:true;name:string}|undefined,
     private discover?:(id:'apple'|'love')=>void){
     this.hover.className='wp-target wp-hover';
     this.hover.setAttribute('aria-hidden','true');
     this.hover.appendChild(document.createElement('span'));
-    this.root.append(this.hover,...this.finds.map(f=>f.el));
+    this.choices.className='wp-hint-choices';
+    this.choices.hidden=true;
+    this.choices.onkeydown=e=>{
+      if(e.key==='Escape'){this.expanded?.el.focus({preventScroll:true});this.closeChoices()}
+    };
+    this.root.append(this.hover,this.choices,...this.finds.map(f=>f.el));
     this.root.className='wp-hints';
     container.appendChild(this.root);
     container.addEventListener('pointermove',this.move);
     container.addEventListener('pointerdown',this.move);
+    container.addEventListener('pointerdown',this.dismiss);
     container.addEventListener('pointerleave',this.exit);
     container.addEventListener('pointercancel',this.leave);
   }
@@ -153,22 +227,31 @@ export class ObjectHints {
     this.leave();
     this.enabled=false;
     for(const f of this.finds)f.el.hidden=true;
-    if(this.buttons.size){this.root.replaceChildren(this.hover,...this.finds.map(f=>f.el));this.buttons.clear()}
+    if(this.expanded)this.closeChoices();
+    if(this.buttons.size){this.root.replaceChildren(this.hover,this.choices,...this.finds.map(f=>f.el));this.buttons.clear()}
   }
   dispose(){
     window.clearTimeout(this.timer);
     this.container.removeEventListener('pointermove',this.move);
     this.container.removeEventListener('pointerdown',this.move);
+    this.container.removeEventListener('pointerdown',this.dismiss);
     this.container.removeEventListener('pointerleave',this.exit);
     this.container.removeEventListener('pointercancel',this.leave);
     this.clear();this.root.remove();
   }
   draw(proj:T.Matrix4,world:T.Matrix4,w:number,h:number,zoom:number,pitch:number,en:boolean,
     ground:Ground,buildings:BuildingRecord[],local:(lon:number,lat:number)=>{x:number;y:number},
-    cars?:T.InstancedMesh,sources?:({id:number;x:number;y:number}|undefined)[]){
+    cars?:T.InstancedMesh,sources?:({id:number;x:number;y:number}|undefined)[],show=false,
+    balloon?:{x:number;y:number;z:number}){
+    if(this.showing!==show||this.en!==en){
+      this.closeChoices();
+      this.showing=show;
+      this.root.classList.toggle('show-pistas',show);
+    }
     this.enabled=true;this.en=en;this.trace();
     this.matrix.multiplyMatrices(proj,world);
     for(const {el,id,x,y} of this.finds){
+      if(show){if(!el.hidden)el.hidden=true;continue}
       const p=this.p.set(x,y,ground(x,y)+2,1).applyMatrix4(this.matrix);
       el.hidden=zoom<18||p.w<=0||Math.abs(p.x)>p.w||Math.abs(p.y)>p.w||p.w>h*3.2;
       if(el.hidden)continue;
@@ -176,39 +259,57 @@ export class ObjectHints {
       if(el.title!==label){el.title=label;el.setAttribute('aria-label',label)}
       el.style.transform='translate3d('+((1+p.x/p.w)*w/2-22)+'px,'+((1-p.y/p.w)*h/2-22)+'px,0)';
     }
-    const used=new Set<string>(),occupied:number[]=[];
-    const gap=zoom<18?60:42;
-    const add=(target:Target,absolute=false)=>{
+    const used=new Set<string>(),occupied:Button[]=[];
+    const add=(target:Hint,absolute=false)=>{
       const {x,y,z,key,kind}=target;
       const p=this.p.set(x,y,absolute?z:ground(x,y)+z,1).applyMatrix4(this.matrix);
       if(p.w<=0||Math.abs(p.z)>p.w||Math.abs(p.x)>p.w||Math.abs(p.y)>p.w)return;
       if(pitch>66&&p.w>h*3.2)return;
-      const u=Math.round((1+p.x/p.w)*w/2),v=Math.round((1-p.y/p.w)*h/2)-11;
-      if(u<13||u>w-13||v<14||v>h-25)return;
-      for(let j=0;j<occupied.length;j+=2)if((occupied[j]-u)**2+(occupied[j+1]-v)**2<gap*gap)return;
-      occupied.push(u,v);used.add(key);
+      // Keep the tap area on screen even when the object is at the very edge.
+      const px=Math.round((1+p.x/p.w)*w/2),py=Math.round((1-p.y/p.w)*h/2);
+      const arrow=show&&hasHintArrow(kind);
+      const u=arrow?Math.max(22,Math.min(w-22,px)):px;
+      const v=arrow?Math.max(29,Math.min(h-22,py-20)):py-11;
+      if(!arrow&&(u<13||u>w-13||v<14||v>h-25))return;
+      const gap=!show&&zoom<18?60:42;
+      const neighbour=hintCollision(occupied,u,v,gap);
+      if(neighbour){
+        // Nearby courts and fountains share an action, but each named stop is distinct.
+        const duplicate=(kind==='tennis'||kind==='water')&&
+          (neighbour.target.kind===kind||neighbour.others.some(t=>t.kind===kind));
+        if(arrow&&!duplicate)neighbour.others.push(target);
+        return;
+      }
+      used.add(key);
       let button=this.buttons.get(key);
       if(!button){
         const el=document.createElement('button');
         el.type='button';el.className='wp-target';el.dataset.kind=kind;
         el.appendChild(document.createElement('span'));
-        button={el,target,u,v};
-        el.onclick=e=>{e.stopPropagation();this.activate(button!.target)};
+        if(kind==='discovery'){
+          const icon=document.createElement('i');
+          icon.className='wp-find wp-find-'+key;
+          el.append(icon);
+        }
+        el.dataset.key=key;
+        if(hasHintArrow(kind))el.classList.add('wp-arrow');
+        button={el,target,u,v,others:[]};
+        el.onclick=e=>{e.stopPropagation();this.open(button!)};
         this.root.appendChild(el);this.buttons.set(key,button);
       }
-      button.target=target;button.u=u;button.v=v;
-      const label=kind==='place'?placeByKey(key.slice(4))!.name:caption(kind,en);
-      if(button.el.getAttribute('aria-label')!==label){
-        button.el.firstElementChild!.textContent=label;
-        button.el.setAttribute('aria-label',label);
-      }
-      button.el.style.setProperty('--shift',Math.max(82-u,Math.min(0,w-u-82))+'px');
+      if(this.expanded===button&&(Math.abs(u-button.u)>1||Math.abs(v-button.v)>1))this.closeChoices();
+      button.target=target;button.u=u;button.v=v;button.others.length=0;
+      occupied.push(button);
+      const margin=show?114:82;
+      button.el.style.setProperty('--shift',Math.max(margin-u,Math.min(0,w-u-margin))+'px');
       button.el.classList.toggle('below',v<66);
       button.el.style.transform='translate3d('+(u-21)+'px,'+(v-21)+'px,0)';
     };
-    for(const t of this.fixed)add(t);
-    if(zoom>=16.25)for(const p of places){
-      if(!['abbey','castle','stadium','tennis','artur'].includes(p.key))add({kind:'place',key:'poi:'+p.key,x:p.x,y:p.y,z:p.key==='garden'?1.5:9});
+    if(show||zoom>=16.25){
+      for(const t of this.fixed)add(t);
+      if(show&&balloon)add({kind:'balloon',key:'balloon',x:balloon.x,y:balloon.y,z:balloon.z+13.3},true);
+      for(const t of this.places)add(t);
+      if(show)for(const {x,y,id} of this.finds)add({x,y,key:id,kind:'discovery',z:2});
     }
     if(zoom>=17.8&&cars)for(let i=0;i<cars.count;i++){
       cars.getMatrixAt(i,this.instance);
@@ -221,6 +322,25 @@ export class ObjectHints {
       const {x,y}=local(...building.centroid);
       add({key:building.id,kind:'house',x,y,z:building.heightM+1});
     }
+    for(const b of occupied){
+      let label=show||b.target.kind==='place'||b.target.kind==='discovery'?targetName(b.target,en):caption(b.target.kind,en);
+      if(b.others.length){
+        const count=String(b.others.length+1);
+        if(b.el.dataset.count!==count)b.el.dataset.count=count;
+        if(!b.el.hasAttribute('aria-expanded'))b.el.setAttribute('aria-expanded','false');
+        label+=' · '+b.others.map(t=>targetName(t,en)).join(' · ');
+      }else if(b.el.dataset.count){
+        if(this.expanded===b)this.closeChoices();
+        delete b.el.dataset.count;b.el.removeAttribute('aria-expanded');
+      }
+      if(b.el.getAttribute('aria-label')!==label){
+        if(this.expanded===b)this.closeChoices();
+        b.el.firstElementChild!.textContent=b.others.length>2
+          ?(b.others.length+1)+(en?' activities':' atividades'):label;
+        b.el.setAttribute('aria-label',label);
+      }
+    }
+    if(this.expanded&&!used.has(this.expanded.target.key))this.closeChoices();
     for(const [key,b] of this.buttons)if(!used.has(key)){b.el.remove();this.buttons.delete(key)}
     this.refresh();
   }

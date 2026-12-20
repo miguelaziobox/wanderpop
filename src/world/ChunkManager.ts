@@ -1,4 +1,5 @@
 import {bridgeReturn,fitStreetLot} from './StreetLots';
+import {districtBuildings} from './MarketDistrict';
 import { CityOverview, ghostPaper } from './PaperFootprint';
 import type {StreetClearance} from './StreetClearance';
 import * as THREE from 'three';
@@ -499,7 +500,10 @@ export class ChunkManager {
       if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${entry.url}`);
       const json = await res.json();
       const parsed = ChunkDataSchema.parse(json);
-      if(parsed.cityId==='alcobaca')parsed.buildings=parsed.buildings.filter(b=>!bridgeReturn(b.id)).map(b=>fitStreetLot(b,this.projection));
+      if(parsed.cityId==='alcobaca'){
+        const lots=parsed.buildings.filter(b=>!bridgeReturn(b.id)).map(b=>fitStreetLot(b,this.projection));
+        parsed.buildings=districtBuildings(lots,this.projection);
+      }
 
       // World was torn down (city switch / layer removed) while this fetch was in flight.
       if (this.disposed || this.loaded.has(entry.chunkId)) return;

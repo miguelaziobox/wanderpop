@@ -10,6 +10,7 @@ from PIL import Image
 from pyproj import Transformer
 import shapely as sh
 import rasterio
+from alcobaca_ic9 import add_ic9
 
 city=Path('public/city-data/alcobaca')
 raw=Path('tools/geo/raw_downloads')
@@ -176,6 +177,7 @@ for lane in [[(1361,129),(1397,200),(1411.6,232),(1411.6,244),(1418,254)],
             extra['edges'].append({'from':pair[0],'to':pair[1],'highway':'service','source':'DGT Ortos2018'})
             seen.add(key)
 extra['nodes']=list(nodes.values())
+add_ic9(extra,a)
 save(city/'extra_roads.json',extra)
 
 # Patchy planted areas around the eastern blocks. Estimate canopy only on

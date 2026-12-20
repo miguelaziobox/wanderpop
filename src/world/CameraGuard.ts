@@ -1,7 +1,7 @@
 import type {Ground,XY} from './PublicRealm';
 
 type Eye={x:number;y:number;z:number};
-type Block={rings:XY[][];top:number};
+type Block={rings:XY[][];top:number;underside:number};
 const cell=(x:number,y:number)=>Math.floor(x/24)*4096+Math.floor(y/24);
 
 // The eye can fly over a roof and enter an open courtyard. Check the
@@ -11,12 +11,14 @@ export class CameraGuard{
   private previous?:Eye;
   constructor(overview:Record<string,[number,number,XY[][]][]>,private ground:Ground){
     for(const group of Object.values(overview))for(const [height,base,rings] of group){
-      let l=Infinity,r=-Infinity,b=Infinity,t=-Infinity,z=-Infinity;
+      let l=Infinity,r=-Infinity,b=Infinity,t=-Infinity,z=-Infinity,low=Infinity;
       for(const ring of rings)for(const [x,y] of ring){
         l=Math.min(l,x);r=Math.max(r,x);b=Math.min(b,y);t=Math.max(t,y);
-        z=Math.max(z,ground(x,y));
+        const level=ground(x,y);
+        z=Math.max(z,level);low=Math.min(low,level);
       }
-      const block={rings,top:z+height+base+Math.min(8,2+.19*Math.min(r-l,t-b))};
+      const block={rings,top:z+height+Math.min(8,2+.19*Math.min(r-l,t-b)),
+        underside:base>2?low+base-.16:-Infinity};
       for(let i=Math.floor((l-2)/24);i<=(r+2)/24;i++)for(let j=Math.floor((b-2)/24);j<=(t+2)/24;j++){
         const key=i*4096+j;
         const list=this.cells.get(key);
@@ -28,8 +30,8 @@ export class CameraGuard{
     if(z<this.ground(x,y)+.85)return false;
     const blocks=this.cells.get(cell(x,y));
     if(!blocks)return true;
-    for(const {rings,top} of blocks){
-      if(z>top)continue;
+    for(const {rings,top,underside} of blocks){
+      if(z>top||z+margin<underside)continue;
       let inside=false;
       for(const ring of rings)for(let i=0,j=ring.length-1;i<ring.length;j=i++){
         const [a,b]=ring[j],[c,d]=ring[i],dx=c-a,dy=d-b;

@@ -15,21 +15,52 @@ export type Controls={gas:boolean;reverse:boolean;left:boolean;right:boolean;bra
 const clamp=(x:number,a:number,b:number)=>Math.max(a,Math.min(x,b));
 const approach=(a:number,b:number,d:number)=>a+clamp(b-a,-d,d);
 const path=new Set(['footway','steps','path','pedestrian','cycleway']);
-export type Segment={x:number;y:number;dx:number;dy:number;length:number;lane:number;name:string};
+// Keep local corrections separate from the generated OSM extract.
+const alcobacaNames=new Map([['way/119965897','Rua Luís de Camões']]);
+export type Segment={x:number;y:number;dx:number;dy:number;length:number;lane:number;name:string;code?:string;pedestrian?:boolean};
 
-export function driveSegments(graph:Pick<WalkGraph,'nodes'|'edges'>,proj:LocalGeoProjection){
+export function driveSegments(graph:Pick<WalkGraph,'nodes'|'edges'>,proj:LocalGeoProjection,includePaths=false){
   const nodes=new Map(graph.nodes.map(n=>[n.id,proj.lonLatToLocal(n.lon,n.lat)]));
   const result:Segment[]=[];
+  const codes=new Map<string,string>();
   for(const e of graph.edges){
-    if(path.has(e.highway))continue;
+    const pedestrian=path.has(e.highway);
+    const mappedName=e.name?.trim()||(extraNames as Record<string,string>)[e.osmId??'']||'';
+    // Number an entire unnamed way once, before filtering out footpaths.
+    // These local references are never recorded as real names in the passport.
+    const key=e.osmId||[e.from,e.to].sort().join('/');
+    if(!mappedName&&!codes.has(key))codes.set(key,'WP-'+String(codes.size+1).padStart(3,'0'));
+    // Reserve the original code before correcting names so other codes stay stable.
+    const name=mappedName||alcobacaNames.get(key)||'';
+    if(!includePaths&&pedestrian)continue;
     const a=nodes.get(e.from),b=nodes.get(e.to);
     if(!a||!b)continue;
     const length=Math.hypot(b.x-a.x,b.y-a.y);
     if(length<.025)continue;
-    const lane=e.highway==='primary'?1.5:['secondary','tertiary'].includes(e.highway)?1.16:e.highway==='residential'?.8:0;
-    result.push({x:a.x,y:a.y,dx:(b.x-a.x)/length,dy:(b.y-a.y)/length,length,lane,name:e.name||(extraNames as Record<string,string>)[e.osmId??'']||''});
+    const lane=e.highway==='primary'||(e.highway==='trunk_link'&&e.lanes===2)?1.5:
+      ['secondary','tertiary'].includes(e.highway)?1.16:e.highway==='residential'?.8:0;
+    result.push({x:a.x,y:a.y,dx:(b.x-a.x)/length,dy:(b.y-a.y)/length,length,lane,name,code:name?undefined:codes.get(key),pedestrian});
   }
   return result;
+}
+
+export function streetAt(roads:Segment[],x:number,y:number,heading?:{dx:number;dy:number}){
+  let best=Infinity;
+  let selected:Segment|undefined;
+  for(const road of roads){
+    const u=x-road.x,v=y-road.y;
+    const along=clamp(u*road.dx+v*road.dy,0,road.length);
+    const distance=(u-along*road.dx)**2+(v-along*road.dy)**2;
+    const score=distance+(heading?3*(1-Math.abs(road.dx*heading.dx+road.dy*heading.dy)):0);
+    if(score<best||(score===best&&road.name&&!selected?.name)){best=score;selected=road}
+  }
+  return {roadName:selected?.name??'',roadCode:selected?.code??''};
+}
+
+export function streetLabel(street:ReturnType<typeof streetAt>,en:boolean){
+  if(en&&street.roadName==='Acesso ao IC9')return 'IC9 access road';
+  if(street.roadName)return street.roadName;
+  return street.roadCode?(en?'Road ':'Via ')+street.roadCode:'';
 }
 
 export class Driver implements Body{
@@ -74,20 +105,14 @@ export class Driver implements Body{
   private hold=0;
   private edgeX=0;
   private edgeY=0;
-  nearbyStreet='';
+  roadCode='';
   private label(){
-    let best=Infinity,near=180**2,street='',neighbour='';
-    for(const r of this.roads){
-      const t=clamp((this.x-r.x)*r.dx+(this.y-r.y)*r.dy,0,r.length);
-      const d=(r.x+t*r.dx-this.x)**2+(r.y+t*r.dy-this.y)**2;
-      if(r.name&&d<near){near=d;neighbour=r.name}
-      const score=d+3*(1-Math.abs(r.dx*this.dx+r.dy*this.dy));
-      if(score<best){best=score;street=r.name}
-    }
-    this.roadName=street;this.nearbyStreet=neighbour;this.lastLabel=this.distance;
+    Object.assign(this,streetAt(this.roads,this.x,this.y,this));
+    this.lastLabel=this.distance;
   }
   private lastLabel=-10;
   private reverseDelay=0;
+  reversing=false;
   constructor(private surface:Surface,private space:WalkSpace,private traffic:Traffic,private roads:Segment[],readonly choice:CarChoice=cars[0]){}
   private obstruction(p:Body){
     for(const d of [-1.23,0,1.23]){
@@ -183,6 +208,7 @@ export class Driver implements Body{
     this.z=(fl+fr+bl+br)*.25;
   }
   advance(seconds:number,keys:Controls){
+    this.reversing=this.v<0||(!this.v&&keys.reverse);
     const dt=clamp(seconds,0,.15),steps=Math.ceil(dt*100);
     this.follow(keys);
     // End the frame at a solid impact. A remaining integration substep

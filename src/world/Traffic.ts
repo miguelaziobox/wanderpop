@@ -87,7 +87,10 @@ function encounter(a:Agent,b:Agent){
 export class Traffic {
   readonly agents:Agent[]=[];
   traveler?:Body;
-  driver?:Body;
+  driver?:Body & {steer?:number;reversing?:boolean};
+  private path:Body[]=[];
+  private nearby:{car:Agent;gap:number}[]=[];
+  private giveWay=new Set<Agent>();
   private buckets=new Map<number,Agent[]>();
   private active:Agent[][]=[];
   constructor(private routes:Route[],private fits?:(pose:Body)=>boolean){
@@ -170,6 +173,66 @@ export class Traffic {
       }
     }
   }
+  // Follow the same steering geometry as Driver, including reverse and
+  // the first part of a turn. A held steering lock must not predict a loop.
+  private planApproach(){
+    const player=this.driver;
+    this.path.length=0;
+    this.nearby.length=0;
+    this.giveWay.clear();
+    if(!player)return;
+    const direction=player.reversing||player.v<0?-1:1;
+    const slip=Math.atan(.5*Math.tan(player.steer??0));
+    const turn=direction*Math.sin(slip)/1.23;
+    const range=Math.min(30,10+Math.abs(player.v)*1.8);
+    let heading=Math.atan2(player.dy,player.dx),x=player.x,y=player.y;
+    this.path.push(player);
+    for(let i=1;i<=range&&Math.abs(turn*i)<1.65;i++){
+      x+=direction*Math.cos(heading+slip+turn/2);
+      y+=direction*Math.sin(heading+slip+turn/2);
+      heading+=turn;
+      this.path.push({x,y,dx:Math.cos(heading),dy:Math.sin(heading),car:true,v:player.v,id:player.id});
+    }
+    // Reserve the two closest approaches. Cars already leaving a junction
+    // can always finish crossing, even if the player changes course.
+    for(const a of this.agents){
+      if(!a.car||Math.abs(a.x-player.x)>range+35||Math.abs(a.y-player.y)>range+35)continue;
+      const gap=this.pathDistance(a);
+      if(gap>32**2)continue;
+      forecast(a);
+      if(gap<12**2||a.future.some(p=>this.pathDistance(p)<gap))this.nearby.push({car:a,gap});
+    }
+    this.nearby.sort((a,b)=>a.gap-b.gap||a.car.id-b.car.id);
+    for(let index=0;index<this.nearby.length;index++){
+      const {car:a,gap}=this.nearby[index];
+      // If the player turns into an existing queue, move excess cars back
+      // along their own lane only when that increases clearance.
+      if(index>=2&&gap<12**2&&!a.turn){
+        const behind={...a};
+        locate(a,-.5,behind);
+        if(this.pathDistance(behind)>gap+.25){
+          this.giveWay.add(a);
+          a.goal=0;
+        }
+      }
+      if(a.yieldTo||a.turn)continue;
+      if(gap<12**2&&this.pathDistance(a.future[1])>=gap)continue;
+      for(let i=1;i<=horizon;i++){
+        const next=a.future[i];
+        const crowded=index>=2&&this.pathDistance(next)<Math.min(12**2,gap);
+        const crossing=this.path.some(p=>Math.abs(p.dx*next.dx+p.dy*next.dy)<.8&&overlap(p,next));
+        if(crowded||crossing){
+          brake(a,i*.16*a.r.speed-(crossing?2:0));
+          break;
+        }
+      }
+    }
+  }
+  private pathDistance(body:Body){
+    let best=Infinity;
+    for(const p of this.path)best=Math.min(best,(body.x-p.x)**2+(body.y-p.y)**2);
+    return best;
+  }
   // A stopped oncoming car gives the player room to steer. A close queue
   // can pass this request backwards, but only along the same lane.
   private yieldSpace(a:Agent,dt:number){
@@ -177,16 +240,19 @@ export class Traffic {
     if(!player||a.turn){a.yieldTo=undefined;return false}
     const front=a.yieldTo??player;
     const direct=front===player;
+    const extra=direct&&this.giveWay.has(a);
     const x=front.x-a.x,y=front.y-a.y;
     const ahead=x*a.dx+y*a.dy,side=Math.abs(x*a.dy-y*a.dx);
     const facing=a.dx*front.dx+a.dy*front.dy;
-    const aligned=direct?facing<-.55:facing>.85&&'yieldTo' in front&&!!front.yieldTo;
-    if(!aligned||ahead<=0||ahead>12||side>(direct?1.88:1.55)){
+    const crossing=direct&&Math.abs(facing)<.75&&this.path.some(p=>overlap(p,a));
+    const oncoming=player.reversing||player.v<-.2?facing>.55:facing<-.55;
+    const aligned=direct?oncoming||crossing:facing>.85&&'yieldTo' in front&&!!front.yieldTo;
+    if(!extra&&(!aligned||ahead<=0||ahead>12||side>(crossing?8:direct?1.88:1.55))){
       a.yieldTo=undefined;
       return false;
     }
     if(!a.yieldTo){
-      if(a.wait<.35||ahead>7.5||player.v<-.2)return false;
+      if(a.wait<.35||(!extra&&ahead>7.5))return false;
       a.yieldTo=player;a.retreated=0;
     }
     // A child may keep holding the accelerator. Look for an exit as we
@@ -198,7 +264,7 @@ export class Traffic {
     }
     // Keep the nose facing forward. Negative speed moves the chassis along
     // the already travelled lane and never turns it through a building.
-    const missingGap=(direct?10:6.5)-ahead;
+    const missingGap=extra?12.5-Math.sqrt(this.pathDistance(a)):(direct?10:6.5)-ahead;
     a.v=-Math.min(2.15,Math.max(0,missingGap*1.6),Math.max(0,-a.v)+dt*3);
     if(a.v>-.08){a.v=0;return true}
     const next={...a};
@@ -262,6 +328,7 @@ export class Traffic {
       if(!cell.length)this.active.push(cell);
       cell.push(a);
     }
+    this.planApproach();
     for(const a of this.agents){
       if(a.car&&(a.yieldTo||this.driver&&a.wait>=.35)&&this.yieldSpace(a,dt))continue;
       if(a.v<0)a.v=0;

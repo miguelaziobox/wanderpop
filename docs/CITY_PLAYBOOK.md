@@ -499,3 +499,243 @@ Pushed 0d2f8cb to GitHub main and verified the linked Vercel deployment.
 - Commands — npm.cmd test, npm.cmd run build, git push origin main, node output/verify-vercel56.mjs https://wanderpop-lemon.vercel.app/
 - Outcome — 208 tests and 656 production HTTP checks passed. Served assets match the local build.
 - Next — Physical tablet QA pending.
+
+<!-- task phase59-child-driving -->
+### 2026-12-17 · alcobaca · done · Child-friendly driving and street signs
+
+Clear moving cars within 32 m while driving. Show named roads on hover in map and car views. Added pedal, camera, walking and menu icons.
+
+- Files — Traffic, StreetLife, Driver, CityWorld, ObjectHints, Drive, Views, Walk, drive.css, walk.css, flow45.test.ts and project records
+- Commands — npm.cmd run typecheck, npm.cmd test, npm.cmd run build, node output/kids59.cjs, node output/road59.cjs, node output/named59.cjs, git -c core.whitespace=cr-at-eol diff --check
+- Outcome — 209 tests and build passed. Chrome checked named streets, driving and mobile icons.
+- Next — Local only. Physical tablet QA pending.
+
+<!-- task phase60-yielding-traffic -->
+### 2026-12-17 · alcobaca · done · Coordinate traffic around the driver
+
+Replaced car removal with steering and reverse prediction. Two nearby cars take priority. Others slow or back up along their lane when clear.
+
+- Files — Traffic.ts, StreetLife.ts, Driver.ts, tests/unit/flow45.test.ts, project records
+- Commands — npm.cmd test, npm.cmd run build, node output/traffic60.cjs, git -c core.whitespace=cr-at-eol diff --check
+- Outcome — 212 tests and build passed. Chrome counted 332 traffic cars before, during and after driving.
+- Next — Local only. Physical tablet QA pending.
+
+<!-- task phase61-street-labels -->
+### 2026-12-17 · alcobaca · done · Label every road
+
+Map and dashboard use mapped names or local WP codes with nearby names. Vehicle pavement takes priority over paths.
+
+- Files — Driver.ts, CityWorld.ts, ObjectHints.ts, Drive.tsx, drive.css, phase37.test.ts and project records
+- Commands — npm.cmd test, npm.cmd run build, node output/labels61.cjs, git -c core.whitespace=cr-at-eol diff --check
+- Outcome — 213 tests and build passed. Chrome checked named and unnamed roads at different zoom levels and in driving mode.
+- Next — Local only. WP codes are game references.
+
+<!-- task phase62-camoes -->
+### 2026-12-17 · alcobaca · done · Correct Rua Luís de Camões
+
+Assigned Rua Luís de Camões to way/119965897 using the reported street and postal location. Unnamed roads show only their WP code.
+
+- Files — src/world/Driver.ts, tests/unit/phase37.test.ts and project records
+- Commands — npm.cmd test, npm.cmd run build, node output/labels62.cjs, git -c core.whitespace=cr-at-eol diff --check
+- Outcome — 214 tests and build passed. Chrome checked Camões and Vieira Natividade separately and the driving label.
+- Next — Local only. Full street boundaries inferred from the mapped way.
+
+<!-- task phase63-abbey -->
+### 2026-12-17 · alcobaca · done · Monastery interior
+
+Ten stylised 3D rooms, guided walks, 30 finds, PT/EN stories and separate stamps.
+
+- Files — src/abbey, public/stories/abbey, App.tsx, CityWorld.ts, Walk.tsx, PlaceCard.tsx, Passport.tsx, passport.css, styles.css, tests/unit/abbey.test.ts, docs/ABBEY_VISIT.md, docs/START_HERE.md
+- Commands — npm.cmd test, npm.cmd run build, node output/check63.cjs, node output/m63all.cjs, node output/g63.cjs, node output/en63.cjs, node output/move63.cjs, git -c core.whitespace=cr-at-eol diff --check
+- Outcome — 217 tests and build passed. Chrome checked progress, guide, re-entry and full EN kitchen.
+- Next — Local only. Verify FPS and memory on devices.
+
+<!-- task phase64-abbey-plan -->
+### 2026-12-18 · alcobaca · done · Rebuild abbey from references
+
+Remodelled ten interiors, mapped reciprocal passages and routed visits via the cloister.
+
+- Files — src/abbey/{layout,architecture,masonry,paper,interior}.ts, Visit.tsx, visit.css, details.json, tests/unit/abbey.test.ts, docs/ABBEY_VISIT.md, docs/ABBEY_PLAN.svg, docs/START_HERE.md
+- Commands — npm.cmd run typecheck, npm.cmd test, npm.cmd run build, node output/r64.cjs, node output/path64.cjs, node output/m63all.cjs, node output/k64.cjs, node output/svg64.cjs, git -c core.whitespace=cr-at-eol diff --check
+- Outcome — 218 tests and build passed. Chrome checked rooms, walking, guide and 30 finds.
+- Next — Local only. Approximate dimensions, virtual Cardinal access.
+
+<!-- task phase65-abbey-card -->
+### 2026-12-18 · alcobaca · done · Cardboard interiors
+
+Shared exterior fibres, curved ribs, layered piers, window light, contact shadows and detailed furnishings.
+
+- Files — src/abbey/{cardStock,mouldings,architecture,masonry,paper,interior}.ts, tests/unit/abbey.test.ts, docs/ABBEY_VISIT.md, docs/START_HERE.md
+- Commands — npm.cmd run typecheck, npm.cmd test, npm.cmd run build, node output/r65.cjs, node output/details65.cjs, node output/touch65.cjs, node output/m63all.cjs, git -c core.whitespace=cr-at-eol diff --check
+- Outcome — 220 tests and build passed. Chrome checked ten rooms, 30 finds and emulated touch.
+- Next — Local only. Measure on physical tablets.
+
+<!-- task phase66-abbey-entry -->
+### 2026-12-18 · alcobaca · done · Abbey entrances
+
+78 m model nave, central pews only, solid dorm landing and animated arrivals.
+
+- Files — src/abbey/{layout,interior,masonry,architecture,cardStock}.ts, tests/unit/abbey.test.ts, docs/ABBEY_VISIT.md, docs/START_HERE.md
+- Commands — npm.cmd test, npm.cmd run build, node output/r66doors.cjs, node output/m66all.cjs, node output/side66.cjs, node output/path66.cjs
+- Outcome — 223 tests and build passed. Chrome checked stairs, door transitions and 30 finds.
+- Next — Local only. Verify on tablet.
+
+<!-- task phase67-ui-concepts -->
+### 2026-12-20 · alcobaca · done · Four UI concepts
+
+Reference images only. Travel bar, fan, paper tabs and backpack. App unchanged.
+
+- Files — Preview images in Codex generated_images. No source changes.
+- Commands — image_gen x4 using output/kids1.jpg and output/m63exit.jpg
+- Outcome — Reviewed tablet and phone mockups. 223 tests last passed in phase 66.
+- Next — Await design choice before implementation.
+
+<!-- task phase68-travel-bag -->
+### 2026-12-20 · alcobaca · done · Traveller backpack UI
+
+Animated fan, paper and wood controls, compact compass and contextual monastery menu.
+
+- Files — public/travel-kit.png, src/app/App.tsx, src/components/{TravelBag,Views,CameraAxes,MapControls,FullscreenButton,Story,Drive,Passport,PlaceCard,Walk}.tsx, src/components/travelBag.css, src/abbey/Visit.tsx, src/styles.css, tests/unit/travelBag.test.ts, docs/{ABBEY_VISIT,START_HERE}.md
+- Commands — npm.cmd test, npm.cmd run build, node output/u68.cjs, node output/vehicle68.cjs, node output/layout68.cjs, node output/tap68.cjs, git -c core.whitespace=cr-at-eol diff --check
+- Outcome — 227 tests and build passed. Chrome checked PT/EN, touch, reduced motion and vehicles.
+- Next — Local preview. Physical device QA pending.
+
+<!-- task phase69-brand-concepts -->
+### 2026-12-20 · alcobaca · done · Brand previews
+
+Four boards. Monastery plaque, luggage tag, tile and pop-up book.
+
+- Files — Codex generated_images folder. No app changes.
+- Commands — image_gen x4 plus luggage tag correction, using output/u68desktop.jpg
+- Outcome — Reviewed tablet and phone concepts.
+- Next — Implement selected pop-up book.
+
+<!-- task phase70-book-logo -->
+### 2026-12-20 · alcobaca · done · Pop-up book logo
+
+City ribbon on desktop and tablet. Compact artwork on phones.
+
+- Files — BookLogo.tsx, App.tsx, styles.css, travelBag.css, passport.css, public/pop-up-book*.webp, travelBag.test.ts
+- Commands — image_gen, sharp, node output/logo70.cjs, npm.cmd test, npm.cmd run build, git diff --check
+- Outcome — 228 tests and build passed. Chrome checked both cities and six screen sizes.
+- Next — Local preview. Physical device QA pending.
+
+<!-- task phase71-market-district -->
+### 2026-12-20 · alcobaca · done · Camões, Brilhante and Gafa
+
+Eight villas, split market frontage, Gafa and blue neighbour. Shared collision plan.
+
+- Files — src/world/MarketDistrict.ts, MarketDetails.ts, StreetLots.ts, ChunkManager.ts, CityWorld.ts, HouseChunkBuilder.ts, Places.ts, Retail.ts, src/schemas/citySchema.ts, tests/unit/{marketDistrict,roads32,phase37}.test.ts. DGT Ortos2018, 2 m MDS/MDT, Mapillary frames 331380318336534, 495398781886683, 153791763423048, 812876886301890, 199326865369931, 221786689408676, 430342035036298, 308460057542607. Estimated villa near (38,582) from street views only. Market parcel divided into five volumes with eaves estimated at 6.15–23.6 m. Gafa estimate 24.6 m. Check overview slots after regeneration.
+- Commands — python output/gis71.py, measure71.py, height71.py, sites71.py, info71.py, check71.py. npm.cmd test, npm.cmd run build, node output/qa71.cjs, git diff --check
+- Outcome — 231 tests passed, build OK, five Chrome views.
+- Next — Confirm any other missing houses with local photos.
+
+<!-- task phase72-nave-concepts -->
+### 2026-12-20 · alcobaca · done · Abbey nave concepts
+
+Four concept images. Ivory paper, birch, kraft and pop-up.
+
+- Files — output/mosteiro72/*.png and prompts.txt. No app changes.
+- Commands — image_gen x4 with output/u68nave.jpg and public/pop-up-book.webp
+- Outcome — Visually checked four views.
+- Next — Await art direction choice.
+
+<!-- task phase73-kraft-abbey -->
+### 2026-12-20 · alcobaca · done · Abbey concept gallery
+
+Selected kraft nave 03 and nine new room images. No app changes.
+
+- Files — output/mosteiro73/galeria.html, prompts.txt, 01–10 PNG, output/WanderPop-Mosteiro-Kraft.zip. The images are visual interpretations, not a survey.
+- Commands — image_gen x9 with output/mosteiro72/03-cartao-kraft.png, sharp decode, Compress-Archive, ZipFile inspection
+- Outcome — Ten 1536 × 1024 PNGs and gallery packaged.
+- Next — Use kraft as visual reference.
+
+<!-- task phase74-kraft-rooms -->
+### 2026-12-20 · alcobaca · done · Kraft rooms
+
+Ten rooms in layered kraft and birch. Furniture unfolds on entry.
+
+- Files — src/abbey/{reveal,furnishings,azulejo,architecture,cardStock,interior,layout,masonry,mouldings,paper}.ts, tests/unit/abbey.test.ts, docs/{ABBEY_VISIT,START_HERE}.md, output/Mosteiro-WanderPop.html
+- Commands — npm.cmd test, npm.cmd run build, node output/flow74.cjs, node output/rooms74.cjs start 1 2 3 4 5 6 7 8 9, node output/gallery74.cjs, node output/gallery-test74.cjs, git -c core.whitespace=cr-at-eol diff --check
+- Outcome — 234 tests, build, 10 rooms, touch guide and gallery passed.
+- Next — Check on physical tablet.
+
+<!-- task phase75-church-map -->
+### 2026-12-20 · alcobaca · done · Abbey map and church
+
+One church, nine chapels, distinct tombs, St Bernard and map jumps.
+
+- Files — src/abbey/{church,masonry,architecture,layout,interior,cardStock,furnishings,Visit,visit.css,Collection,details.json,stories.json}, tests/unit/abbey.test.ts, docs/{ABBEY_VISIT,START_HERE}.md
+- Commands — npm.cmd test, npm.cmd run build, node output/flow75.cjs, node output/walk75.cjs, node output/end75.cjs, git -c core.whitespace=cr-at-eol diff --check
+- Outcome — 235 tests, build, 10 jumps, walking and guide passed.
+- Next — Check tablet performance.
+
+<!-- task phase76-map-hints -->
+### 2026-12-20 · alcobaca · done · Map hints
+
+Pinned full screen and added grouped, tappable arrows for city activities.
+
+- Files — src/app/App.tsx, src/components/{FullscreenButton,Views,Story,Sports,Keepsake,Passport}.tsx, src/components/{mapTools,drive,travelBag}.css, src/styles.css, src/world/{ObjectHints,CityWorld}.ts, tests/unit/{surprises,travelBag}.test.ts, docs/START_HERE.md
+- Commands — npm.cmd test, npm.cmd run build, git -c core.whitespace=cr-at-eol diff --check, node output/qa76.cjs, node output/sports76.cjs, node output/mobile76.cjs, node output/verify76.cjs, node output/motion76.cjs
+- Outcome — 238 tests and build passed. Chrome desktop and emulated touch checked.
+- Next — Check full screen on physical tablets.
+
+<!-- task phase77-detail -->
+### 2026-12-20 · alcobaca · done · Hints and clarity
+
+No tree or folding house arrows. Gentle contrast and sharpening.
+
+- Files — index.html, src/styles.css, src/world/ObjectHints.ts, src/components/mapTools.css, tests/unit/surprises.test.ts, docs/START_HERE.md
+- Commands — npm.cmd test, npm.cmd run build, git -c core.whitespace=cr-at-eol diff --check, node output/compare77.cjs before, node output/compare77.cjs after, node output/tablet77.cjs, node output/final77.cjs
+- Outcome — 239 tests, build, Chrome and touch emulation passed.
+- Next — Check on physical tablets.
+
+<!-- task phase78-colour -->
+### 2026-12-20 · alcobaca · done · Colour and hints
+
+No horn arrows. Cool shadows, warm highlights, soft vignette.
+
+- Files — index.html, src/styles.css, src/world/ObjectHints.ts, src/components/mapTools.css, tests/unit/surprises.test.ts, docs/START_HERE.md
+- Commands — npm.cmd test, npm.cmd run build, git -c core.whitespace=cr-at-eol diff --check, node output/compare78.cjs after, node output/final78.cjs
+- Outcome — 239 tests, build and Chrome touch checks passed.
+- Next — Check on physical tablets.
+
+<!-- task phase79-focus -->
+### 2026-12-20 · alcobaca · done · Depth of field
+
+Dim macro blur with the same masks. Focus stays bright.
+
+- Files — src/styles.css, docs/START_HERE.md
+- Commands — npm.cmd test, npm.cmd run build, git -c core.whitespace=cr-at-eol diff --check, node output/focus79.cjs, System.Drawing brightness samples
+- Outcome — 239 tests, build, Chrome and touch emulation passed.
+- Next — Check on physical tablets.
+
+<!-- task phase80-pedro-quarter -->
+### 2026-12-20 · alcobaca · done · D. Pedro I block
+
+Two wings, shops, passage, parking and trees by the school.
+
+- Files — src/world/{PedroQuarter,MarketDistrict,MarketDetails,CityWorld,PublicRealm,SchoolGrounds,CameraGuard}.ts, tests/unit/{marketDistrict,phase37,roads32}.test.ts. DGT Ortos2018 EPSG:3763 and Mapillary 5617659791609885, 778945542677847, 534194427576891, 333270611547682, 1428226100863620, 1164919270637337, 867087347567535, 531093894723231, 1085000092025157. Estimated five floors, eaves 14.95–16.05 m. Manual layout (800,170) rotated 10 degrees, 4.5 m raised link above way/281953897. c_7_1 slot 1 and c_8_1. No source rebuild.
+- Commands — python output/dgt80.py, python output/axes80.py, python output/frontage80.py, python output/w80.py, npm.cmd run typecheck, npm.cmd test, npm.cmd run build, git -c core.whitespace=cr-at-eol diff --check, node output/qa80.cjs before, node output/check80.cjs final
+- Outcome — 240 tests, build and six Chrome views passed.
+- Next — Verify estimated heights on site.
+
+<!-- task phase81-ic9 -->
+### 2026-12-20 · alcobaca · done · EN 8 to IC9
+
+Two slips and 790 m of access to the east edge, cars only.
+
+- Files — tools/geo/{alcobaca_ic9,outer_streets,alcobaca_ground}.py, public/city-data/alcobaca/{extra_roads.json,ground34.bin}, src/schemas/citySchema.ts, src/world/{RoadNetwork,RoadDraper,Driver}.ts, tests/unit/roads32.test.ts. OSM city17 ways 849054031, 255788781, 849054030, 849054504, 849054505, 581290539. Run alcobaca_ic9 after outer_streets or use its integrated import before deck export and ground bake. Clip at x=1449. Widths estimated from lanes. Use only finishes 1,3,9 within 20m by 8m cell centre for a local ground patch. Retain prior ground34.json. 17 links, no walk graph change.
+- Commands — python output/inspect81.py, python tools/geo/alcobaca_ic9.py, ROAD_EXPORT=1 vitest run tests/unit/roads32.test.ts (old inlays failed as expected), python tools/geo/alcobaca_ground.py, python output/local81.py, python output/compare81.py, node output/check81.cjs final, npm.cmd run typecheck, npm.cmd run build, npm.cmd test, git -c core.whitespace=cr-at-eol diff --check
+- Outcome — 241 tests, build and four Chrome views passed.
+- Next — IC9 junction beyond terrain.
+
+<!-- task phase82-open-preview -->
+### 2026-12-20 · alcobaca · done · Open local preview
+
+Opened WanderPop in the Codex browser.
+
+- Files — No application files changed.
+- Commands — cua.createBrowserTab for http://127.0.0.1:5187/?view=15 and tab.markDeliverable
+- Outcome — Verified title and interactive map controls.
+- Next — IC9 junction beyond terrain.

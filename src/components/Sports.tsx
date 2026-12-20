@@ -1,3 +1,4 @@
+import {MapTools} from './FullscreenButton';
 import {PadInputs} from './padInputs';
 import {useEffect,useRef,useState,type PointerEvent} from 'react';
 import {Match,type Sport,type Difficulty} from './match';
@@ -172,5 +173,6 @@ export default function Sports({sport,en,muted,exit}:{sport:Sport;en:boolean;mut
         {action}
       </button>
     </footer>
+    <MapTools en={en}/>
   </dialog>
 }

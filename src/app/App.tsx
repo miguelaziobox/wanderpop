@@ -1,4 +1,4 @@
-import {FullscreenButton} from '@/components/FullscreenButton';
+import {Token} from '@/components/TravelBag';
 import explorerIcon from '@/character/explorer.svg?raw';
 import {mapDensity} from './display';
 import type {Sport} from '@/components/match';
@@ -11,7 +11,9 @@ import {Drive} from '@/components/Drive';
 import {Flight} from '@/components/Flight';
 import type {BalloonFlight} from '@/world/BalloonFlight';
 import type {CarChoice,Driver} from '@/world/Driver';
-import {Views,Village,views,type View} from '@/components/Views';
+import {Views,views,type View} from '@/components/Views';
+import {BookLogo} from '@/components/BookLogo';
+import {MapTools} from '@/components/FullscreenButton';
 import {Passport,usePassport} from '@/components/Passport';
 import {streetGuide,visitStamp} from '@/components/passportData';
 import {Keepsake,postcard} from '@/components/Keepsake';
@@ -41,7 +43,7 @@ import { HOUSE_REVEAL_ZOOM } from '@/world/ChunkManager';
 import { CameraCoordinator } from '@/camera/CameraCoordinator';
 import { useWanderPopStore } from '@/camera/JourneyStateMachine';
 import { computeTravelerVisibility } from '@/camera/travelerVisibility';
-import { MapControls } from '@/components/MapControls';
+import { MapControls, JourneyMenu } from '@/components/MapControls';
 import { MonumentInfoPanel } from '@/components/MonumentInfoPanel';
 import { AboutModal } from '@/components/AboutModal';
 import { PerformanceHUD } from '@/debug/PerformanceHUD';
@@ -88,14 +90,19 @@ function createLandmarkMarkerEl(
 }
 
 const Story=React.lazy(()=>import('@/components/Story'));
+const AbbeyVisit=React.lazy(()=>import('@/abbey/Visit'));
 
 export const App: React.FC = () => {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const worldRef = useRef<CityWorldLayer | null>(null);
+  const [hints,setHints]=useState(false);
+  const hintsRef=useRef(false);
+  const passport=useRef<()=>void>(null);
   const book=usePassport(useCallback((i:number)=>worldRef.current?.surprises.stamp(i),[]));
   const guide=useRef<ReturnType<typeof streetGuide>|null>(null);
   const [letter,invite]=useState<'both'|'love'|null>(null);
+  const [insideAbbey,setInsideAbbey]=useState(false);
   const [place,selectPlace]=useState<Place>();
   function openPlace(key:string){
     const st=useWanderPopStore.getState();
@@ -218,7 +225,7 @@ export const App: React.FC = () => {
       regionalMarkerRef.current?.remove();
       regionalMarkerRef.current = null;
       syncMarkerRef.current = null;
-      drive(undefined);chooseCar(false);setTour(undefined);setFlight(undefined);
+      drive(undefined);chooseCar(false);setTour(undefined);setFlight(undefined);setInsideAbbey(false);
       worldRef.current = null;
       coordinatorRef.current = null;
       if (mapRef.current) {
@@ -349,6 +356,7 @@ export const App: React.FC = () => {
           { buildingMode: cfg.buildingMode }
         );
         worldRef.current = worldLayer;
+        worldLayer.setHintsVisible(hintsRef.current);
         worldLayer.setAmbient(ambient);
         worldLayer.setClouds(clouds);
 
@@ -971,6 +979,20 @@ export const App: React.FC = () => {
     st.setCameraFollowsTraveler(false);
     map.easeTo({bearing:map.getBearing()+96,duration:st.prefersReducedMotion?0:8200,easing:x=>x*x*(3-2*x)});
   };
+  function enterAbbey(){
+    const world=worldRef.current,map=mapRef.current;
+    if(!world||!map||cityId!=='alcobaca')return;
+    if(tour){world.endTour();setTour(undefined)}
+    map.stop();
+    const state=useWanderPopStore.getState();
+    state.pauseWalk('abbey');state.setCameraFollowsTraveler(false);
+    state.closeLandmarkPanel();state.setSelectedBuilding(null);
+    invite(null);selectPlace(undefined);setInsideAbbey(true);
+  }
+  function leaveAbbey(){
+    setInsideAbbey(false);
+    mapRef.current?.jumpTo({center:[-8.98028,39.548247],zoom:18.62,pitch:53,bearing:72});
+  }
   const beginStory=(id:NonNullable<typeof story>)=>{
     if(!worldRef.current||!mapRef.current)return;
     const st=useWanderPopStore.getState();
@@ -990,26 +1012,38 @@ export const App: React.FC = () => {
   },[story]);
 
   const selected=useWanderPopStore(s=>s.selectedBuilding);
+  function toggleHints(){
+    const next=!hints;
+    hintsRef.current=next;
+    setHints(next);
+    worldRef.current?.setHintsVisible(next);
+    if(next&&(mapRef.current?.getZoom()??0)<14.4)visit(views[2]);
+  }
   const activeLandmark =
     landmarks.find((l) => l.id === activeLandmarkId) ?? null;
 
   return (
-    <div className={'wp-shell'+(playing?' wp-playing':'')+(story?' wp-reading':'')+(driving||tour||flight?' wp-driving':'')}>
+    <div className={'wp-shell'+(playing?' wp-playing':'')+(story?' wp-reading':'')+(driving||tour||flight||insideAbbey?' wp-driving':'')}>
+      {insideAbbey&&worldRef.current&&<React.Suspense fallback={<div className="wp-drive"><button onClick={leaveAbbey}>↩ {locale==='en'?'Square':'Praça'}</button></div>}>
+        <AbbeyVisit world={worldRef.current} en={locale==='en'} hour={hour} muted={muted} exit={leaveAbbey}/>
+      </React.Suspense>}
       {flight&&worldRef.current&&<Flight world={worldRef.current} flight={flight} en={locale==='en'}
         exit={()=>{worldRef.current?.endFlight();setFlight(undefined)}}/>}
       {choosing&&worldRef.current&&<Garage world={worldRef.current} en={locale==='en'} choose={startDrive} close={()=>chooseCar(false)}/>}
-      {tour&&worldRef.current&&<Walk world={worldRef.current} tour={tour} en={locale==='en'}
+      {tour&&worldRef.current&&<Walk world={worldRef.current} tour={tour} en={locale==='en'} enter={cityId==='alcobaca'?enterAbbey:undefined}
         exit={()=>{worldRef.current?.endTour();setTour(undefined)}}/>}
       {driving&&worldRef.current&&<Drive world={worldRef.current} d={driving} exit={park} en={locale==='en'}/>}
       {sport&&<React.Suspense fallback={null}><Sports sport={sport} muted={muted} en={locale==='en'} exit={()=>playSport(undefined)}/></React.Suspense>}
-      {place&&!sport&&!story&&!driving&&!letter&&cityId==='alcobaca'&&<PlaceCard key={place.key} place={place} en={locale==='en'} close={()=>selectPlace(undefined)} read={beginStory} preview={k=>worldRef.current?.play(k)} play={k=>{
+      {place&&!sport&&!story&&!driving&&!letter&&cityId==='alcobaca'&&<PlaceCard enter={enterAbbey} key={place.key} place={place} en={locale==='en'} close={()=>selectPlace(undefined)} read={beginStory} preview={k=>worldRef.current?.play(k)} play={k=>{
         mapRef.current?.stop();
         useWanderPopStore.getState().pauseWalk('map');
         playSport(k);
       }}/>}
       {letter&&cityId==='alcobaca'&&!story&&<div className="wp-envelope">
         <div>
-        <button onClick={()=>beginStory('love')}><i aria-hidden="true"><b>♥</b></i>
+        {letter==='both'&&<button data-testid="enter-abbey" onClick={enterAbbey}><Token icon="door"/>
+          <span>{locale==='en'?'Enter monastery':'Entrar no Mosteiro'}<small>{locale==='en'?'Explore 10 rooms':'Explorar 10 espaços'}</small></span></button>}
+        <button className={letter==='both'?'wp-charter':''} onClick={()=>beginStory('love')}><i aria-hidden="true"><b>♥</b></i>
           <span>Pedro &amp; Inês<small>{locale==='en'?'Open letter · 1 min':'Abrir carta · 1 min'}</small></span>
         </button>
         {letter==='both'&&<button className="wp-charter" onClick={()=>beginStory('founding')}>
@@ -1023,18 +1057,11 @@ export const App: React.FC = () => {
         <Story id={story} place={story==='local'?place:undefined} map={mapRef.current} world={worldRef.current} hour={hour} en={locale==='en'} muted={muted}
           still={useWanderPopStore.getState().prefersReducedMotion} exit={endStory}/>
       </React.Suspense>}
-      {/* Top-left discreet title & language/credits bar */}
-      <header className="wp-topbar">
-        <div className="wp-brand">
-          <Village/>
-          <div><span className="wp-brand-name">{t.appTitle}</span>
-            {manifest&&<span className="wp-brand-sub">{manifest.cityName} · Portugal</span>}
-          </div>
-        </div>
-
-        <div className="wp-top-actions">
-          <FullscreenButton en={locale==='en'}/>
-          {manifest&&cityId==='alcobaca'&&!webglFailed&&<Passport book={book} en={locale==='en'} go={k=>{
+      <BookLogo title={t.appTitle} city={manifest?.cityName}/>
+      <MapTools en={locale==='en'} hints={hints} toggle={cityId==='alcobaca'&&manifest&&!webglFailed&&
+        !insideAbbey&&!tour&&!driving&&!flight&&!choosing&&!story&&!sport?toggleHints:undefined}/>
+      {/* Keep stamp notifications independent of the backpack */}
+          {manifest&&cityId==='alcobaca'&&!webglFailed&&<Passport opener={passport} book={book} en={locale==='en'} go={k=>{
             const world=worldRef.current;
             if(!world)return;
             if(k==='founding'){
@@ -1062,36 +1089,22 @@ export const App: React.FC = () => {
             const destination={monastery:38,castle:9,apple:16,love:13,garden:10,bells:38};
             visit(views[destination[k]]);
           }}/>}
-          <button
-            type="button"
-            className="wp-chip-btn"
-            onClick={() => setLocale(locale === 'pt-PT' ? 'en' : 'pt-PT')}
-            aria-label={t.languageToggleLabel}
-          >
-            {locale === 'pt-PT' ? 'EN' : 'PT'}
-          </button>
-          <button
-            type="button"
-            className="wp-chip-btn"
-            onClick={() => setAboutOpen(true)}
-            title={t.about} aria-label={t.about}
-          >
-            <span className="wp-info">i</span><span className="wp-info-label">{t.about}</span>
-          </button>
-        </div>
-      </header>
+
 
       {keepsake&&<Keepsake content={keepsake} en={locale==='en'} close={()=>setKeepsake('')}/>}
       {/* Main interactive MapLibre + Three.js viewport */}
       <main className="wp-viewport" aria-label={t.mapViewportLabel}>
         <div ref={mapContainerRef} className="wp-map-canvas" />
         <div aria-hidden="true" className={`wp-lens ${closeUp?'wp-macro':''} ${hour>=19.75?'wp-dusk':''}`}/>
-        {manifest&&cityId==='alcobaca'&&!webglFailed&&(
-          <Views onPlace={focusPlace} onWalk={walkFreely} onDrive={showGarage} onFly={fly} en={locale==='en'} city={journeyState==='CITY_WALK'||journeyState==='LANDMARK_FOCUS'}
+        {!insideAbbey&&<Views alcobaca={!!manifest&&cityId==='alcobaca'&&!webglFailed} sound={!muted} count={book.collected.length}
+            onPassport={manifest&&cityId==='alcobaca'&&!webglFailed?()=>passport.current?.():undefined}
+            onLanguage={()=>setLocale(locale==='pt-PT'?'en':'pt-PT')} onAbout={()=>setAboutOpen(true)}
+            journey={choose=><JourneyMenu onReturnRegional={choose(handleReturnRegional)} onToggleWalk={choose(handleToggleWalk)}
+              onRecenter={choose(handleRecenter)} onReplayUnfold={choose(handleReplayUnfold)}/>}
+            onPlace={focusPlace} onWalk={walkFreely} onDrive={showGarage} onFly={fly} en={locale==='en'} city={journeyState==='CITY_WALK'||journeyState==='LANDMARK_FOCUS'||journeyState==='PAUSED'}
             onSound={on=>{mute(!on);worldRef.current?.surprises.sound(on)}}
             clouds={clouds} onClouds={setClouds} street={street} onStreet={toggleStreet}
-            hour={hour} onHour={setHour} ambient={ambient} onAmbient={()=>setAmbient(!ambient)} onView={visit} onOrbit={orbit}/>
-        )}
+            hour={hour} onHour={setHour} ambient={ambient} onAmbient={()=>setAmbient(!ambient)} onView={visit} onOrbit={orbit}/>}
 
         {tourWait&&<aside className="wp-building" role="status">{locale==='en'?'Wait for the city to load and try again.':'Aguarde pelo carregamento da cidade e tente novamente.'}</aside>}
         {driveWait&&<aside className="wp-building" role="status">{locale==='en'?'Zoom in and wait for roads to load.':'Aproxime a vista e aguarde pelas estradas.'}</aside>}
@@ -1126,7 +1139,7 @@ export const App: React.FC = () => {
           </div>
         )}
 
-        <MapControls
+        {!insideAbbey&&!flight&&<MapControls
           onAdjustView={(bearing, pitch) => {
             const map = mapRef.current;
             if (!map) return;
@@ -1138,11 +1151,8 @@ export const App: React.FC = () => {
           onZoomIn={() => coordinatorRef.current?.zoomIn()}
           onZoomOut={() => coordinatorRef.current?.zoomOut()}
           onExploreCity={handleExploreCity}
-          onReturnRegional={handleReturnRegional}
-          onToggleWalk={handleToggleWalk}
-          onRecenter={handleRecenter}
-          onReplayUnfold={handleReplayUnfold}
-        />
+          onPause={handleToggleWalk}
+        />}
 
         <MonumentInfoPanel
           landmark={activeLandmark}

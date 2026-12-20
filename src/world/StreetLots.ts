@@ -1,4 +1,5 @@
 import raw from './alcobacaSetbacks.json';
+import {districtOverview} from './MarketDistrict';
 import type {BuildingRecord} from '@/schemas/citySchema';
 import type {LocalGeoProjection} from '@/geo/projections';
 import type {Rings} from './PaperFootprint';
@@ -41,6 +42,7 @@ export function fitStreetLot(b:BuildingRecord,projection:LocalGeoProjection):Lot
 }
 
 export function fitOverview(data:Record<string,[number,number,Rings][]>){
+  districtOverview(data);
   for(const [id,lot] of Object.entries(lots)){
     if(lot===true)continue;
     const items=data[lot.chunk],item=items?.[lot.slot];

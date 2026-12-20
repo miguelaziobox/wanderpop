@@ -2,7 +2,7 @@ import {it,expect} from 'vitest';
 import {Match} from '@/components/match';
 import {openSpace,placeByKey} from '@/world/Places';
 import {Surprises} from '@/world/Surprises';
-import {Driver,driveSegments} from '@/world/Driver';
+import {Driver,driveSegments,streetAt,streetLabel} from '@/world/Driver';
 import {LocalGeoProjection} from '@/geo/projections';
 import {Traffic} from '@/world/Traffic';
 import {WalkSpace} from '@/world/WalkSpace';
@@ -70,20 +70,51 @@ it('locates the green park, removes false bridge buildings and joins the moved h
   expect(openSpace(placeByKey('court')!)).toBeUndefined();
   const o=read('overview'),count=()=>Object.values(o).flat().length;
   const before=count();fitOverview(o);
-  expect(count()).toBe(before-1); // two bridge decks removed, one split campus wing
+  // Two bridge decks removed, one split campus wing, one villa, four market
+  // volumes and four additions beside D. Pedro I (the fifth replaces a stub).
+  expect(count()).toBe(before-2+1+1+4+4);
   expect(bridgeReturn('lid_208')&&bridgeReturn('lid_112')).toBe(true);
   const rec=read('chunks/c_3_-4').buildings.find((b:{id:string})=>b.id==='lid_185');
   const lot=streetLot(fitStreetLot(rec,proj));
   expect(lot&&lot!==true&&lot.shapes.length).toBe(1);
   expect(o['c_3_-4'][12][2][0].every(([x]:number[])=>x<381)).toBe(true);
 });
+it('gives every drivable segment a map and dashboard label without inventing street names',()=>{
+  const graph=read('pedestrian_graph'),extra=read('extra_roads');
+  graph.nodes.push(...extra.nodes);graph.edges.push(...extra.edges);
+  const roads=driveSegments(graph,proj);
+  const mapped=driveSegments(graph,proj,true).filter(s=>!s.pedestrian);
+  expect(mapped.map(s=>s.name||s.code)).toEqual(roads.map(s=>s.name||s.code));
+  expect(roads.every(s=>s.name||s.code)).toBe(true);
+  const unnamed=roads.find(s=>!s.name)!;
+  const match=streetAt([unnamed],unnamed.x,unnamed.y);
+  expect(match.roadName).toBe('');
+  expect(streetLabel(match,false)).toMatch(/^Via WP-\d+$/);
+  expect(streetLabel(match,true)).toBe('Road '+match.roadCode);
+});
+
+it('distinguishes Rua Luís de Camões from Vieira Natividade on the map and dashboard',()=>{
+  const roads=driveSegments(read('pedestrian_graph'),proj);
+  const driver=new Driver(()=>0,new WalkSpace(),new Traffic([]),roads);
+  for(const [lon,lat,name] of [
+    [-8.9783582,39.55411515,'Rua Luís de Camões'],
+    [-8.9765115,39.55466435,'Rua Luís de Camões'],
+    [-8.977547,39.551612,'Rua Professor Engenheiro Joaquim Vieira Natividade'],
+  ] as const){
+    const {x,y}=proj.lonLatToLocal(lon,lat);
+    expect(streetLabel(streetAt(roads,x,y),false)).toBe(name);
+    expect(driver.spawn(x,y,0)).toBe(true);
+    expect(streetLabel(driver,false)).toBe(name);
+  }
+});
+
 it('shows mapped road names and distinguishes unnamed approaches from nearby streets',()=>{
   const graph=read('pedestrian_graph'),extra=read('extra_roads');
   graph.nodes.push(...extra.nodes);graph.edges.push(...extra.edges);
   const streets=driveSegments(graph,proj);
   expect(streets.filter(s=>s.name).length).toBeGreaterThan(2300);
   const lane={x:0,y:0,dx:1,dy:0,length:100,lane:0,name:'Rua do Teste'};
-  const d=new Driver(()=>0,new WalkSpace(),new Traffic([]),[lane,{...lane,y:10,name:''}]);
+  const d=new Driver(()=>0,new WalkSpace(),new Traffic([]),[lane,{...lane,y:10,name:'',code:'WP-123'}]);
   d.spawn(10,0,0);expect(d.roadName).toBe(lane.name);
-  d.spawn(10,10,0);expect(d.roadName).toBe('');expect(d.nearbyStreet).toBe(lane.name);
+  d.spawn(10,10,0);expect(d.roadName).toBe('');expect(streetLabel(d,false)).toBe('Via WP-123');
 });

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="860" viewBox="0 0 1160 860" role="img" aria-labelledby="heading">
+<title id="heading">Mosteiro de Alcobaça · relações entre os dez espaços do WanderPop</title>
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#35695e" opacity=".08"/></pattern></defs>
+<rect width="100%" height="100%" fill="#faf5e8"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<style>text{font:600 16px Arial;fill:#214d47;text-anchor:middle}.title{font:bold 30px Georgia;text-anchor:start}.sub{font:15px Arial}.no{fill:white;font:bold 16px Arial}.stair{fill:#fff4d8;stroke:#b66a36;stroke-width:2}</style>
+<text class="title" x="48" y="52">Mosteiro de Alcobaça</text><text x="878" y="48">WANDERPOP    /    PLANTA DE JOGO    ·    SEM ESCALA</text>
+<g fill="#fffdf5" stroke="#214d47" stroke-width="4">
+<path d="M777 550h36a57 57 0 0 1 0 114h-36z"/>
+<rect x="100" y="550" width="545" height="114"/><rect x="645" y="455" width="132" height="302"/>
+<rect x="100" y="360" width="150" height="190"/>
+<rect x="250" y="270" width="395" height="280"/>
+<rect x="645" y="315" width="132" height="140"/><rect x="645" y="90" width="132" height="225"/>
+<rect x="305" y="90" width="195" height="180"/><rect x="500" y="90" width="145" height="180"/>
+<rect x="777" y="90" width="273" height="365"/>
+<rect x="920" y="520" width="185" height="220" stroke-dasharray="6 4" fill="#fff4d8"/>
+</g>
+<g fill="#dbe4c8" stroke="#78906c" stroke-width="2">
+<rect x="294" y="312" width="307" height="196"/><rect x="815" y="126" width="197" height="293"/>
+<circle cx="401" cy="320" r="28" fill="#a2d4d7"/>
+</g>
+<path d="M951 126v293" stroke="#77b9c9" stroke-width="12"/>
+<path d="M43 607h57" stroke="#a8552b" stroke-width="4"/><text x="63" y="591">Praça</text>
+<path d="M149 241v-85l-9 22 9-5 9 5-9-22" fill="#214d47" stroke="#214d47" stroke-width="3"/><text x="149" y="138">N</text>
+<g fill="#897e6b"><circle cx="139" cy="581" r="5"/><circle cx="139" cy="633" r="5"/><circle cx="191" cy="581" r="5"/><circle cx="191" cy="633" r="5"/><circle cx="243" cy="581" r="5"/><circle cx="243" cy="633" r="5"/><circle cx="295" cy="581" r="5"/><circle cx="295" cy="633" r="5"/><circle cx="347" cy="581" r="5"/><circle cx="347" cy="633" r="5"/><circle cx="399" cy="581" r="5"/><circle cx="399" cy="633" r="5"/><circle cx="451" cy="581" r="5"/><circle cx="451" cy="633" r="5"/><circle cx="503" cy="581" r="5"/><circle cx="503" cy="633" r="5"/><circle cx="555" cy="581" r="5"/><circle cx="555" cy="633" r="5"/><circle cx="607" cy="581" r="5"/><circle cx="607" cy="633" r="5"/><circle cx="303" cy="304" r="3"/><circle cx="303" cy="518" r="3"/><circle cx="335" cy="304" r="3"/><circle cx="335" cy="518" r="3"/><circle cx="367" cy="304" r="3"/><circle cx="367" cy="518" r="3"/><circle cx="399" cy="304" r="3"/><circle cx="399" cy="518" r="3"/><circle cx="431" cy="304" r="3"/><circle cx="431" cy="518" r="3"/><circle cx="463" cy="304" r="3"/><circle cx="463" cy="518" r="3"/><circle cx="495" cy="304" r="3"/><circle cx="495" cy="518" r="3"/><circle cx="527" cy="304" r="3"/><circle cx="527" cy="518" r="3"/><circle cx="559" cy="304" r="3"/><circle cx="559" cy="518" r="3"/><circle cx="591" cy="304" r="3"/><circle cx="591" cy="518" r="3"/></g><g stroke="#c0662c" fill="#fff4d8" stroke-width="4"><circle cx="100" cy="607" r="8"/><circle cx="645" cy="607" r="8"/><circle cx="175" cy="550" r="8"/><circle cx="596" cy="550" r="8"/><circle cx="250" cy="469" r="8"/><circle cx="645" cy="379" r="8"/><circle cx="645" cy="288" r="8"/><circle cx="401" cy="270" r="8"/><circle cx="567" cy="270" r="8"/><circle cx="645" cy="143" r="8"/></g><path d="M753 181h51" stroke="#1b7a89" stroke-width="6" stroke-dasharray="7 4"/><rect class="stair" x="631" y="319" width="28" height="28" rx="6"/><text x="645" y="339">7</text><rect class="stair" x="596" y="197" width="28" height="28" rx="6"/><text x="610" y="217">7</text><rect class="stair" x="697" y="441" width="28" height="28" rx="6"/><text x="711" y="461">7</text><circle cx="285" cy="606" r="15" fill="#214d47"/><text class="no" x="285" y="611">1</text><text x="365" y="612">Nave central</text><circle cx="711" cy="560" r="15" fill="#214d47"/><text class="no" x="711" y="565">2</text><text x="711" y="598">Transepto</text><circle cx="175" cy="436" r="15" fill="#214d47"/><text class="no" x="175" y="441">3</text><text x="175" y="474">Sala dos Reis</text><circle cx="447" cy="398" r="15" fill="#214d47"/><text class="no" x="447" y="403">4</text><text x="447" y="436">Claustro de D. Dinis</text><circle cx="711" cy="363" r="15" fill="#214d47"/><text class="no" x="711" y="368">5</text><text x="711" y="401">Capítulo</text><circle cx="711" cy="177" r="15" fill="#214d47"/><text class="no" x="711" y="182">6</text><text x="711" y="215">Monges</text><circle cx="1012" cy="582" r="15" fill="#214d47"/><text class="no" x="1012" y="587">7</text><text x="1012" y="620">Dormitório</text><circle cx="401" cy="153" r="15" fill="#214d47"/><text class="no" x="401" y="158">8</text><text x="401" y="191">Refeitório</text><circle cx="565" cy="153" r="15" fill="#214d47"/><text class="no" x="565" y="158">9</text><text x="565" y="191">Cozinha</text><circle cx="912" cy="245" r="15" fill="#214d47"/><text class="no" x="912" y="250">10</text><text x="912" y="283">Claustro do Cardeal</text><text class="sub" x="1012" y="657">Piso superior</text><text class="sub" x="1012" y="680">sobre 5 e 6</text><text class="sub" x="1012" y="709">Acessos por 2, 4 e 9</text>
+<text class="sub" x="821" y="613">Altar</text>
+<text class="sub" x="711" y="505">Inês</text><text class="sub" x="711" y="710">Pedro</text>
+<circle cx="78" cy="804" r="8" fill="#fff4d8" stroke="#c0662c" stroke-width="4"/><text x="218" y="810">Passagem entre espaços</text>
+<rect class="stair" x="395" y="790" width="28" height="28" rx="6"/><text x="409" y="810">7</text><text x="555" y="810">Acesso ao piso superior</text>
+<path d="M745 804h50" stroke="#1b7a89" stroke-width="6" stroke-dasharray="7 4"/><text x="947" y="810">Ligação virtual ao Cardeal</text>
+</svg>

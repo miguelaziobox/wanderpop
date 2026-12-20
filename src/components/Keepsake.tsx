@@ -1,3 +1,4 @@
+import {MapTools} from './FullscreenButton';
 import {useEffect,useRef} from 'react';
 import type {Map as CityMap} from 'maplibre-gl';
 
@@ -37,5 +38,6 @@ export function Keepsake({en,content,close}:{en:boolean;content:string;close:()=
       <a download="WanderPop-Alcobaca.png" href={content}>{en?'Save postcard':'Guardar postal'} ↓</a>
     </>}
     <button onClick={()=>dialog.current?.close()}>{en?'Close':'Fechar'}</button>
+    <MapTools en={en}/>
   </dialog>
 }

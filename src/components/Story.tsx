@@ -1,4 +1,6 @@
+import {MapTools} from './FullscreenButton';
 import type {Place} from '@/world/Places';
+import {Token} from './TravelBag';
 import localStories from './localStories.json';
 import {useEffect,useRef,useState} from 'react';
 import type {Map as CityMap} from 'maplibre-gl';
@@ -104,7 +106,7 @@ export default function Story({id,place,map,world,hour,en,still,muted,exit}:Prop
     <header>
       <strong>{title}</strong>
       <button onClick={()=>{fail(false);language(1-lang)}}>{t('EN','PT')}</button>
-      {!muted&&<button aria-pressed={voice} onClick={()=>{fail(false);speak(!voice)}}>{voice?'❚❚ ':'▷ '}{t('Narração','Narration')}</button>}
+      {!muted&&<button aria-label={t('Narração','Narration')} aria-pressed={voice} onClick={()=>{fail(false);speak(!voice)}}><Token icon="sound"/><span>{t('Narração','Narration')}</span></button>}
       <button aria-label={t('Sair','Exit')} onClick={()=>exit(false)}>×</button>
     </header>
     <div className="story-window">
@@ -126,5 +128,6 @@ export default function Story({id,place,map,world,hour,en,still,muted,exit}:Prop
         <button className="story-next" onClick={()=>last?exit(true):change(page+1)}>{last?(place?t('Voltar','Back to map'):t('Carimbar','Stamp passport')):page===3?(founding?t('Entrar','Enter church'):t('Ver túmulos','See tombs')):t('Seguinte','Next')} →</button>
       </footer>
     </section>
+    <MapTools en={lang===1}/>
   </dialog>
 }

@@ -3,6 +3,14 @@ import type {StreetClearance} from './StreetClearance';
 import type { WalkGraph } from '@/schemas/citySchema';
 import { LocalGeoProjection } from '@/geo/projections';
 
+export function roadHalfWidth({highway:h,lanes}:WalkGraph['edges'][number]){
+  if(h==='trunk_link')return lanes===1?2.1:3.5;
+  if(h==='primary')return 3.5;
+  if(h==='secondary'||h==='tertiary')return 2.7;
+  if(h==='residential'||h==='unclassified')return 2.1;
+  return ['footway','steps','path'].includes(h) ? .83 : 1.45;
+}
+
 export interface LocalBoundsBox {
   minX: number;
   maxX: number;
@@ -171,16 +179,10 @@ export function buildDrapedRoadVertices(
     if (!insideInner(pa.x, pa.y) || !insideInner(pb.x, pb.y)) continue;
 
     const type=surfaces[edge.osmId??''];
-    const road=['primary','secondary','tertiary','residential','unclassified'].includes(edge.highway);
+    const halfW=roadHalfWidth(edge);
+    const road=halfW>=2.1;
     const kind=type==='asphalt'||(!type&&road)?1:type==='wood'?2:
       ['ground','unpaved','compacted','gravel'].includes(type)?3:0;
-    const halfW =
-      edge.highway === 'primary' ? 3.5 :
-      edge.highway === 'secondary' || edge.highway === 'tertiary'
-        ? 2.7
-        : edge.highway === 'residential' || edge.highway === 'unclassified'
-          ? 2.1
-          : ['footway','steps','path'].includes(edge.highway) ? .83 : 1.45;
 
     const path=['footway','steps','path','pedestrian','cycleway'].includes(edge.highway);
     const target=path?walks:edge.highway==='service'?drives:roads;

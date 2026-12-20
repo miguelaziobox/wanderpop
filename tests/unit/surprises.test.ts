@@ -1,10 +1,37 @@
 import {describe,it,expect} from 'vitest';
 import {atPoint,keys,spots,Surprises} from '@/world/Surprises';
 import {Groves} from '@/world/Groves';
-import {buildingAtHit,fixedTargets,nearestHint} from '@/world/ObjectHints';
+import {buildingAtHit,fixedTargets,nearestHint,hintCollision,placeTargets,hasHintArrow} from '@/world/ObjectHints';
+import {places} from '@/world/Places';
 import {BoxGeometry,Float32BufferAttribute,Mesh,Raycaster,Vector3,InstancedMesh,Matrix4} from 'three';
 
 describe('Environmental surprises',()=>{
+  it('omits trees, folding houses and car horns from the arrow hints',()=>{
+    expect(hasHintArrow('leaves')).toBe(false);
+    expect(hasHintArrow('house')).toBe(false);
+    for(const t of [...fixedTargets(),...placeTargets()])expect(hasHintArrow(t.kind)).toBe(true);
+    expect(hasHintArrow('car')).toBe(false);
+    expect(hasHintArrow('balloon')).toBe(true);
+    expect(hasHintArrow('discovery')).toBe(true);
+  });
+  it('covers the place catalogue without duplicating live game and story entrances',()=>{
+    const live=new Map([['abbey','bells'],['castle','castle'],['stadium','football'],['tennis','tennis'],['artur','cafe']]);
+    const stops=placeTargets(),fixed=fixedTargets();
+    for(const place of places){
+      const action=live.get(place.key);
+      if(action)expect(fixed.some(t=>t.kind===action)).toBe(true);
+      const matches=stops.filter(t=>t.key==='poi:'+place.key);
+      expect(matches).toHaveLength(action?0:1);
+      if(!action)expect(matches[0]).toMatchObject({kind:'place',x:place.x,y:place.y});
+    }
+    expect(stops.some(t=>t.key==='poi:hall')).toBe(true);
+  });
+  it('groups projected hints within the active tap radius',()=>{
+    const stop={u:30,v:25};
+    expect(hintCollision([stop],60,50,42)).toBe(stop);
+    expect(hintCollision([stop],72,25,42)).toBeUndefined();
+    expect(hintCollision([stop],72,25,60)).toBe(stop);
+  });
   it('picks the same building across its roof, sides and facade without capturing empty space',()=>{
     const geometry=new BoxGeometry(300,100,60);
     geometry.setAttribute('buildingIndex',new Float32BufferAttribute(new Array(24).fill(1),1));

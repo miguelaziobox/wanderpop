@@ -1,10 +1,11 @@
 import {useEffect} from 'react';
+import {Token} from './TravelBag';
 import {groups,type Place} from '@/world/Places';
 import './places.css';
 
 import type {Sport} from './match';
 type Props={play:(s:Sport)=>void;preview:(s:Sport|'castle')=>void;place:Place;en:boolean;close:()=>void;read:(id:'local'|'love'|'founding')=>void};
-export function PlaceCard({place:p,en,close,read,preview,play}:Props){
+export function PlaceCard({place:p,en,close,read,preview,play,enter}:Props & {enter?:()=>void}){
   useEffect(()=>{
     const key=(e:KeyboardEvent)=>{if(e.key==='Escape')close()};
     window.addEventListener('keydown',key);
@@ -25,6 +26,7 @@ export function PlaceCard({place:p,en,close,read,preview,play}:Props){
       <button onClick={()=>play(sport)}>{sport==='tennis'?(en?'Play tennis':'Jogar ténis'):(en?'Play football':'Jogar futebol')} →</button>
     </footer>}
     {p.group===0&&<footer>
+      {abbey&&enter&&<button onClick={enter}><Token icon="door"/> {en?'Enter monastery':'Entrar no Mosteiro'}</button>}
       {p.key==='castle'&&<button onClick={()=>preview('castle')}>{en?'Raise castle':'Erguer castelo'}</button>}
       <button onClick={()=>read(love?'love':'local')}>{love?'Pedro & Inês':en?'Open paper story':'Abrir história de papel'} →</button>
       {abbey&&<button onClick={()=>read('founding')}>{en?'The founding':'A fundação'} →</button>}

@@ -62,7 +62,6 @@
 @media(max-width:375px){
  .wp-top-actions .wp-chip-btn{padding:0 6px}
  @media(max-width:335px){.wp-book-btn b{display:none}}
- .wp-topbar .wp-village{width:28px}
 }
 .wp-fold{display:none}
 .wp-street-count{display:block;color:#82502a;margin-top:3px}
@@ -102,3 +101,11 @@
 .wp-seals button:last-child:nth-child(10) svg{width:44px}
 @media(max-height:740px){.wp-seals svg{width:54px}.wp-seals{margin:4px 0}.wp-page{padding:16px}}
 @media(max-height:655px){.wp-seals svg{width:43px}.wp-seals button{padding:4px 1px}}
+.wp-book .abbey-tab{background:#255648;border:0;border-radius:14px;color:#fff3cf;font:700 13px var(--wp-font-sans);padding:8px 12px;align-self:center;cursor:pointer}
+.abbey-collection{margin-top:12px;color:#255648;text-align:center}
+.abbey-collection strong{font:700 20px Georgia,serif}
+.abbey-collection>div{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.abbey-collection>div button{display:flex;align-items:center;gap:7px;text-align:left;padding:5px;border:1px dashed #b89361;background:#fffaea;border-radius:10px;color:#56422f;font:600 12px var(--wp-font-sans);box-shadow:none;opacity:1}
+.abbey-collection button i{border-radius:50%;border:2px dotted currentColor;width:32px;height:32px;flex-shrink:0;display:grid;place-items:center;font:20px Georgia;filter:grayscale(1);opacity:.55}
+.abbey-collection .seen i,.abbey-collection .complete i{opacity:1;filter:none;background:#f8e4ae}
+.abbey-collection>div .complete{color:#1f5141;background:#e0edd8}

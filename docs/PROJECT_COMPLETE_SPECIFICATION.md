@@ -1,6 +1,6 @@
 # WanderPop — Alcobaça: Complete Technical & Creative Build Specification
 
-**Updated 2026-12-16**
+**Updated 2026-12-20**
 Read [START_HERE.md](START_HERE.md) first. Sections 10.12–10.38 describe the app and its release configuration.
 **Repository root** `E:\_apps\WanderPop`  
 **Status** Production build and 180 automated checks across 32 files passed. Live browser checks for Phases 38–40 are pending. The project includes measured and estimated geometry.
@@ -921,3 +921,267 @@ Pushed 0d2f8cb to GitHub main and verified the linked Vercel deployment.
 **Next** Physical tablet QA pending.
 
 **Files** Tablet camera release 0d2f8cb and four project records
+
+<!-- task phase59-child-driving -->
+### 2026-12-17 · alcobaca · done · Child-friendly driving and street signs
+
+Clear moving cars within 32 m while driving. Show named roads on hover in map and car views. Added pedal, camera, walking and menu icons.
+
+**Checks** 209 tests and build passed. Chrome checked named streets, driving and mobile icons.
+
+**Next** Local only. Physical tablet QA pending.
+
+**Files** Traffic, StreetLife, Driver, CityWorld, ObjectHints, Drive, Views, Walk, drive.css, walk.css, flow45.test.ts and project records
+
+<!-- task phase60-yielding-traffic -->
+### 2026-12-17 · alcobaca · done · Coordinate traffic around the driver
+
+Replaced car removal with steering and reverse prediction. Two nearby cars take priority. Others slow or back up along their lane when clear.
+
+**Checks** 212 tests and build passed. Chrome counted 332 traffic cars before, during and after driving.
+
+**Next** Local only. Physical tablet QA pending.
+
+**Files** Traffic.ts, StreetLife.ts, Driver.ts, tests/unit/flow45.test.ts, project records
+
+<!-- task phase61-street-labels -->
+### 2026-12-17 · alcobaca · done · Label every road
+
+Map and dashboard use mapped names or local WP codes with nearby names. Vehicle pavement takes priority over paths.
+
+**Checks** 213 tests and build passed. Chrome checked named and unnamed roads at different zoom levels and in driving mode.
+
+**Next** Local only. WP codes are game references.
+
+**Files** Driver.ts, CityWorld.ts, ObjectHints.ts, Drive.tsx, drive.css, phase37.test.ts and project records
+
+<!-- task phase62-camoes -->
+### 2026-12-17 · alcobaca · done · Correct Rua Luís de Camões
+
+Assigned Rua Luís de Camões to way/119965897 using the reported street and postal location. Unnamed roads show only their WP code.
+
+**Checks** 214 tests and build passed. Chrome checked Camões and Vieira Natividade separately and the driving label.
+
+**Next** Local only. Full street boundaries inferred from the mapped way.
+
+**Files** src/world/Driver.ts, tests/unit/phase37.test.ts and project records
+
+<!-- task phase63-abbey -->
+### 2026-12-17 · alcobaca · done · Monastery interior
+
+Ten stylised 3D rooms, guided walks, 30 finds, PT/EN stories and separate stamps.
+
+**Checks** 217 tests and build passed. Chrome checked progress, guide, re-entry and full EN kitchen.
+
+**Next** Local only. Verify FPS and memory on devices.
+
+**Files** src/abbey, public/stories/abbey, App.tsx, CityWorld.ts, Walk.tsx, PlaceCard.tsx, Passport.tsx, passport.css, styles.css, tests/unit/abbey.test.ts, docs/ABBEY_VISIT.md, docs/START_HERE.md
+
+<!-- task phase64-abbey-plan -->
+### 2026-12-18 · alcobaca · done · Rebuild abbey from references
+
+Remodelled ten interiors, mapped reciprocal passages and routed visits via the cloister.
+
+**Checks** 218 tests and build passed. Chrome checked rooms, walking, guide and 30 finds.
+
+**Next** Local only. Approximate dimensions, virtual Cardinal access.
+
+**Files** src/abbey/{layout,architecture,masonry,paper,interior}.ts, Visit.tsx, visit.css, details.json, tests/unit/abbey.test.ts, docs/ABBEY_VISIT.md, docs/ABBEY_PLAN.svg, docs/START_HERE.md
+
+<!-- task phase65-abbey-card -->
+### 2026-12-18 · alcobaca · done · Cardboard interiors
+
+Shared exterior fibres, curved ribs, layered piers, window light, contact shadows and detailed furnishings.
+
+**Checks** 220 tests and build passed. Chrome checked ten rooms, 30 finds and emulated touch.
+
+**Next** Local only. Measure on physical tablets.
+
+**Files** src/abbey/{cardStock,mouldings,architecture,masonry,paper,interior}.ts, tests/unit/abbey.test.ts, docs/ABBEY_VISIT.md, docs/START_HERE.md
+
+<!-- task phase66-abbey-entry -->
+### 2026-12-18 · alcobaca · done · Abbey entrances
+
+78 m model nave, central pews only, solid dorm landing and animated arrivals.
+
+**Checks** 223 tests and build passed. Chrome checked stairs, door transitions and 30 finds.
+
+**Next** Local only. Verify on tablet.
+
+**Files** src/abbey/{layout,interior,masonry,architecture,cardStock}.ts, tests/unit/abbey.test.ts, docs/ABBEY_VISIT.md, docs/START_HERE.md
+
+<!-- task phase67-ui-concepts -->
+### 2026-12-20 · alcobaca · done · Four UI concepts
+
+Reference images only. Travel bar, fan, paper tabs and backpack. App unchanged.
+
+**Checks** Reviewed tablet and phone mockups. 223 tests last passed in phase 66.
+
+**Next** Await design choice before implementation.
+
+**Files** Preview images in Codex generated_images. No source changes.
+
+<!-- task phase68-travel-bag -->
+### 2026-12-20 · alcobaca · done · Traveller backpack UI
+
+Animated fan, paper and wood controls, compact compass and contextual monastery menu.
+
+**Checks** 227 tests and build passed. Chrome checked PT/EN, touch, reduced motion and vehicles.
+
+**Next** Local preview. Physical device QA pending.
+
+**Files** public/travel-kit.png, src/app/App.tsx, src/components/{TravelBag,Views,CameraAxes,MapControls,FullscreenButton,Story,Drive,Passport,PlaceCard,Walk}.tsx, src/components/travelBag.css, src/abbey/Visit.tsx, src/styles.css, tests/unit/travelBag.test.ts, docs/{ABBEY_VISIT,START_HERE}.md
+
+<!-- task phase69-brand-concepts -->
+### 2026-12-20 · alcobaca · done · Brand previews
+
+Four boards. Monastery plaque, luggage tag, tile and pop-up book.
+
+**Checks** Reviewed tablet and phone concepts.
+
+**Next** Implement selected pop-up book.
+
+**Files** Codex generated_images folder. No app changes.
+
+<!-- task phase70-book-logo -->
+### 2026-12-20 · alcobaca · done · Pop-up book logo
+
+City ribbon on desktop and tablet. Compact artwork on phones.
+
+**Checks** 228 tests and build passed. Chrome checked both cities and six screen sizes.
+
+**Next** Local preview. Physical device QA pending.
+
+**Files** BookLogo.tsx, App.tsx, styles.css, travelBag.css, passport.css, public/pop-up-book*.webp, travelBag.test.ts
+
+<!-- task phase71-market-district -->
+### 2026-12-20 · alcobaca · done · Camões, Brilhante and Gafa
+
+Eight villas, split market frontage, Gafa and blue neighbour. Shared collision plan.
+
+**Checks** 231 tests passed, build OK, five Chrome views.
+
+**Next** Confirm any other missing houses with local photos.
+
+**Files** src/world/MarketDistrict.ts, MarketDetails.ts, StreetLots.ts, ChunkManager.ts, CityWorld.ts, HouseChunkBuilder.ts, Places.ts, Retail.ts, src/schemas/citySchema.ts, tests/unit/{marketDistrict,roads32,phase37}.test.ts. DGT Ortos2018, 2 m MDS/MDT, Mapillary frames 331380318336534, 495398781886683, 153791763423048, 812876886301890, 199326865369931, 221786689408676, 430342035036298, 308460057542607. Estimated villa near (38,582) from street views only. Market parcel divided into five volumes with eaves estimated at 6.15–23.6 m. Gafa estimate 24.6 m. Check overview slots after regeneration.
+
+<!-- task phase72-nave-concepts -->
+### 2026-12-20 · alcobaca · done · Abbey nave concepts
+
+Four concept images. Ivory paper, birch, kraft and pop-up.
+
+**Checks** Visually checked four views.
+
+**Next** Await art direction choice.
+
+**Files** output/mosteiro72/*.png and prompts.txt. No app changes.
+
+<!-- task phase73-kraft-abbey -->
+### 2026-12-20 · alcobaca · done · Abbey concept gallery
+
+Selected kraft nave 03 and nine new room images. No app changes.
+
+**Checks** Ten 1536 × 1024 PNGs and gallery packaged.
+
+**Next** Use kraft as visual reference.
+
+**Files** output/mosteiro73/galeria.html, prompts.txt, 01–10 PNG, output/WanderPop-Mosteiro-Kraft.zip. The images are visual interpretations, not a survey.
+
+<!-- task phase74-kraft-rooms -->
+### 2026-12-20 · alcobaca · done · Kraft rooms
+
+Ten rooms in layered kraft and birch. Furniture unfolds on entry.
+
+**Checks** 234 tests, build, 10 rooms, touch guide and gallery passed.
+
+**Next** Check on physical tablet.
+
+**Files** src/abbey/{reveal,furnishings,azulejo,architecture,cardStock,interior,layout,masonry,mouldings,paper}.ts, tests/unit/abbey.test.ts, docs/{ABBEY_VISIT,START_HERE}.md, output/Mosteiro-WanderPop.html
+
+<!-- task phase75-church-map -->
+### 2026-12-20 · alcobaca · done · Abbey map and church
+
+One church, nine chapels, distinct tombs, St Bernard and map jumps.
+
+**Checks** 235 tests, build, 10 jumps, walking and guide passed.
+
+**Next** Check tablet performance.
+
+**Files** src/abbey/{church,masonry,architecture,layout,interior,cardStock,furnishings,Visit,visit.css,Collection,details.json,stories.json}, tests/unit/abbey.test.ts, docs/{ABBEY_VISIT,START_HERE}.md
+
+<!-- task phase76-map-hints -->
+### 2026-12-20 · alcobaca · done · Map hints
+
+Pinned full screen and added grouped, tappable arrows for city activities.
+
+**Checks** 238 tests and build passed. Chrome desktop and emulated touch checked.
+
+**Next** Check full screen on physical tablets.
+
+**Files** src/app/App.tsx, src/components/{FullscreenButton,Views,Story,Sports,Keepsake,Passport}.tsx, src/components/{mapTools,drive,travelBag}.css, src/styles.css, src/world/{ObjectHints,CityWorld}.ts, tests/unit/{surprises,travelBag}.test.ts, docs/START_HERE.md
+
+<!-- task phase77-detail -->
+### 2026-12-20 · alcobaca · done · Hints and clarity
+
+No tree or folding house arrows. Gentle contrast and sharpening.
+
+**Checks** 239 tests, build, Chrome and touch emulation passed.
+
+**Next** Check on physical tablets.
+
+**Files** index.html, src/styles.css, src/world/ObjectHints.ts, src/components/mapTools.css, tests/unit/surprises.test.ts, docs/START_HERE.md
+
+<!-- task phase78-colour -->
+### 2026-12-20 · alcobaca · done · Colour and hints
+
+No horn arrows. Cool shadows, warm highlights, soft vignette.
+
+**Checks** 239 tests, build and Chrome touch checks passed.
+
+**Next** Check on physical tablets.
+
+**Files** index.html, src/styles.css, src/world/ObjectHints.ts, src/components/mapTools.css, tests/unit/surprises.test.ts, docs/START_HERE.md
+
+<!-- task phase79-focus -->
+### 2026-12-20 · alcobaca · done · Depth of field
+
+Dim macro blur with the same masks. Focus stays bright.
+
+**Checks** 239 tests, build, Chrome and touch emulation passed.
+
+**Next** Check on physical tablets.
+
+**Files** src/styles.css, docs/START_HERE.md
+
+<!-- task phase80-pedro-quarter -->
+### 2026-12-20 · alcobaca · done · D. Pedro I block
+
+Two wings, shops, passage, parking and trees by the school.
+
+**Checks** 240 tests, build and six Chrome views passed.
+
+**Next** Verify estimated heights on site.
+
+**Files** src/world/{PedroQuarter,MarketDistrict,MarketDetails,CityWorld,PublicRealm,SchoolGrounds,CameraGuard}.ts, tests/unit/{marketDistrict,phase37,roads32}.test.ts. DGT Ortos2018 EPSG:3763 and Mapillary 5617659791609885, 778945542677847, 534194427576891, 333270611547682, 1428226100863620, 1164919270637337, 867087347567535, 531093894723231, 1085000092025157. Estimated five floors, eaves 14.95–16.05 m. Manual layout (800,170) rotated 10 degrees, 4.5 m raised link above way/281953897. c_7_1 slot 1 and c_8_1. No source rebuild.
+
+<!-- task phase81-ic9 -->
+### 2026-12-20 · alcobaca · done · EN 8 to IC9
+
+Two slips and 790 m of access to the east edge, cars only.
+
+**Checks** 241 tests, build and four Chrome views passed.
+
+**Next** IC9 junction beyond terrain.
+
+**Files** tools/geo/{alcobaca_ic9,outer_streets,alcobaca_ground}.py, public/city-data/alcobaca/{extra_roads.json,ground34.bin}, src/schemas/citySchema.ts, src/world/{RoadNetwork,RoadDraper,Driver}.ts, tests/unit/roads32.test.ts. OSM city17 ways 849054031, 255788781, 849054030, 849054504, 849054505, 581290539. Run alcobaca_ic9 after outer_streets or use its integrated import before deck export and ground bake. Clip at x=1449. Widths estimated from lanes. Use only finishes 1,3,9 within 20m by 8m cell centre for a local ground patch. Retain prior ground34.json. 17 links, no walk graph change.
+
+<!-- task phase82-open-preview -->
+### 2026-12-20 · alcobaca · done · Open local preview
+
+Opened WanderPop in the Codex browser.
+
+**Checks** Verified title and interactive map controls.
+
+**Next** IC9 junction beyond terrain.
+
+**Files** No application files changed.

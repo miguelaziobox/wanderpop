@@ -62,7 +62,12 @@ for e in graph['edges']+extra['edges']:
     line=sh.LineString([points[a],points[b]])
     if line.length<.025:continue
     w={'primary':3.5,'secondary':2.7,'tertiary':2.7,'residential':2.1,'unclassified':2.1,'steps':.83,'footway':.83,'path':.83}.get(h,1.45)
+    if h=='trunk_link':w=2.1 if e['lanes']==1 else 3.5
     masks.append(line.buffer(w+.30,quad_segs=4))
+    if h=='trunk_link':
+        # Grass shoulders, no pavement on the access road.
+        verges.append(line.buffer(w+2,quad_segs=4))
+        continue
     way=ways.get(int((e.get('osmId') or '0').split('/')[-1]),{})
     t=way.get('tags',{})
     side=t.get('sidewalk','')

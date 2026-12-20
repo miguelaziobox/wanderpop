@@ -1,0 +1,112 @@
+.abbey-visit{
+  --paper:#fff3d8;--ink:#1d473e;--edge:#bf8b50;
+  padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right));
+  color:var(--ink);background:linear-gradient(#44211242,transparent 19%,transparent 73%,#2d170f4a);
+  cursor:grab;overflow:hidden
+}
+.abbey-visit header,.abbey-visit nav,.abbey-visit footer,.abbey-caption>div{display:flex;align-items:center;gap:8px}
+.abbey-visit header,.abbey-visit footer,.abbey-visit aside,.abbey-caption{pointer-events:none;position:relative;z-index:3}
+.abbey-visit button,.abbey-visit .camera-pad{pointer-events:auto}
+.abbey-visit header{justify-content:space-between}
+.abbey-visit header strong,.abbey-caption,.abbey-visit article,.abbey-award{
+  padding:12px 20px;background:#fff2d6f7;border-radius:17px;border:1px solid var(--edge);
+  box-shadow:0 4px 0 #876245,0 9px 22px #31221442;text-align:center
+}
+.abbey-visit header strong,.abbey-caption strong{font:italic 700 clamp(18px,2.1vw,26px)/1.1 Georgia,serif}
+.abbey-visit button{min-width:44px;min-height:44px;padding:10px 14px;background:var(--paper);font-weight:750}
+.abbey-visit button:is(:hover,[data-held],[aria-current=true]),.abbey-actions button:first-child{background:var(--ink);color:var(--paper)}
+.abbey-visit button:active{transform:translateY(2px)}
+.abbey-visit button[hidden]{display:none}
+.abbey-visit nav button{font-size:19px}
+.abbey-visit button span{font-size:14px;margin-left:7px}
+.abbey-visit aside{position:absolute;right:18px;top:24%;display:grid;gap:9px}
+.abbey-visit aside>button,.abbey-visit .wp-zoom-btn{font-size:22px;border-radius:50%;width:46px;height:46px;padding:0}
+.abbey-visit footer{position:absolute;inset:auto 18px max(22px,env(safe-area-inset-bottom));align-items:end;justify-content:space-between}
+.abbey-pad{display:grid;grid-template-columns:repeat(3,clamp(46px,6vw,61px));gap:5px}
+.abbey-pad button{height:clamp(46px,8vh,58px);font-size:26px;padding:0}
+.abbey-pad button:first-child{grid-column:2;grid-row:1}
+.abbey-pad button:nth-child(2){grid-area:2/1}
+.abbey-pad button:nth-child(3){grid-area:2/3}
+.abbey-pad button:last-child{grid-area:2/2}
+.abbey-actions{display:grid;gap:9px}
+.abbey-actions button{font-size:16px;text-align:left}
+.abbey-visit .abbey-marker{position:absolute;top:0;left:0;padding:0;border-radius:50%;background:#a44822;color:#ffebaa;border:3px solid #fff3cd;box-shadow:0 0 0 4px #f4c66477,0 5px 12px #50331da6;font-size:23px}
+.abbey-scrim{position:absolute;inset:0;background:#1a2c2f80;display:grid;place-items:center;z-index:5;cursor:default}
+.abbey-visit article{width:min(565px,94vw);max-height:92dvh;overflow:auto;touch-action:pan-y;padding:16px;box-sizing:border-box}
+.abbey-visit article header strong{background:none;box-shadow:none;border:0;padding:0}
+.abbey-plan{position:relative;aspect-ratio:2;background:#e8d7af;border-radius:10px;margin:12px auto;width:min(100%,46vh)}
+.abbey-plan button{position:absolute;padding:0;box-shadow:none;min-width:0;min-height:0;border-radius:4px;font:700 16px Georgia}
+.abbey-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.abbey-list button{font-size:13px;padding:5px;box-shadow:none;text-align:left;border-radius:8px}
+.abbey-visit .abbey-find{display:block;width:100%;margin:12px 0}
+.abbey-visit .abbey-resume,.abbey-award{position:absolute;top:16%;left:50%;translate:-50% 0;z-index:3}
+.abbey-caption{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(640px,92vw);box-sizing:border-box}
+.abbey-caption p{font:600 clamp(15px,2vw,20px)/1.38 Georgia,serif;margin:0 auto 13px;text-wrap:balance}
+.abbey-caption>div{justify-content:center;flex-wrap:wrap}
+.abbey-caption strong{display:block;margin-bottom:12px}
+.abbey-caption button{background:#225547;color:var(--paper);padding:8px 12px}
+@media(max-width:780px){
+  .abbey-visit nav span{display:none}
+  .abbey-visit{padding:10px}
+  .abbey-visit header{gap:5px}
+  .abbey-visit nav{gap:4px}
+  .abbey-visit header strong{padding:9px;font-size:16px}
+  .abbey-visit header button{padding:6px;font-size:13px}
+  .abbey-visit aside{right:10px}
+  .abbey-visit footer{left:10px;right:10px}
+  .abbey-actions button{padding:8px;font-size:13px}
+  .abbey-caption{padding:10px}
+  .abbey-caption>div{gap:5px}
+  .abbey-caption button{padding:5px 8px}
+}
+@media(max-height:520px){
+  .abbey-visit aside{display:flex;right:12px;top:22%;gap:5px}
+  .abbey-visit .camera-pad{right:56px;top:0}
+  .abbey-actions{display:flex;flex-wrap:wrap;justify-content:end}
+  .abbey-caption{bottom:9px;padding:8px}
+  .abbey-caption p{font-size:14px;margin-bottom:4px}
+}
+
+.abbey-visit .abbey-door{background:#215447;font:700 15px Georgia;color:white;border:2px solid #fff3d8;box-shadow:0 2px 6px #30201066}
+.abbey-visit .abbey-plan{aspect-ratio:1.55;width:min(100%,52vh);background:#d7c299}
+.abbey-north{position:absolute;top:8%;left:5%;font:bold 17px Georgia}
+.abbey-plan button:is([data-zone="3"],[data-zone="9"]){background:#b4c797}
+.abbey-plan button:is([data-zone="3"],[data-zone="9"])::before{
+  content:"";position:absolute;inset:8%;border:3px double currentColor;border-radius:4px;opacity:.38;
+  background:linear-gradient(90deg,transparent 47%,#fff5cd 47% 53%,transparent 53%),
+    linear-gradient(transparent 46%,#fff5cd 46% 54%,transparent 54%);pointer-events:none
+}
+.abbey-plan button[data-zone="0"]::before,.abbey-plan button[data-zone="0"]::after{
+  content:"";position:absolute;left:3%;right:3%;top:13%;height:4px;
+  background:radial-gradient(circle,currentColor 1.5px,transparent 2px) 0 0/8.333% 100%;opacity:.65
+}
+.abbey-plan button[data-zone="0"]::after{top:auto;bottom:13%}
+.abbey-plan button[data-zone="6"]{background:#f2d69f}
+.abbey-visit .abbey-atlas .abbey-plan button[data-zone="6"]{border:2px dashed #a77845}
+.abbey-key{display:flex;justify-content:center;gap:15px;margin-bottom:8px;font-size:13px;font-weight:bold}
+.abbey-key span:last-child{color:#96461e}
+.abbey-visit article button[data-door=true]:not(:hover){background:#ffdf9e;border-color:#a34a24;color:#773218}
+.abbey-visit .abbey-plan button[aria-current=true]{background:var(--ink);color:var(--paper);outline:2px solid var(--ink);z-index:1}
+.abbey-links,.abbey-treasures{display:flex;gap:7px}
+.abbey-links{flex-shrink:0}
+.wp-shell .abbey-visit>header .abbey-links button[data-testid=abbey-quick-map]:not([aria-pressed=true]){background:var(--fibres),#18574c;color:#fff4d7}
+.abbey-visit .abbey-atlas{width:min(910px,96vw)}
+.abbey-atlas-body{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:20px;margin-top:8px}
+.abbey-visit .abbey-plan{width:100%;margin:0 auto 10px}
+.abbey-visit .abbey-plan button{padding:0;min-height:0;min-width:0;border:1px solid #ba8c50}
+.abbey-visit .abbey-plan .abbey-apse{left:73%;top:70%;height:21%;width:18%;border-radius:0 50% 50% 0;background:repeating-radial-gradient(circle at 43% center,#fceaca 0 14%,#d1ae81 15% 17%)}
+.abbey-atlas .abbey-treasures button{flex:1;padding:5px 2px;font:700 14px/1.1 Georgia,serif}
+.abbey-treasures .kit-art{display:block;width:28px;margin:0 auto 3px}
+.abbey-atlas .abbey-list button{font-size:14px;min-height:54px}
+@media(max-width:735px) and (orientation:portrait){
+  .abbey-atlas-body{grid-template-columns:1fr;gap:14px}
+  .abbey-visit .abbey-plan{width:min(100%,42vh)}
+  .abbey-atlas .abbey-list button{font-size:13px;min-height:44px}
+}
+@media(max-height:530px){
+  .abbey-visit .abbey-atlas{padding:8px 12px 14px}
+  .abbey-visit .abbey-plan{width:min(100%,64vh)}
+  .abbey-atlas-body{gap:10px}
+  .abbey-atlas .abbey-list button,.abbey-atlas .abbey-treasures button{font-size:12px;min-height:44px}
+  .abbey-key{gap:7px;font-size:11px}
+}

@@ -21,6 +21,8 @@
 .wp-walk .walk-center{position:absolute;left:50%;bottom:0;transform:translateX(-50%);flex-direction:column;gap:9px}
 .walk-center span{font-size:12px;padding:5px 12px}
 .wp-walk .walk-auto{font:700 14px var(--wp-font-sans)}
+.wp-walk .walk-auto b{display:block}
+@media(max-width:630px){.wp-walk .walk-center button{flex-direction:column;gap:0;padding:4px 9px}}
 .wp-walk .walk-auto[aria-pressed=true]{color:white;background:#a24027}
 @media(max-width:1020px),(pointer:coarse){.walk-center span{display:none}}
 @media(max-width:900px),(pointer:coarse) and (max-width:970px){

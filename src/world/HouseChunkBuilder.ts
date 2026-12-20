@@ -7,6 +7,8 @@ import {baseTravel,capTravel,type Travel} from './Plywood';
 import {palacete,rinoId} from './Palacete';
 import {civicModel,marketId,courtId} from './Civic';
 import {observedFronts} from './ObservedFronts';
+import {districtBlock} from './MarketDistrict';
+import {districtDetails} from './MarketDetails';
 import type {Frontage} from './Frontage';
 import {churches,church} from './CardModel';
 import { squareLamps,terraces } from './squareLamps';
@@ -249,7 +251,9 @@ export function buildHouseChunk(
     const design=designFor(b.id,b.areaM2??0,b.heightM,profile,civic);
     const original=kit.fronts?.[b.id],observed=observedFronts[b.id];
     const lot=streetLot(b),cut=lot===true?undefined:lot;
-    const plan=fitFront(original&&observed?{...original,...observed}:original,cut);
+    const block=districtBlock(b);
+    const plan=block?.plan??fitFront(original&&observed?{...original,...observed}:original,cut);
+    if(block)design.slope=block.slope??.29;
     if(plan?.trim)design.trim=plan.trim;
     // These three adjacent gables face the square. Orient the ridge along the eaves.
     const facingSquare=/^osm_way_60330625[012]$/.test(b.id);
@@ -323,7 +327,7 @@ export function buildHouseChunk(
     // Imported landmark details have no explicit crease. Bind each face to
     // the closest supporting wall instead of turning the entire landmark.
     const folds:Crease[]=[];
-    if(lod&&!campus&&(venue||shop||civicSite||b.id===rinoId||churches[b.id]||b.id==='osm_way_509658972')){
+    if(lod&&!campus&&(block||venue||shop||civicSite||b.id===rinoId||churches[b.id]||b.id==='osm_way_509658972')){
       for(let i=0;i<rim.length;i++){
         const [x,y]=rim[i],[u,v]=rim[(i+1)%rim.length],len=Math.hypot(u-x,v-y);
         if(len>1.8)folds.push([(v-y)/len,(x-u)/len,x,y]);
@@ -396,7 +400,9 @@ export function buildHouseChunk(
     }else if(b.id==='osm_way_509658972' && kit.materials){
       chalet(kit.materials,center.x-anchor.x,center.y-anchor.y,Math.max(...ground)-.2,emit);
     }else{
-      paperFootprint(rings,base,top,wall,roof,emit,lod,b.id==='osm_way_1120306742',cut?undefined:kit.roofs?.[b.id],anchor.x,anchor.y,heritage,kit.sampleGround,design,plan,b.id,!!lot);
+      const planes=cut||block?.outline?undefined:kit.roofs?.[b.id];
+      paperFootprint(rings,base,top,wall,roof,emit,lod,b.id==='osm_way_1120306742',planes,anchor.x,anchor.y,heritage,kit.sampleGround,design,plan,b.id,!!lot);
+      if(block)districtDetails(b.id,rim,top,roof,(x,y)=>kit.sampleGround?.(anchor.x+x,anchor.y+y)??base,emit);
     }
     if(lod&&shop&&!shop.wall)store(shop,rings,base,top,(x,y)=>kit.sampleGround?.(anchor.x+x,anchor.y+y)??base,emit,plan?.front);
     for(const shape of cut?.shapes.slice(1)??[]){

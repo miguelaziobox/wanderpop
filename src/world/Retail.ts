@@ -10,13 +10,14 @@ export const retail:Record<string,Shop>={
   osm_way_980225944:{name:'CONTINENTE',edge:6,wall:'#fff4db',band:'#b73333',height:8.6},
   osm_way_1096667576:{name:'ALDI',edge:3,wall:'#918d83',band:'#28528a',height:6.8},
   osm_way_863755859:{name:'SPAR',edge:3,band:'#982f32'},
-  osm_way_278570748:{name:'AUCHAN',edge:7,band:'#453d3c'},
+  osm_way_278570748:{name:'CENTRO COMERCIAL GAFA',edge:7,band:'#34363d'},
   osm_way_1120540617:{name:'DESPENSA',edge:-1,band:'#557956'}
 };
 // Five rows of three-bit strokes. Cut lettering shares the chunk draw call.
 const letters:Record<string,number[]>={B:[6,5,6,5,6],A:[2,5,7,5,5],C:[7,4,4,4,7],D:[6,5,5,5,6],E:[7,4,6,4,7],G:[7,4,5,5,7],
   H:[5,5,7,5,5],I:[7,2,2,2,7],L:[4,4,4,4,7],M:[5,7,7,5,5],N:[5,7,7,7,5],O:[7,5,5,5,7],
   P:[7,5,7,4,4],R:[6,5,6,5,5],S:[7,4,7,1,7],T:[7,2,2,2,2],U:[5,5,5,5,7],V:[5,5,5,5,2],Z:[7,1,2,4,7]};
+letters.F=[7,4,6,4,4];
 export function sign(m:Cards,shop:Pick<Shop,'name'|'wall'|'band'>,z:number,width:number,scale=shop.wall?.28:.15){
   const u=Math.min(scale,width/(shop.name.length*4+3)),w=(4*shop.name.length+2)*u;
   m.box(0,-.32,z,w,.16,7*u,shop.band);
@@ -76,7 +77,7 @@ export function store(shop:Shop,rings:Rings,base:number,top:number,ground:(x:num
       m.box(u,v,bottom,.22,.22,sill-bottom,dark);
     }
     const plaque=shop.name==='SPAR'?m.at(-size*.13,0,0):m;
-    sign(plaque,shop,sill+.05,size);
+    sign(plaque,shop,sill+.05,size,shop.name==='CENTRO COMERCIAL GAFA'?.19:undefined);
     if(shop.name==='LIDL'||shop.name==='ALDI'){
       const lidl=shop.name==='LIDL',u=-size*.36;
       m.box(u,-.28,sill-.04,2.4,.15,2.4,lidl?'#285291':'#e16433');

@@ -1,7 +1,8 @@
 import {CameraGuard} from './CameraGuard';
+import {pedroCars} from './PedroQuarter';
 import {placeForBuilding,placeByKey,openSpace} from './Places';
 import {groundInlays} from './GroundInlays';
-import {Driver,driveSegments,type CarChoice,type Controls} from './Driver';
+import {Driver,driveSegments,streetAt,streetLabel,type CarChoice,type Controls,type Segment} from './Driver';
 import {Airspace,BalloonFlight,square,type FlightKey} from './BalloonFlight';
 import {Balloon} from './Balloon';
 import {fitOverview} from './StreetLots';
@@ -103,6 +104,11 @@ export class CityWorldLayer implements CustomLayerInterface {
   private backdrop=new PaperSky();
   readonly surprises=new Surprises();
   private hints?:ObjectHints;
+  private showHints=false;
+  setHintsVisible(visible:boolean){
+    this.showHints=visible;
+    this.map?.triggerRepaint();
+  }
   private hintTrees:number[][]=[];
   private showing=false;
   played=false;
@@ -179,6 +185,9 @@ export class CityWorldLayer implements CustomLayerInterface {
   private scene = new THREE.Scene();
   private worldContentGroup = new THREE.Group();
   private drapedRoadsGroup = new THREE.Group();
+  private streetSegments:Segment[]=[];
+  private drivingSegments:Segment[]=[];
+  private streetTiles:THREE.Mesh[]=[];
   private walkGraphDebugGroup = new THREE.Group();
   private drapedRoadGeos: THREE.BufferGeometry[] = [];
 
@@ -484,8 +493,7 @@ export class CityWorldLayer implements CustomLayerInterface {
     if(this.tour||this.flight)return;
     if(!this.map||!this.life||!this.paving)return;
     const {lng,lat}=this.map.getCenter(),p=this.projection.lonLatToLocal(lng,lat);
-    const roads=driveSegments({nodes:[...this.walkGraphData.nodes,...this.extraRoads.nodes],
-      edges:[...this.walkGraphData.edges,...this.extraRoads.edges]},this.projection);
+    const roads=this.drivingSegments;
     const traffic=this.life.traffic;
     if(choice?.agent!==undefined)traffic.take(choice.agent);
     const driver=new Driver((x,y)=>this.sampleDrivingSurface(x,y),this.space,traffic,roads,choice);
@@ -557,6 +565,9 @@ export class CityWorldLayer implements CustomLayerInterface {
     this.clearance=new StreetClearance();
     if(this.realmData)reserveGardenWalks(this.clearance);
     const graph={nodes:[...this.walkGraphData.nodes,...this.extraRoads.nodes],edges:[...this.walkGraphData.edges,...this.extraRoads.edges]};
+    this.streetSegments=driveSegments(graph,this.projection,true);
+    this.drivingSegments=this.streetSegments.filter(segment=>!segment.pedestrian);
+    this.streetTiles=[];
     const connect=grade?makeRoadNetwork(graph,this.projection,roadGrade(grid,this.projection),this.realmData?.surfaces??{},this.clearance):null;
     this.terrain.loadGrid(grid,this.projection);
     const ground=(x:number,y:number)=>this.terrain.sampleElevationAtLocal(x,y,true);
@@ -606,6 +617,7 @@ export class CityWorldLayer implements CustomLayerInterface {
       for(const tile of surfaceTiles(sGeo)) {
         this.drapedRoadGeos.push(tile);
         const surface=new THREE.Mesh(tile,sMat);
+        this.streetTiles.push(surface);
         surface.receiveShadow=true;
         this.drapedRoadsGroup.add(surface);
       }
@@ -652,12 +664,12 @@ export class CityWorldLayer implements CustomLayerInterface {
       }
 
       if(urban) this.materials.addGroundShade();
-      if(realm&&details)realm.groundDetails=details;
+      if(realm&&details)realm.groundDetails={...details,pedro:true,cars:[...details.cars,...pedroCars]};
       this.realmData=realm;
       this.terrainLod.setHasMeasuredDgtTerrain(true);
       this.buildDrapedRoads(grid,urban&&this.manifest.cityId==='alcobaca');
       if(overview) {
-        fitOverview(overview);
+        if(this.manifest.cityId==='alcobaca')fitOverview(overview);
         this.space.buildings(overview);
         if(this.manifest.cityId==='alcobaca'){
           const ground=(x:number,y:number)=>this.terrain.sampleElevationAtLocal(x,y,true);
@@ -696,7 +708,8 @@ export class CityWorldLayer implements CustomLayerInterface {
     this.protectCamera();
     if(this.manifest.cityId==='alcobaca'&&this.buildingMode==='houses'){
       this.hints=new ObjectHints(map.getContainer(),t=>{
-        if(t.kind==='place')this.callbacks.onPlace?.(t.key.slice(4));
+        if(t.kind==='balloon')this.callbacks.onBalloon?.();
+        else if(t.kind==='place')this.callbacks.onPlace?.(t.key.slice(4));
         else if(t.kind==='house'){
           this.houseMaterial?.userData.motion.set(0,0,0,hash01(t.key));
           this.surprises.cue('house');
@@ -1105,8 +1118,28 @@ export class CityWorldLayer implements CustomLayerInterface {
     }
   }
 
+  private streetUnderRay(hits:THREE.Intersection[],terrainHit?:THREE.Intersection){
+    if(!this.drapedRoadsGroup.visible)return '';
+    const road=this.raycaster.intersectObjects(this.streetTiles,false)[0];
+    if(!road||road.distance>Math.min(hits[0]?.distance??Infinity,terrainHit?.distance??Infinity)+.35)return '';
+    const point=this.worldContentGroup.worldToLocal(road.point);
+    const roads=this.sampleDrivingSurface(point.x,point.y)!==undefined?this.drivingSegments:this.streetSegments;
+    return streetLabel(streetAt(roads,point.x,point.y),useWanderPopStore.getState().locale==='en');
+  }
+
+  drivingStreetAt(x:number,y:number){
+    if(!this.map||!this.hasProjMatrix)return '';
+    const {hits,terrainHit}=this.traceScreen(x,y,false);
+    return this.streetUnderRay(hits,terrainHit);
+  }
+
   private hintAt(x:number,y:number){
-    const {hits,terrainHit,surprise,balloon}=this.traceScreen(x,y,true);
+    const detailed=this.map!.getZoom()>=16.25;
+    const {hits,terrainHit,surprise,balloon}=this.traceScreen(x,y,detailed);
+    if(!detailed){
+      const name=this.streetUnderRay(hits,terrainHit);
+      return name?{street:true as const,name}:undefined;
+    }
     if(balloon)return 'balloon' as const;
     if(surprise)return surprise.kind;
     for(const hit of hits){
@@ -1114,6 +1147,8 @@ export class CityWorldLayer implements CustomLayerInterface {
       const rec=buildingAtHit(hit);
       if(rec)return rec.id==='osm_way_1120306742'?'bells' as const:placeForBuilding(rec.id)??'house' as const;
     }
+    const name=this.streetUnderRay(hits,terrainHit);
+    if(name)return {street:true as const,name};
     const park=terrainHit&&openSpace(this.worldContentGroup.worldToLocal(terrainHit.point.clone()));
     if(park)return placeByKey(park);
   }
@@ -1197,8 +1232,24 @@ export class CityWorldLayer implements CustomLayerInterface {
     return null;
   }
 
+  private indoor?:{scene:THREE.Scene;camera:THREE.PerspectiveCamera};
+  showInterior(view?:{scene:THREE.Scene;camera:THREE.PerspectiveCamera}){
+    this.indoor=view;
+    this.hints?.clear();
+    this.lastFrameMs=performance.now();
+    this.map?.triggerRepaint();
+  }
+  paintInterior(){if(this.indoor)this.map?.triggerRepaint()}
+
   render(_gl: WebGLRenderingContext, options: CustomRenderMethodInput): void {
     if (!this.renderer || !this.map) return;
+    if(this.indoor){
+      this.renderer.resetState();
+      this.renderer.setViewport(0,0,_gl.drawingBufferWidth,_gl.drawingBufferHeight);
+      this.renderer.clear(true,true,true);
+      this.renderer.render(this.indoor.scene,this.indoor.camera);
+      return;
+    }
 
     const renderStart = performance.now();
     const rawDtMs = renderStart - this.lastFrameMs;
@@ -1266,7 +1317,8 @@ export class CityWorldLayer implements CustomLayerInterface {
     }
     if(this.square)this.square.visible=zoom>=17 && this.terrain.root.visible;
     if(this.balloon){
-      if(flight||(!tour&&!this.driver&&zoom>=16.25&&this.terrain.root.visible&&!this.storyNave?.visible))
+      const onMap=zoom>=16.25||(this.showHints&&this.drapedRoadsGroup.visible);
+      if(flight||(!tour&&!this.driver&&onMap&&this.terrain.root.visible&&!this.storyNave?.visible))
         this.balloon.update(this.launchHeight(),flight);
       else this.balloon.mesh.visible=false;
     }
@@ -1507,12 +1559,13 @@ export class CityWorldLayer implements CustomLayerInterface {
       this.map.triggerRepaint();
     this.renderer.render(this.scene, this.camera);
     if(this.hints){
-      if(!this.driver&&!tour&&!flight&&zoom>=16.25&&this.realm?.root.visible){
+      if(!this.driver&&!tour&&!flight&&this.drapedRoadsGroup.visible){
         const canvas=this.map.getCanvas();
         this.hints.draw(this.lastProjMatrix,this.worldContentGroup.matrixWorld,canvas.clientWidth,canvas.clientHeight,
           zoom,pitch,store.locale==='en',(x,y)=>this.terrain.sampleElevationAtLocal(x,y,true),
           zoom>=18.6?this.chunkManager.getDetailedBuildings():[],(lon,lat)=>this.projection.lonLatToLocal(lon,lat,0),
-          this.life?.root.children[0] as THREE.InstancedMesh,this.life?.carSources);
+          this.life?.root.children[0] as THREE.InstancedMesh,this.life?.carSources,this.showHints,
+          this.balloon?.mesh.visible?this.balloon.mesh.position:undefined);
       }else this.hints.clear();
     }
 

@@ -3,7 +3,7 @@ import type {LocalGeoProjection} from '@/geo/projections';
 import type {RoadGrade} from './RoadGrade';
 import type {StreetClearance} from './StreetClearance';
 import {RoadClip} from './RoadClip';
-import {buildDrapedRoadVertices} from './RoadDraper';
+import {buildDrapedRoadVertices,roadHalfWidth} from './RoadDraper';
 
 type Point={x:number;y:number};
 type Node=Point & {links:Link[];width:number;kind:number};
@@ -85,7 +85,7 @@ export function makeRoadNetwork(graph:Pick<WalkGraph,'nodes'|'edges'>,proj:Local
     const key=e.from<e.to?e.from+':'+e.to:e.to+':'+e.from;
     if(seen.has(key))continue;
     seen.add(key);
-    const width=h==='primary'?3.5:h==='secondary'||h==='tertiary'?2.7:h==='residential'||h==='unclassified'?2.1:1.45;
+    const width=roadHalfWidth(e);
     const type=surfaces[e.osmId??''];
     const kind=type==='asphalt'||(!type&&width>=2.1)?1:type==='wood'?2:
       ['ground','unpaved','compacted','gravel'].includes(type)?3:0;

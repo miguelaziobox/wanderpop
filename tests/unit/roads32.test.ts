@@ -1,6 +1,6 @@
 import {groundInlays} from '@/world/GroundInlays';
 import {streetObstacles} from '@/world/streetObstacles';
-import {Driver,driveSegments} from '@/world/Driver';
+import {Driver,driveSegments,streetAt,streetLabel} from '@/world/Driver';
 import {WalkSpace} from '@/world/WalkSpace';
 import {FootTour,views as cameras} from '@/world/FootTour';
 import {views as cityViews} from '@/components/Views';
@@ -9,6 +9,8 @@ import {Traffic} from '@/world/Traffic';
 import {PublicRealm,reserveGardenWalks} from '@/world/PublicRealm';
 import {StreetLife} from '@/world/StreetLife';
 import {fitStreetLot,streetLot,fitOverview} from '@/world/StreetLots';
+import {blocks,districtBuildings} from '@/world/MarketDistrict';
+import {pedroCars} from '@/world/PedroQuarter';
 import {HouseLibrary} from '@/world/houseLibrary';
 import {buildHouseChunk} from '@/world/HouseChunkBuilder';
 import {mkdirSync,readdirSync} from 'node:fs';
@@ -46,9 +48,37 @@ it('excludes raised walkways from the wheel height query',()=>{
   expect(surface(.2,.2,true)).toBeCloseTo(1);
 });
 
+it('joins both EN 8 roundabout slips to the IC9 approach without routing walkers there',()=>{
+  const extra:WalkGraph=read('extra_roads'),walk:WalkGraph=read('pedestrian_graph');
+  const links=extra.edges.filter(e=>e.name==='Acesso ao IC9');
+  const ring=extra.edges.filter(e=>e.osmId==='way/119965828');
+  const slips=links.filter(e=>e.lanes===1);
+  expect(slips.map(e=>[e.from,e.to])).toEqual([
+    [ring[0].from,'n_5322579562'],
+    ['n_5322579562','n_7921646117'],
+    ['n_7921646117',ring.at(-1)!.to],
+  ]);
+  expect(walk.edges.some(e=>e.highway==='trunk_link')).toBe(false);
+  const shared=links.filter(e=>e.lanes===2);
+  let node='n_5322579562';
+  for(const edge of shared){
+    expect(edge.from).toBe(node);
+    node=edge.to;
+  }
+  expect(node).toBe('ic9_east');
+  const roads=driveSegments(extra,proj);
+  for(const [x,y] of [[944,77],[1070,284],[1448,604]]){
+    const street=streetAt(roads,x,y);
+    expect(streetLabel(street,false)).toBe('Acesso ao IC9');
+    expect(streetLabel(street,true)).toBe('IC9 access road');
+  }
+});
+
 it('checks the full Alcobaca driving network',()=>{
   const graph:WalkGraph=read('pedestrian_graph'),extra=read('extra_roads'),realm=read('realm');
   realm.groundDetails=read('ground34');
+  realm.groundDetails.pedro=true;
+  realm.groundDetails.cars.push(...pedroCars);
   graph.nodes.push(...extra.nodes);graph.edges.push(...extra.edges);
   const grid:TerrainGrid=read('urban_grid');
   gradeArcade(grid);gradeWestFront(grid);gradeCourts(grid);
@@ -190,7 +220,7 @@ it('checks the full Alcobaca driving network',()=>{
       }
     }
   }
-  expect(total).toBe(9652);
+  expect(total).toBe(9686);
   expect(peak).toBeGreaterThan(.15);
   expect(peak).toBeLessThan(.2);
   expect(steep).toBeGreaterThan(0);
@@ -201,7 +231,8 @@ it('checks the full Alcobaca driving network',()=>{
   const overlaps=new Map<string,number>();
   for(const file of readdirSync('public/city-data/alcobaca/chunks')){
     if(!file.endsWith('.json'))continue;
-    const buildings=read('chunks/'+file.slice(0,-5)).buildings.map((b:BuildingRecord)=>fitStreetLot(b,proj)).filter(streetLot);
+    const lots=read('chunks/'+file.slice(0,-5)).buildings.map((b:BuildingRecord)=>fitStreetLot(b,proj));
+    const buildings=districtBuildings(lots,proj).filter(b=>streetLot(b)||blocks[b.id]);
     if(!buildings.length)continue;
     checked+=buildings.length;
     for(const b of buildings){

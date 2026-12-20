@@ -1,6 +1,7 @@
 import {parkDetails} from './Parks';
 import {rinoGate} from './Palacete';
 import {schoolGrounds} from './SchoolGrounds';
+import {pedroGround} from './PedroQuarter';
 import {gardenDetails} from './GardenDetails';
 import {cafeGlass} from './GardenCafe';
 import {StreetClearance} from './StreetClearance';
@@ -14,7 +15,7 @@ import type {Point} from './PaperFootprint';
 export type XY=[number,number];
 export type Ground=(x:number,y:number)=>number;
 export interface RealmData {
-  groundDetails?:{cars:[number,number,number][];beds:[number,number,number][];bays:number};
+  groundDetails?:{cars:[number,number,number][];beds:[number,number,number][];bays:number;pedro?:boolean};
   courts:XY[][]; field:XY[]; bridges:[XY[],number,boolean][];
   art:[number,number,number][]; crossings:[number,number,number][];
   surfaces:Record<string,string>; routes:[XY[],number,boolean][];
@@ -239,6 +240,7 @@ export class PublicRealm {
     }
     sports(m,g,data);
     schoolGrounds(m,g,clearance);
+    if(data.groundDetails?.pedro)pedroGround(m,g);
     for(const [id,x,y] of data.art){
       space?.add(x,y,x,y,1.12);
       const size=id===2847122669?1.34:1;

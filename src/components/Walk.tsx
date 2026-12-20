@@ -1,4 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
+import {Token} from './TravelBag';
 import {PadInputs} from './padInputs';
 import {views,paces,type FootTour,type WalkKeys,type WalkView} from '@/world/FootTour';
 import type {CityWorldLayer} from '@/world/CityWorld';
@@ -14,7 +15,8 @@ const icons={
   eyes:'M2 12Q12-2 22 12Q12 26 2 12zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0'
 };
 
-export function Walk({world,tour,en,exit}:{world:CityWorldLayer;tour:FootTour;en:boolean;exit:()=>void}){
+export function Walk({world,tour,en,exit,enter}:{world:CityWorldLayer;tour:FootTour;en:boolean;exit:()=>void;enter?:()=>void}){
+  const [atDoor,setAtDoor]=useState(false);
   const pointer=useRef<{id:number;x:number;y:number}|null>(null);
   const inputs=useRef(new PadInputs<keyof WalkKeys>());
   const [view,setView]=useState(tour.view),[pace,setPace]=useState(tour.pace);
@@ -54,6 +56,7 @@ export function Walk({world,tour,en,exit}:{world:CityWorldLayer;tour:FootTour;en
         world.tourFrame((now-last)/1000,{forward:auto.current||held.has('forward'),back:held.has('back'),
           left:held.has('left'),right:held.has('right')});
         if(auto.current&&tour.blocked)continuous(false);
+        if(enter)setAtDoor(Math.hypot(tour.x+124,tour.y+42)<12);
         const metres=Math.floor(tour.distance);
         if(metres!==displayed){displayed=metres;setMetres(metres)}
       }
@@ -87,6 +90,7 @@ export function Walk({world,tour,en,exit}:{world:CityWorldLayer;tour:FootTour;en
       p.x=e.clientX;p.y=e.clientY;
     }}
     onLostPointerCapture={e=>{if(pointer.current?.id===e.pointerId)pointer.current=null}}>
+    {atDoor&&<button className="abbey-enter" onClick={enter}><Token icon="door"/> {en?'Enter monastery':'Entrar no Mosteiro'}</button>}
     <div className="walk-top">
       <button onClick={exit} title="Esc" data-testid="walk-exit">✕ {en?'Exit':'Sair'}</button>
       <div className="walk-options" role="group" aria-label={en?'Camera':'Câmara'}>
@@ -101,13 +105,17 @@ export function Walk({world,tour,en,exit}:{world:CityWorldLayer;tour:FootTour;en
       <div className="walk-center">
         <div className="walk-options" role="group" aria-label={en?'Pace':'Ritmo'}>
           {paces.map((v,i)=><button key={v} data-testid={'pace-'+i} aria-pressed={pace===i}
-            onClick={()=>speed(i)}>{speeds[i]}</button>)}
+            onClick={()=>speed(i)}>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              {paces.slice(0,i+1).map((pace,j)=><path key={pace} transform={'translate('+(j-i/2)*7+' 0)'} d="M10 6L15 12L10 18"/>)}
+            </svg>{speeds[i]}
+          </button>)}
         </div>
         <span>WASD / ↑ ↓ ← →  ·  C {en?'camera':'câmara'}  ·  1–3 {en?'pace':'ritmo'}  ·  R auto  ·  {en?'Drag to look':'Arraste para olhar'}</span>
       </div>
       <div>
         <button className="walk-auto" aria-pressed={cruise} title={en?'Continuous walk':'Passo contínuo'}
-          onClick={()=>continuous(!auto.current)}>{cruise?(en?'Stop':'Parar'):'Auto'}</button>
+          onClick={()=>continuous(!auto.current)}><b aria-hidden="true">{cruise?'■':'▶'}</b>{cruise?(en?'Stop':'Parar'):'Auto'}</button>
         {pad('back',en?'Back':'Recuar','↓')}{pad('forward',en?'Forward':'Avançar','↑')}
       </div>
     </div>

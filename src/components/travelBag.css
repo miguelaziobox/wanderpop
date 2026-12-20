@@ -1,0 +1,284 @@
+/* Shared stock for the whole notebook. The grain is tiled, independent of screen size. */
+.wp-shell{
+  --kit-ink:#123f39;--kit-cream:#fff2cf;--kit-lip:#aa6836;
+  --fibres:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='164' height='164'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.56' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.17'/%3E%3C/svg%3E");
+  --grain:repeating-radial-gradient(ellipse 180px 9px at 18% 72%,#914c1510 0 1px,transparent 2px 6px,#fff9df45 7px 8px,transparent 9px 13px);
+  --birch:var(--fibres),var(--grain),linear-gradient(159deg,#ffeac1,#efbf81 68%,#ffdfaa);
+  --card:var(--fibres),linear-gradient(140deg,#fffaf0,#ffefce 78%,#f6dfb4);
+  --edge:inset 0 1px 1px #fffeef,0 2px #f4c38a,0 4px #a56639,0 7px 12px #421e0c47;
+  --cut:inset 0 1px #ffffff80,0 2px #d29d60,0 3px #8d552f,0 5px 8px #391c0f42;
+  --kit-side:max(16px,env(safe-area-inset-right));
+  --kit-floor:max(20px,env(safe-area-inset-bottom));
+}
+.kit-art{display:inline-block;width:32px;aspect-ratio:1;vertical-align:middle;background:url('/travel-kit.png') no-repeat;background-size:400% 400%;pointer-events:none;flex:none;filter:drop-shadow(0 2px 1px #53220044)}
+.wp-shell button:focus-visible{outline:3px solid #ffb638;outline-offset:3px}
+.wp-shell .travel-kit{
+  --bag:clamp(72px,10vmin,96px);--disc:clamp(67px,9vmin,85px);--fan:clamp(215px,31vmin,290px);
+  position:absolute;bottom:var(--kit-floor);right:var(--kit-side);z-index:32;
+  width:var(--bag);height:var(--bag);user-select:none;pointer-events:none;
+  color:var(--kit-ink);font:750 14px/1.2 var(--wp-font-sans);-webkit-tap-highlight-color:transparent
+}
+.wp-shell .travel-kit button{color:inherit;cursor:pointer;touch-action:manipulation;font:inherit;min-height:44px;pointer-events:auto}
+.wp-shell .travel-kit .kit-toggle,.wp-shell .camera-axes>.wp-zoom-btn{
+  position:relative;display:grid;place-items:center;isolation:isolate;padding:0;border:none;background:none;box-shadow:none;
+  width:100%;height:100%;border-radius:38%;filter:drop-shadow(0 4px 3px #51250866);
+  transition:scale .18s;transform-origin:center bottom
+}
+.wp-shell .kit-toggle .kit-art{position:absolute;width:100%;bottom:0;transform-origin:50% 87%;transition:opacity .17s,transform .33s cubic-bezier(.27,1.6,.5,1)}
+.kit-toggle .kit-art:nth-child(2){opacity:0;transform:scaleY(.65) rotate(-7deg)}
+.kit-toggle[aria-expanded=true] .kit-art:first-child{opacity:0;transform:scaleY(.74) rotate(5deg)}
+.kit-toggle[aria-expanded=true] .kit-art:nth-child(2){opacity:1;transform:scale(1.06,1.12) rotate(-3deg)}
+.kit-toggle b{
+  position:absolute;top:-2%;right:-2%;border-radius:50%;background:var(--fibres),linear-gradient(#208179,#07524c);
+  color:#fff9dd;border:1px solid #ffe6aa;box-shadow:0 2px #44311b,0 4px 5px #47210a55;
+  display:grid;place-items:center;width:39%;aspect-ratio:1;font:bold calc(var(--bag)*.36)/1 Arial;transition:rotate .26s
+}
+.kit-toggle[aria-expanded=true] b{rotate:135deg;background-color:#ae441e;background-image:var(--fibres)}
+.wp-shell .kit-toggle:active,.wp-shell .camera-axes>.wp-zoom-btn:active{scale:.91}
+.kit-fan{position:absolute;inset:0;pointer-events:none}
+.wp-shell .travel-kit .kit-choice{
+  --x:0;--y:1;--tone:#fff3d4;--delay:0ms;
+  position:absolute;bottom:50%;right:50%;width:var(--disc);height:var(--disc);padding:0;
+  display:grid;place-items:center;border:1px solid #c28a4b;border-radius:50%;
+  box-shadow:var(--edge);background:var(--birch);opacity:0;
+  transform:translate(50%,50%) scale(.12) rotate(30deg);
+  transition:transform .23s ease-in,opacity .18s,scale .15s;
+}
+.kit-choice:before{content:'';position:absolute;inset:7%;border-radius:50%;background:var(--fibres),var(--tone);box-shadow:inset 0 2px 3px #82421c70,0 1px #fff4d2}
+.kit-choice .kit-art{width:75%;margin-bottom:6%}
+.wp-shell .kit-choice b{
+  color:var(--kit-ink);
+  position:absolute;top:82%;background:var(--card);border-radius:8px;
+  padding:4px 7px;box-shadow:0 2px #ae713e,0 3px 4px #421b0e47;
+  white-space:nowrap;font-size:clamp(12px,1.55vmin,15px);font-weight:800
+}
+.kit-choice em{position:absolute;right:-7%;top:-4%;background:#125951;color:white;border:1px solid #ffedc9;border-radius:16px;padding:3px 5px;font:800 11px var(--wp-font-sans)}
+.wp-shell .kit-fan .kit-choice:nth-child(2){--x:.50;--y:.87;--tone:#d9ebd0;--delay:28ms}
+.wp-shell .kit-fan .kit-choice:nth-child(3){--x:.87;--y:.50;--tone:#bee5ee;--delay:56ms}
+.wp-shell .kit-fan .kit-choice:nth-child(4){--x:1;--y:.04;--tone:#fff3c9;--delay:84ms}
+.wp-shell .kit-fan .kit-choice:nth-child(5){--x:.11;--y:.50;--tone:#ffe4b2;--delay:112ms}
+.wp-shell .kit-fan .kit-choice:nth-child(6){--x:.51;--y:.12;--tone:#c6e7dc;--delay:140ms}
+.wp-shell .kit-fan:has(:only-child) .kit-choice{--y:.55}
+.wp-shell .kit-fan:has(>:nth-child(3):last-child) .kit-choice{--fan:clamp(155px,22vmin,190px)}
+.wp-shell .kit-fan:has(>:nth-child(3):last-child) .kit-choice:nth-child(2){--x:.71;--y:.71}
+.wp-shell .kit-fan:has(>:nth-child(3):last-child) .kit-choice:nth-child(3){--x:1;--y:.03}
+.wp-shell .travel-kit[data-open=true] .kit-choice{
+  transform:translate(calc(50% - var(--fan)*var(--x)),calc(50% - var(--fan)*var(--y)));
+  opacity:1;transition:transform .4s cubic-bezier(.23,1.28,.45,1) var(--delay),opacity .2s var(--delay),scale .16s
+}
+.wp-shell .travel-kit [inert],.wp-shell .travel-kit [inert] button{pointer-events:none}
+.wp-shell .kit-choice:active{scale:.92}
+@media(hover:hover){
+  .wp-shell .kit-toggle:hover,.wp-shell .kit-choice:hover,.wp-shell .camera-axes>.wp-zoom-btn:hover{scale:1.07}
+}
+.kit-sheet{
+  position:absolute;bottom:calc(100% + 15px);right:0;pointer-events:auto;
+  width:min(340px,100vw - var(--kit-side) - 12px);
+  max-height:calc(100dvh - var(--bag) - var(--kit-floor) - 32px - env(safe-area-inset-top));
+  border-radius:21px;border:1px solid #ca975d;box-shadow:var(--edge),0 12px 35px #41200640;
+  background:var(--birch);padding:9px;display:flex;flex-direction:column;gap:8px;
+  transform-origin:90% bottom;transition:opacity .18s,transform .23s;
+}
+.kit-sheet:after{content:'';position:absolute;top:100%;right:calc(var(--bag)/2 - 11px);border:12px solid transparent;border-top-color:#f8cc90}
+.kit-sheet[inert]{opacity:0;transform:scale(.3)}
+.kit-heading{display:flex;align-items:center;justify-content:space-between;font:italic 700 24px/1 Georgia}
+.wp-shell .kit-heading button{font:700 23px/1 Arial;width:44px;border-radius:50%;background:var(--card);border:1px solid #ce9c66;box-shadow:var(--cut)}
+.kit-sheet>div:not(.kit-heading){overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;padding:4px 3px 8px}
+.kit-options,.kit-sheet .wp-city-bar,.kit-weather{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;background:none;border:none;box-shadow:none}
+.wp-shell .kit-sheet :is(.kit-options,.wp-city-bar,.kit-weather) button{
+  display:flex;align-items:center;justify-content:start;gap:7px;min-height:54px;height:auto;
+  font:750 13px/1.24 var(--wp-font-sans);padding:7px;text-align:left;white-space:normal;
+  border-radius:12px;border:1px solid #c99760;background:var(--card);box-shadow:var(--cut);text-wrap:balance;
+}
+.wp-shell .kit-sheet .kit-options button:last-child:nth-child(odd),.wp-shell .kit-sheet .wp-city-bar button:last-child:nth-child(even){grid-column:span 2}
+.kit-sheet :is(.wp-city-bar,.kit-options) svg{width:24px;flex:none}
+.kit-sheet .wp-city-bar .wp-btn span{display:inline}
+.wp-shell .kit-sheet .wp-city-bar .wp-btn:first-child{grid-column:span 2;background:var(--fibres),#18544a;color:#fff4d9}
+.kit-sheet .kit-weather{grid-template-columns:1fr}
+.kit-sheet .kit-weather .wp-sun{display:grid;grid-template-columns:1fr auto;gap:0;position:static;background:var(--card);height:auto;padding:10px 12px 0;border-radius:12px;box-shadow:var(--cut)}
+.kit-weather .wp-sun input{width:100%;grid-area:2/1/3/3;height:9px;margin:17px 0;touch-action:none}
+.kit-weather .wp-sun input::-webkit-slider-thumb{height:24px;width:24px}
+.wp-shell .kit-sheet .wp-view-list{position:static;width:100%;border:0;background:var(--card);border-radius:13px;max-height:none;box-shadow:inset 0 1px 4px #7f3b1859}
+.wp-shell .wp-view-list button{display:flex;align-items:center;white-space:normal;text-align:left;background:none;border:0;border-bottom:1px dashed #bb915677;gap:9px;padding:6px 12px;height:auto;min-height:44px;color:var(--kit-ink)}
+.wp-shell .wp-view-list .wp-place-switch{top:-4px;box-shadow:0 2px 3px #703d1622}
+.wp-view-list .wp-place-switch svg{width:21px;stroke:currentColor;fill:none;stroke-width:2}
+.wp-shell .kit-sheet button:hover{filter:brightness(.95)}
+.wp-shell .kit-sheet button:active{translate:0 2px}
+@media(max-width:380px),(max-height:430px){
+ .wp-shell .travel-kit{--bag:65px;--disc:59px;--fan:197px}
+ .wp-shell{--kit-side:max(12px,env(safe-area-inset-right));--kit-floor:max(17px,env(safe-area-inset-bottom))}
+ .wp-shell .kit-choice b{font-size:11.5px;padding:4px}
+}
+@media(max-height:350px){
+ .wp-shell .travel-kit{--fan:177px;--disc:55px}
+}
+@media(prefers-reduced-motion:reduce){
+ .wp-shell .travel-kit *,.wp-shell .travel-kit[data-open=true] .kit-choice,.wp-shell .kit-toggle .kit-art{transition:none}
+}
+
+/* The compass folds out into the orbit pad, with zoom on the same board. */
+.wp-shell .wp-zoom-stack{right:auto;left:max(12px,env(safe-area-inset-left));bottom:max(34px,env(safe-area-inset-bottom))}
+.wp-shell .camera-axes>.wp-zoom-btn{width:clamp(54px,8vmin,76px);height:auto;aspect-ratio:1;border-radius:50%}
+.wp-shell .camera-axes>.wp-zoom-btn .kit-art{position:absolute;inset:0;width:100%;height:100%;transition:rotate .35s ease}
+.wp-shell .camera-axes>.wp-zoom-btn[aria-expanded=true] .kit-art{rotate:55deg}
+.wp-shell .camera-axes .camera-pad{padding:7px;background:var(--birch);box-shadow:var(--edge);border-radius:34px;gap:3px}
+.wp-shell .camera-axes .camera-pad button{background:var(--card);box-shadow:var(--cut);font:bold 23px/1 Arial;color:var(--kit-ink)}
+.wp-shell .camera-axes .camera-pad .camera-close,.wp-shell .camera-axes .camera-pad button:active{background:var(--fibres),#165d54;color:#fff4d8}
+.camera-pad .kit-in{grid-area:1/3}
+.camera-pad .kit-out{grid-area:3/3}
+.wp-shell .wp-zoom-stack .camera-pad{left:0;right:auto;top:auto;bottom:calc(100% + 10px)}
+.wp-shell .wp-journey-dock{width:auto;bottom:max(42px,env(safe-area-inset-bottom));max-width:calc(100vw - 198px)}
+.wp-shell .wp-journey-dock>.wp-btn-primary{font-size:clamp(12px,2.4vw,16px);min-height:44px;padding:10px 15px;white-space:normal;justify-content:center;line-height:1.2;background:var(--fibres),#175448;border:2px solid #ffe6ad;box-shadow:var(--edge)}
+.wp-shell .wp-loading-chip{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.wp-shell .wp-journey-dock:empty{display:none}
+.wp-shell .wp-journey-dock:has(.wp-btn){pointer-events:auto}
+.wp-shell .wp-stamped{z-index:24}
+.wp-shell:has(.drive-select) :is(.travel-kit,.wp-zoom-stack),.wp-viewport:has(.travel-kit[data-open=true]) .wp-journey-dock{display:none}
+.wp-shell .maplibregl-ctrl-bottom-left .maplibregl-ctrl-attrib{font-size:10px;line-height:16px;margin:0 0 2px 6px}
+.wp-shell .maplibregl-ctrl-attrib.maplibregl-compact{min-height:24px}
+@media(max-width:600px),(max-height:480px){
+ .wp-shell .wp-journey-dock{max-width:calc(100vw - 172px);bottom:max(30px,env(safe-area-inset-bottom))}
+ .wp-shell .wp-journey-dock>.wp-btn-primary{padding:8px 11px;gap:4px}
+ .wp-shell .wp-journey-dock>.wp-btn-primary svg{display:none}
+ .wp-shell .wp-zoom-stack{bottom:max(30px,env(safe-area-inset-bottom))}
+ .wp-shell .wp-viewport:has(.travel-kit[data-open=true]) .wp-zoom-stack{visibility:hidden}
+ .wp-shell:has(.wp-viewport .travel-kit[data-open=true]) .wp-topbar{visibility:hidden}
+ .wp-shell .wp-stamped{bottom:auto;top:52px}
+}
+.wp-shell .wp-viewport:has(.travel-kit[data-open=true]) .wp-hints{pointer-events:none;visibility:hidden}
+
+/* Cut edges, timber trays and pressed paper keys. Keep the vehicle pedals, seals,
+   story illustrations and floor plan as interactive shapes in their own right. */
+.wp-shell :is(.wp-modal-paper,.wp-monument-card,.wp-place,.wp-envelope,.wp-building,.wp-keepsake,.drive-select section,.wp-story section,.wp-story aside,.abbey-caption,.abbey-visit article,.sport-note,.wp-stamped button){
+  background:var(--card);border:1px solid #ba8348;box-shadow:var(--edge),0 12px 30px #4f2c1940;border-radius:19px;
+  outline:1px dashed #b77c3e69;outline-offset:-6px
+}
+.wp-shell :is(.wp-walk .walk-options,.flight-course,.abbey-plan,.drive-top strong,.abbey-visit>header strong){background:var(--birch);box-shadow:var(--edge);color:var(--kit-ink)}
+.wp-shell :is(.wp-zoom-stack,.drive-top,.drive-tools,.walk-top,.wp-walk .drive-pads,.drive-select,.wp-sport,.wp-story,.wp-keepsake,.wp-place,.wp-modal-paper,.wp-envelope,.abbey-caption,.abbey-pad,.abbey-visit>header,.abbey-visit article,.wp-flight,.wp-monument-card) button:not(.wp-zoom-btn,.flight-compass,.wp-charter,[data-held],.abbey-plan button,.camera-pad button,.abbey-collection button,.walk-options button){
+  box-shadow:var(--cut);border:1px solid #b58046;border-top-color:#f8dfaf;
+  min-height:44px;cursor:pointer
+}
+.wp-shell :is(.drive-top,.drive-tools,.walk-top,.drive-select,.wp-walk .drive-pads,.wp-envelope,.abbey-pad,.abbey-visit>header,.abbey-visit article,.wp-sport,.wp-story footer,.wp-flight header,.wp-flight .flight-lift) button:not([aria-pressed=true],[data-held],[data-control=forward],[data-control=rise],.story-next,.abbey-plan button,.flight-compass,.abbey-list button,[data-pad=hit]){
+  background:var(--card);color:var(--kit-ink)
+}
+.wp-shell :is(.wp-keepsake,.wp-place footer,.wp-story header,.abbey-caption,.wp-book) :is(button,a):not(.wp-seals button,.wp-book-close,.abbey-collection button),
+.wp-shell :is(.wp-flight .flight-course,.wp-drive .walk-options) button[aria-pressed=true],
+.wp-shell .wp-story footer .story-next,.wp-shell .wp-flight .flight-course button:not([data-held]){
+  background:var(--fibres),linear-gradient(#24675a,#113f39);color:#fff3d4;box-shadow:var(--cut);border-radius:12px
+}
+.wp-shell .wp-flight .flight-course button:not([data-held]){border-radius:50%}
+.wp-shell .wp-flight .flight-meter,.wp-shell .drive-meter,.wp-shell .walk-top output{background:var(--fibres),#144d44;border:2px solid #e6bd77;box-shadow:var(--cut)}
+.wp-shell .wp-flight .flight-boost[aria-pressed=true],.wp-shell .wp-drive .drive-top button[aria-pressed=true],.wp-shell .abbey-visit>header button[aria-pressed=true]{background:var(--fibres),#ffcc6d;color:var(--kit-ink)}
+.wp-shell .wp-envelope{top:max(68px,env(safe-area-inset-top));right:var(--kit-side);padding:9px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 95px);overflow:auto;align-items:flex-start}
+.wp-shell .wp-envelope>div{display:grid;gap:7px}
+.wp-shell .wp-envelope>div button{font-size:17px;border-radius:12px}
+.wp-shell .wp-envelope>div button .kit-art{width:55px;margin:0 7px;background-image:url('/travel-kit.png');background-size:400% 400%;height:auto;transform:none;box-shadow:none}
+.wp-envelope i.kit-art:before{display:none}
+.wp-shell .wp-envelope>button{padding:6px 10px;border-radius:50%;min-width:44px}
+.wp-shell .wp-place{top:auto;bottom:calc(var(--kit-floor) + 108px);max-height:calc(100dvh - 180px);right:var(--kit-side)}
+.wp-shell .wp-place footer{flex-wrap:wrap;gap:7px;padding-bottom:4px}
+.wp-shell .wp-place footer button{flex:1 1 100px}
+.wp-shell .wp-place footer button:first-child:last-of-type,.wp-shell .wp-place footer button:has(.kit-art){flex-basis:100%}
+.wp-shell .wp-place .place-close,.wp-shell .garage-close{border-radius:50%;background:var(--card);box-shadow:var(--cut);width:44px}
+.wp-shell .wp-book .wp-page{background:var(--card)}
+.wp-shell .drive-top button .kit-art{width:26px;margin-right:6px}
+.wp-shell .drive-horn .kit-art{width:73%}
+.wp-shell .wp-drive .camera-axes>.wp-zoom-btn{width:52px;height:52px}
+.wp-shell .abbey-visit>header button{padding:5px 8px;min-width:46px}
+.wp-shell .abbey-visit aside{top:max(84px,env(safe-area-inset-top) + 68px);right:var(--kit-side)}
+.wp-shell .abbey-visit aside .camera-pad{top:0;right:60px}
+.wp-shell .abbey-visit .kit-stop{position:fixed;left:50%;top:88px;translate:-50% 0}
+.wp-shell .abbey-visit:has(.travel-kit[data-open=true]) :is(.abbey-marker,footer,aside,.abbey-resume){visibility:hidden}
+.wp-shell .abbey-visit .abbey-list button[aria-current=true]{background:var(--fibres),#154d43;color:#fff3d3}
+.wp-shell .abbey-visit .abbey-find{background:var(--card);color:var(--kit-ink)}
+.wp-shell .abbey-visit article{padding:18px}
+.wp-shell .abbey-visit .abbey-pad button{font-weight:bold;border-radius:17px}
+.wp-shell .abbey-visit .abbey-pad button[data-held]{background:#eeb057;color:#254540}
+.wp-shell .wp-target:not([data-kind=street]) span{background:var(--card);color:var(--kit-ink);box-shadow:var(--cut)}
+@media(max-width:540px),(max-height:480px){
+ .wp-shell .abbey-visit>header button span{display:none}
+ .wp-shell .abbey-visit>header strong{padding:7px 10px;font-size:16px}
+ .wp-shell .abbey-visit aside{top:max(66px,env(safe-area-inset-top) + 60px)}
+ .wp-shell .abbey-visit .abbey-resume{font-size:12px;top:68px;max-width:55%}
+ .wp-shell .abbey-visit .abbey-pad button{height:46px}
+ .wp-shell .abbey-visit .abbey-marker:not([hidden]){min-width:38px;min-height:38px}
+ .wp-shell .drive-top button .kit-art{margin-right:0}
+ .wp-shell .drive-top{gap:4px}
+ .wp-shell .drive-top button{padding:6px}
+ .wp-shell .drive-top strong{font-size:11px;padding:6px}
+ .wp-shell .drive-top button[data-testid=camera]{font-size:0;width:44px}
+ .wp-shell .drive-top button[data-testid=camera] .kit-art{width:30px}
+ .wp-shell .wp-place{bottom:max(104px,env(safe-area-inset-bottom));max-height:calc(100dvh - 174px)}
+ .wp-shell .wp-envelope{top:calc(66px + env(safe-area-inset-top));max-height:calc(100dvh - 82px - env(safe-area-inset-top))}
+ .wp-shell .wp-walk .walk-top button{padding-inline:6px}
+ .wp-shell .wp-walk .drive-pads>div:not(.walk-center) button{width:clamp(44px,13vw,60px);height:50px}
+}
+@media(max-height:480px){
+ .wp-shell .wp-place{right:122px;bottom:12px;max-height:calc(100dvh - 24px)}
+ .wp-shell .wp-envelope{right:122px;top:12px;max-height:calc(100dvh - 28px)}
+ .wp-shell .drive-select section{max-height:90dvh;overflow:auto}
+}
+
+
+.wp-shell .wp-viewport>.travel-kit{bottom:max(36px,env(safe-area-inset-bottom))}
+@media(max-height:490px) and (min-width:470px){
+ .wp-shell .wp-viewport .kit-sheet{
+    bottom:-18px;right:max(104px,100% + 17px);max-height:calc(100dvh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    transform-origin:right bottom
+ }
+ .wp-shell .wp-viewport .kit-sheet:after{right:-24px;bottom:40px;top:auto;border-color:transparent transparent transparent #f4c88a}
+ .wp-shell .wp-viewport .kit-options button,.wp-shell .wp-viewport .wp-city-bar .wp-btn{min-height:44px;padding:5px 8px}
+}
+.wp-shell .wp-viewport .wp-monument-card{bottom:calc(134px + env(safe-area-inset-bottom));right:var(--kit-side);max-height:calc(100dvh - 150px);overflow:auto}
+.wp-shell .wp-viewport .wp-monument-card button,.wp-shell .wp-modal-paper .wp-monument-close{width:44px;border-radius:50%;background:var(--card)}
+.wp-shell .wp-viewport .wp-building{top:max(10px,env(safe-area-inset-top));right:14px;left:auto;transform:none;padding:10px 12px}
+.wp-shell .wp-viewport .wp-loading-chip{margin:0;padding:0}
+.wp-shell .wp-modal-paper .wp-city-switcher button:not(.wp-btn-primary){background:var(--card)}
+.wp-shell .wp-modal-paper .wp-city-switcher button.wp-btn-primary{background:var(--fibres),#184940;color:#fff4d8}
+.wp-shell .wp-story header button[aria-pressed=true],.wp-shell .wp-story footer button[aria-expanded=true]{background:var(--fibres),#91391d;color:white}
+.wp-shell .wp-story header button .kit-art{width:26px;margin-right:5px}
+.wp-shell .wp-story header button[aria-pressed=false] .kit-art,.wp-shell .abbey-visit header button.abbey-voice[aria-pressed=false] .kit-art{filter:grayscale(1)}
+.wp-shell .kit-sheet .wp-view-list button:where(:hover,:focus-visible){background-color:#ffe5af}
+.wp-shell .kit-sheet .wp-view-list .wp-place-switch button[aria-pressed=true]{color:white;background:#215449}
+.wp-shell .kit-sheet .wp-view-list .wp-place-switch button{border-radius:11px}
+.wp-shell .abbey-visit article .abbey-collection button{color:var(--kit-ink);padding:4px;min-height:48px}
+.wp-shell .abbey-visit article .abbey-collection button.complete{background:var(--fibres),#ddefc9}
+.wp-shell .wp-book .wp-page .abbey-tab{min-height:44px}
+@media(max-width:440px){
+ .wp-shell .wp-story header button .kit-art{margin-right:0}
+ .wp-shell .wp-story header button span{display:none}
+}
+
+.wp-viewport .kit-sheet{max-height:calc(100dvh - var(--bag) - max(36px,env(safe-area-inset-bottom)) - 90px - env(safe-area-inset-top))}
+.wp-shell .kit-sheet .wp-city-bar{width:auto;margin:0}
+.wp-shell .kit-sheet .wp-city-bar .wp-btn{display:flex}
+.wp-shell .wp-viewport .travel-kit .kit-options button b{font:800 13px var(--wp-font-sans)}
+.wp-shell .wp-book .wp-page h3{margin-top:10px}
+.wp-shell .wp-drive .drive-horn .kit-art{position:absolute;inset:14%}
+@media(max-height:500px){
+ .wp-shell .wp-drive.wp-flight .camera-axes .camera-pad{top:-16px;right:60px}
+ .wp-shell .wp-drive .flight-lift:has(button[data-held]){z-index:2}
+ .wp-shell .wp-drive.wp-flight .camera-axes{right:12px;top:80px}
+ .wp-shell .wp-flight .flight-lift button{min-width:80px;padding:5px}
+ .wp-shell .wp-flight .flight-lift{gap:5px}
+ .wp-shell .wp-flight .flight-course{--pad:44px}
+}
+
+
+/* The lid is a separate cutout of the closed bag. Hinge it at the top seam
+   as the two body poses trade places, including when a tap reverses the motion. */
+@media(prefers-reduced-motion:no-preference){
+ .kit-flap{
+   position:absolute;inset:0;pointer-events:none;transform-origin:49% 20%;
+   background:url('/travel-kit.png') 0 100%/400% 400% no-repeat;
+   clip-path:polygon(15% 23%,27% 18%,70% 18%,78% 22%,71% 49%,61% 53%,55% 53%,52% 66%,37% 66%,36% 53%,16% 50%,13% 42%);
+   transform:perspective(140px) rotateX(0deg);
+   transition:transform .32s ease,opacity .12s .04s
+ }
+ .kit-toggle[aria-expanded=true] .kit-flap{
+   transform:perspective(140px) rotateX(-128deg);opacity:0;
+   transition:transform .34s cubic-bezier(.25,.55,.3,1),opacity .12s .14s
+ }
+ .kit-sheet:not([inert]){animation:kit-unfold .23s ease-out}
+ @keyframes kit-unfold{from{transform:scale(.8);opacity:0}}
+}

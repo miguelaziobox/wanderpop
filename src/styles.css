@@ -1,4 +1,5 @@
 :root {
+  --wp-contrast: contrast(1.045);
   --wp-paper: #f4ebd8;
   --wp-paper-elevated: #faf4e6;
   --wp-paper-border: #cbb796;
@@ -11,6 +12,18 @@
   --wp-shadow: 0 6px 22px rgba(45, 36, 24, 0.16);
   --wp-font-serif: 'Cormorant Garamond', Georgia, serif;
   --wp-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Native modal dialogs paint above the filtered document. On smaller dialogs
+   filter the artwork separately so the full-screen button stays viewport-fixed. */
+:root,
+dialog[open]:is(.wp-story,.wp-sport),
+.wp-book[open] > .wp-spread,
+.wp-keepsake[open] > img {
+  filter: var(--wp-contrast) url("#wp-detail");
+}
+dialog[open]:is(.wp-book,.wp-keepsake) > :is(button,a,p,.wp-map-tools) {
+  filter: var(--wp-contrast);
 }
 
 * {
@@ -44,45 +57,22 @@ body,
   height: 100%;
 }
 
-/* Top bar — restrained editorial cartographic header */
+/* Pop-up book and its city ribbon share one 3:1 canvas. */
 .wp-topbar {
   position: absolute;
-  top: 16px;
-  left: 16px;
-  right: 16px;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
   z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  width: clamp(234px, 22vw, 288px);
   pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 3px 1px #57290055) drop-shadow(0 4px 5px #45200638);
 }
-
-.wp-brand {
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 16px;
-  background: rgba(250, 244, 230, 0.9);
-  border: 1px solid var(--wp-paper-border);
-  border-radius: 999px;
-  box-shadow: var(--wp-shadow);
-  backdrop-filter: blur(6px);
-}
-
-.wp-brand-name {
-  font-family: var(--wp-font-serif);
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--wp-ink);
-}
-
-.wp-brand-sub {
-  font-size: 0.78rem;
-  color: var(--wp-ink-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.wp-brand, .wp-brand img { display: block; width: 100%; height: auto; }
+.wp-topbar svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (max-width: 600px), (max-height: 480px) {
+  .wp-topbar { width: clamp(120px, 39vw, 156px); }
+  .wp-topbar svg { display: none; }
 }
 
 .wp-top-actions {
@@ -558,9 +548,6 @@ body,
 
 /* Mobile portrait responsiveness */
 @media (max-width: 640px) {
-  .wp-brand-sub {
-    display: none;
-  }
   .wp-monument-card {
     right: 16px;
     left: 16px;
@@ -571,9 +558,6 @@ body,
     right: 14px;
     bottom: 166px;
   }
-  .wp-topbar { left: 10px; right: 10px; gap: 6px; top: 12px; }
-  .wp-brand { padding: 8px 11px; }
-  .wp-brand-name { font-size: clamp(13px,3.8vw,17px); }
   .wp-chip-btn { font-size: 12px; padding: 8px; }
   .wp-top-actions { gap: 5px; }
   .wp-city-bar {
@@ -611,17 +595,13 @@ body,
 .wp-building button {float:right;background:none;border:0;color:inherit;font-size:22px;cursor:pointer}
 
 /* Folded atlas controls */
-.wp-brand,.wp-top-actions,.wp-views,.wp-view-list,.wp-city-bar {
+.wp-top-actions,.wp-views,.wp-view-list,.wp-city-bar {
   background:linear-gradient(112deg,#fff9e9,#f6ebd4);
   border:1px solid #aa865c88;
   box-shadow:inset 0 0 0 3px #fff9e982,0 2px 0 #b59977,0 6px 16px #39260d29;
   border-radius:12px;
 }
-.wp-topbar{align-items:flex-start;top:21px;left:22px;right:22px}
-.wp-brand{gap:9px;padding:8px 18px 10px 11px}
 .wp-village{width:53px;display:block}
-.wp-brand-name{font:italic 700 27px/1.1 Georgia,serif;letter-spacing:-.05em}
-.wp-brand-sub{display:block;font:700 9px/1.6 var(--wp-font-sans);letter-spacing:.16em;color:#885034}
 .wp-chip-btn,.wp-views button,.wp-city-bar .wp-btn{
   border:none;box-shadow:none;background:none;display:inline-flex;align-items:center;
   justify-content:center;gap:8px;cursor:pointer;color:var(--wp-ink);white-space:nowrap;
@@ -630,16 +610,28 @@ body,
 .wp-chip-btn:hover,.wp-views button:hover,.wp-city-bar .wp-btn:hover{background:#e8d7b6}
 .wp-top-actions,.wp-views,.wp-city-bar{padding:4px;gap:1px}
 .wp-info{border:1.6px solid;border-radius:50%;width:18px;height:18px;font:italic bold 14px/15px Georgia}
-.wp-map-canvas canvas.maplibregl-canvas{filter:contrast(1.045) saturate(1.08)}
+.wp-map-canvas canvas.maplibregl-canvas{filter:contrast(1.045) saturate(1.02)}
+/* Keep the corners on the scene layer, below the map hints and controls.
+   The map also supplies the background during walks, flights and abbey visits. */
+.wp-map-canvas::after,.wp-sport::before,.wp-story:has(.paper-stage)::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse farthest-corner at 50% 47%,
+    transparent 32%,#0c223717 55%,#0b213644 78%,#08193270 100%);
+}
+.wp-driving .wp-map-canvas::after,.wp-reading .wp-map-canvas::after,
+.wp-sport::before,.wp-story:has(.paper-stage)::before{opacity:.55}
 .wp-lens{
   position:absolute;inset:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse at 50% 47%,transparent 42%,#2924370d 62%,#211e32 145%),
-    radial-gradient(ellipse at 18% 0%,#ffda971a,transparent 58%);
+  background:radial-gradient(ellipse at 18% 0%,#ffda9714,transparent 58%);
   box-shadow:inset 0 0 8vmin #3d203517;transition:box-shadow .8s
 }
 .wp-dusk{box-shadow:inset 0 0 23vmin #09133380}
-.wp-macro::before,.wp-macro::after{content:'';position:absolute;left:0;right:0;top:0;height:20%;backdrop-filter:blur(3px);mask-image:linear-gradient(#000e,transparent)}
+.wp-macro::before,.wp-macro::after{
+  content:'';position:absolute;left:0;right:0;top:0;height:20%;
+  /* The focus mask fades blur and dimming together, keeping the centre clear. */
+  backdrop-filter:blur(3px) brightness(.89);
+  mask-image:linear-gradient(#000e,transparent)
+}
 .wp-macro::after{top:auto;bottom:32px;height:16%;mask-image:linear-gradient(transparent,#000a 87%,transparent)}
 .wp-views{display:flex;position:absolute;top:101px;left:22px;z-index:16}
 .wp-views svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
@@ -665,10 +657,6 @@ body,
  .wp-zoom-stack{bottom:154px}
 }
 @media(max-width:640px){
- .wp-brand{gap:6px;padding:6px 10px 6px 7px}
- .wp-brand-name{font-size:21px}
- .wp-brand-sub{font-size:7px}
- .wp-topbar{top:12px;left:10px;right:10px}
  .wp-village{width:37px}
  .wp-chip-btn,.wp-views button,.wp-city-bar .wp-btn{font-size:12px;padding:0 9px}
  .wp-views{top:75px;left:10px}
@@ -731,7 +719,6 @@ background:linear-gradient(to right,#dc8857,#f8d26e 32%,#edbe74 65%,#c46852 82%,
 @media(max-width:410px){.wp-views>button{padding:0 6px;gap:4px}}
 
 
-@media(max-width:850px),(max-height:550px){.wp-playing .wp-sun{visibility:hidden}}
 
 
 
@@ -764,11 +751,10 @@ background:linear-gradient(to right,#dc8857,#f8d26e 32%,#edbe74 65%,#c46852 82%,
 
 /* Keep controls within the usable viewport on phones, tablets and split screens. */
 @supports(height:100dvh){#root{height:100dvh}}
-.wp-topbar{top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
 .wp-views{left:max(12px,env(safe-area-inset-left))}
 .wp-sun input{touch-action:pan-y}
 @media(min-width:931px) and (min-height:600px){
-  .wp-topbar{top:21px;left:22px;right:22px}.wp-views{left:22px}
+  .wp-views{left:22px}
 }
 @media(pointer:coarse){
   .wp-chip-btn,.wp-views>button,.wp-view-list button,.wp-city-bar .wp-btn{min-height:44px}
@@ -784,22 +770,17 @@ background:linear-gradient(to right,#dc8857,#f8d26e 32%,#edbe74 65%,#c46852 82%,
   .wp-view-list{max-height:calc(100dvh - 166px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
   .wp-sun,.wp-clouds{height:42px}
   .wp-clouds{top:calc(100% + 56px)}
-  .wp-viewport:has(.wp-view-list) .wp-journey-dock{visibility:hidden}
 }
 @media(max-width:375px){
   .wp-views>button:not(:first-child){padding-inline:3px;min-width:0}
   .wp-views>button:first-child{padding-inline:5px}
   .wp-top-actions .wp-chip-btn{padding-inline:6px}
-  .wp-topbar .wp-brand-sub{letter-spacing:.06em}
 }
 @media(max-width:345px){
-  .wp-topbar .wp-village{display:none}
-  .wp-topbar .wp-brand-name{font-size:18px}
   .wp-views>button:first-child svg:first-child{display:none}
 }
 @media(max-height:550px) and (orientation:landscape){
-  .wp-topbar{top:max(6px,env(safe-area-inset-top))}
-  .wp-brand{padding:5px 10px}.wp-village{width:32px}.wp-brand-name{font-size:20px}.wp-brand-sub{display:none}
+  .wp-village{width:32px}
   .wp-views{top:calc(59px + max(6px,env(safe-area-inset-top)));max-width:calc(100vw - 245px);width:auto}
   .wp-views>button{padding-inline:6px;min-width:0;gap:4px}
   .wp-views .wp-sun{position:fixed;left:auto;top:66px;right:max(10px,env(safe-area-inset-right));width:166px;gap:6px;padding:0 10px}
@@ -807,7 +788,7 @@ background:linear-gradient(to right,#dc8857,#f8d26e 32%,#edbe74 65%,#c46852 82%,
   .wp-view-list{max-height:calc(100dvh - 135px - env(safe-area-inset-bottom));max-width:85vw}
   .wp-journey-dock{bottom:calc(10px + env(safe-area-inset-bottom))}
   .wp-zoom-stack{bottom:70px}
-  .wp-shell:has(.wp-place) .wp-sun,.wp-shell:has(.wp-place) .wp-journey-dock{visibility:hidden}
+  .wp-shell:has(.wp-place) .wp-journey-dock{visibility:hidden}
 }
 @media(max-height:550px) and (max-width:600px) and (orientation:landscape){
   .wp-views{max-width:calc(100vw - 193px - env(safe-area-inset-left) - env(safe-area-inset-right))}
@@ -815,10 +796,7 @@ background:linear-gradient(to right,#dc8857,#f8d26e 32%,#edbe74 65%,#c46852 82%,
 }
 
 
-.wp-top-actions .wp-fullscreen{display:grid;place-items:center;min-height:44px;min-width:44px;padding:0}
 .wp-fullscreen-message{position:absolute;right:0;top:calc(100% + 8px);padding:12px;width:min(290px,85vw);background:#fff4db;color:#244b40;border-radius:12px;box-shadow:0 3px #be9469}
-@media(max-width:440px){.wp-topbar .wp-village{display:none}.wp-topbar .wp-brand-name{font-size:18px}}
-@media(max-width:350px){.wp-topbar .wp-brand{display:none}.wp-topbar{justify-content:flex-end}}
 
 /* Keep the eight city actions within the viewport, including the balloon. */
 @media(max-width:1020px){.wp-views .drive-label{display:none}}
@@ -829,3 +807,8 @@ background:linear-gradient(to right,#dc8857,#f8d26e 32%,#edbe74 65%,#c46852 82%,
   .wp-views>button:first-child{flex:none}
 }
 @media(max-width:385px){.wp-views>button:first-child svg:first-child{display:none}}
+.wp-drive .abbey-enter{position:absolute;top:28%;left:50%;translate:-50% 0;z-index:4;background:#245445;color:#fff4d8}
+.wp-envelope{max-height:calc(100dvh - 200px);overflow:auto}
+.wp-place footer:has(button:nth-child(3)){flex-wrap:wrap}
+.wp-place footer:has(button:nth-child(3)) button:first-child{flex-basis:100%}
+@media(max-height:500px){.wp-envelope{top:76px;max-height:calc(100dvh - 90px)}}
