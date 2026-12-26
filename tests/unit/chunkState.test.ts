@@ -1,6 +1,31 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import {ChunkManager} from '@/world/ChunkManager';
+import {LocalGeoProjection} from '@/geo/projections';
+import type {SharedMaterialLibrary} from '@/materials/MaterialPalette';
+import {ChunkIndexSchema} from '@/schemas/citySchema';
+import {readFileSync} from 'node:fs';
 import { UnfoldStateStore } from '@/world/UnfoldStateStore';
 import { FoldScheduler } from '@/world/FoldScheduler';
+
+it('prioritises the nearest four tiles on touch screens while requests are outstanding',()=>{
+  const index=ChunkIndexSchema.parse(JSON.parse(readFileSync('public/city-data/alcobaca/chunk_index.json','utf8')));
+  const origin={lon:-8.98,lat:39.54822};
+  const distance=(p:number[])=>LocalGeoProjection.haversineDistanceM(origin.lon,origin.lat,p[0],p[1]);
+  const nearest=[...index.chunks].sort((a,b)=>distance(a.center)-distance(b.center)).slice(0,4);
+  const materials={} as SharedMaterialLibrary;
+  const chunks=new ChunkManager(index,new LocalGeoProjection(origin),materials,
+    new FoldScheduler(new UnfoldStateStore(),4),{},undefined,undefined,'simple',true);
+  const fetchTile=vi.fn((_url:string)=>new Promise<Response>(()=>{}));
+  vi.stubGlobal('fetch',fetchTile);
+  try{
+    chunks.updateStreaming(origin.lon,origin.lat);
+    chunks.updateStreaming(origin.lon,origin.lat);
+    expect(fetchTile.mock.calls.map(([url])=>url)).toEqual(nearest.map(c=>c.url));
+  }finally{
+    vi.unstubAllGlobals();
+    chunks.disposeAll();
+  }
+});
 
 describe('UnfoldStateStore & FoldScheduler persistence', () => {
   it('preserves open building state across chunk unload and reload', () => {

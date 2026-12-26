@@ -176,11 +176,7 @@ export class PublicRealm {
   constructor(data:RealmData,private ground:Ground,clearance=new StreetClearance(),evening={value:0},space?:WalkSpace,private paving?:(x:number,y:number,vehiclesOnly?:boolean)=>number){
     const g=ground;
     this.west=westStair(g);
-    // Solid parapets flank the west stairs. Leave the central approach open.
-    for(const s of [-1,1]){
-      const x=-118.74-s*.923,y=-41.97-s*10.71;
-      space?.add(x,y,x-11.45,y+.987,.76);
-    }
+    if(space)this.west.blockReturns(space);
     this.arcade=arcadeProfile(21.49,(u,v)=>g(-113.51-.0847*u+.9964*v,57.41-.9964*u-.0847*v));
     const buffers=new Map<string,{pos:number[];rgb:number[]}>();
     const color=new THREE.Color();

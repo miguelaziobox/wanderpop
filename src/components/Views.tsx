@@ -41,7 +41,7 @@ export const views = [
   ['Escola D. Inês de Castro','D. Inês de Castro School',-8.972233,39.541345,17.75,41,-11],
   ['Escola Profissional de Cister','Cister Agricultural School',-8.971128,39.542173,18.19,48,-32],
   ['Escola Adães Bermudes','Adães Bermudes School',-8.973408,39.551308,19.64,29,25],
-  ['Portal do Mosteiro','Monastery entrance',-8.98009,39.54822,21,82,85],
+  ['Portal do Mosteiro','Monastery entrance',-8.979304,39.548169,18.46,81.5,95],
   ['Praça ao nível da rua','Square at street level',-8.98039,39.54898,21.45,84,-128],
   ['Luz na praça','Light across the square',-8.98042,39.54858,21.27,85.3,-162],
 ] as const;
@@ -76,7 +76,7 @@ export function Views(props:Props&Extras){
   const display=String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.round(hour%1*60)).padStart(2,'0');
   const light=evening?(en?'Daylight':'Dia'):(en?'Dusk':'Anoitecer');
   const orbit=en?'Orbit camera':'Rodar câmara';
-  return <TravelBag en={en}>{({page,go,choose})=>{
+  return <TravelBag en={en} initiallyOpen>{({page,go,choose})=>{
     if(page==='main')return <>
       {props.alcobaca&&city&&<>
         <Choice test="walk" icon="walk" label={t('A pé','Walk')} hint={t('Passeio a pé','Free walk')} run={choose(onWalk)}/>

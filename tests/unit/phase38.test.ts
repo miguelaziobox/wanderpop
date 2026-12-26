@@ -88,7 +88,7 @@ it('limits large phone and tablet framebuffers without upscaling desktop display
   for(const [w,h] of [[320,568],[390,844],[768,1024],[1024,1366]]){
     const d=density(w,h,3,true,8);
     expect(d).toBe(density(h,w,3,true,8));
-    expect(w*h*d*d).toBeLessThanOrEqual(1650000);
+    expect(w*h*d*d).toBeLessThanOrEqual(960000);
     expect(density(w,h,3,true,4)).toBeLessThanOrEqual(1.25);
   }
   expect(density(1920,1080,1,false,8)).toBe(1);

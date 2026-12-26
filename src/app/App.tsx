@@ -1,6 +1,6 @@
 import {Token} from '@/components/TravelBag';
 import explorerIcon from '@/character/explorer.svg?raw';
-import {mapDensity} from './display';
+import {mapDensity,touchDisplay} from './display';
 import type {Sport} from '@/components/match';
 import {Garage} from '@/components/Garage';
 import {PlaceCard} from '@/components/PlaceCard';
@@ -91,6 +91,10 @@ function createLandmarkMarkerEl(
 
 const Story=React.lazy(()=>import('@/components/Story'));
 const AbbeyVisit=React.lazy(()=>import('@/abbey/Visit'));
+
+function portalZoom(w:number,h:number){
+  return views[38][4]+Math.log2(Math.max(320,Math.min(h,1.65*w))/660);
+}
 
 export const App: React.FC = () => {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
@@ -300,17 +304,28 @@ export const App: React.FC = () => {
           maxZoom: 22.35,
           maxPitch: 85.5,
           attributionControl: false,
-          canvasContextAttributes: { antialias: true },
+          canvasContextAttributes: { antialias: !touchDisplay() },
         });
         mapRef.current = map;
         // Handle orientation changes, split screen and moving across displays.
         let resizing=0;
+        const viewport=map.getContainer();
+        let previousFit=portalZoom(viewport.clientWidth,viewport.clientHeight);
         const resize=()=>{
           cancelAnimationFrame(resizing);
           resizing=requestAnimationFrame(()=>{
             const ratio=mapDensity();
             if(map.getPixelRatio()!==ratio)map.setPixelRatio(ratio);
             else map.resize();
+            const fit=portalZoom(viewport.clientWidth,viewport.clientHeight);
+            const [,,lon,lat,,pitch,bearing]=views[38];
+            // Reframe a preset on rotation without undoing a user's pan or zoom.
+            if(fit!==previousFit && !map.isMoving() && Math.abs(map.getZoom()-previousFit)<.01 &&
+              Math.abs(map.getPitch()-pitch)<.01 && Math.abs(map.getBearing()-bearing)<.01 &&
+              map.getCenter().distanceTo(new maplibregl.LngLat(lon,lat))<1){
+              map.jumpTo({zoom:fit});
+            }
+            previousFit=fit;
           });
         };
         window.addEventListener('resize',resize);
@@ -887,7 +902,9 @@ export const App: React.FC = () => {
     selectPlace(undefined);invite(null);
     const [,,lon,lat,targetZoom,pitch,bearing]=view;
     const {clientWidth:w,clientHeight:h}=map.getContainer();
-    const zoom=targetZoom<7?Math.max(6,Math.min(7.5,Math.log2(Math.max(1,h-148)/10.7))):
+    // Keep both towers inside the portrait frame for the west elevation.
+    const zoom=view===views[38]?portalZoom(w,h):
+      targetZoom<7?Math.max(6,Math.min(7.5,Math.log2(Math.max(1,h-148)/10.7))):
       pitch>=70?Math.min(22.35,targetZoom+Math.log2(Math.max(h,320)/660)):
       targetZoom>17?targetZoom+Math.min(0,Math.log2(w/780)*.86):targetZoom;
     st.setSelectedBuilding(null);

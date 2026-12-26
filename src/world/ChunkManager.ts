@@ -72,6 +72,7 @@ export class ChunkManager {
   private overrides: Record<string, BuildingOverride>;
   private loaded = new Map<string, LoadedChunk>();
   private inFlight = new Set<string>();
+  private retryAfter=new Map<string,number>();
   private inFlightPromises = new Map<string, Promise<void>>();
   private onLoadingCountChange?: (count: number) => void;
   private sampleElevation?: (x: number, y: number) => number;
@@ -174,12 +175,13 @@ export class ChunkManager {
     overrides: Record<string, BuildingOverride>,
     onLoadingCountChange?: (count: number) => void,
     sampleElevation?: (x: number, y: number) => number,
-    geometryMode: BuildingGeometryMode = 'simple'
+    geometryMode: BuildingGeometryMode = 'simple',
+    private readonly compact=false
   ) {
     this.geometryMode = geometryMode;
     // Static merged chunks cost ~2 draw calls each, so a wider ring stays cheap.
-    this.loadRadiusM = geometryMode === 'simple' ? 450 : 280;
-    this.unloadRadiusM = geometryMode === 'simple' ? 700 : 460;
+    this.loadRadiusM = compact?325:geometryMode === 'simple' ? 450 : 280;
+    this.unloadRadiusM = compact?460:geometryMode === 'simple' ? 700 : 460;
     if (geometryMode === 'simple') {
       this.simpleSolidMat = new THREE.MeshLambertMaterial({
         color: new THREE.Color('#E8E1D3'),
@@ -237,8 +239,8 @@ export class ChunkManager {
   private desiredLod(chunk: LoadedChunk): number {
     if (!this.houseKit?.fronts && !this.houseKit?.library.hasLod(1)) return 0;
     const d = chunk.distM ?? 0;
-    if (chunk.houseLod === 1) return d > HOUSE_FAR_M ? 0 : 1;
-    return d < HOUSE_NEAR_M ? 1 : 0;
+    if (chunk.houseLod === 1) return d > (this.compact?235:HOUSE_FAR_M) ? 0 : 1;
+    return d < (this.compact?185:HOUSE_NEAR_M) ? 1 : 0;
   }
 
   regroundTrees(sampleElevation: (x: number, y: number) => number,clearance?:StreetClearance): void {
@@ -461,6 +463,8 @@ export class ChunkManager {
       this.coverageDirty=false;
     }
     if(wide) return;
+    const pending:{entry:ChunkIndexEntry;dist:number}[]=[];
+    const now=performance.now();
     for (const entry of this.chunkIndex.chunks) {
       const dist = LocalGeoProjection.haversineDistanceM(
         focusLon,
@@ -470,10 +474,8 @@ export class ChunkManager {
       );
 
       if (dist <= this.loadRadiusM) {
-        if (!this.loaded.has(entry.chunkId) && !this.inFlight.has(entry.chunkId)) {
-          const p = this.fetchAndMountChunk(entry,dist);
-          this.inFlightPromises.set(entry.chunkId, p);
-          void p.finally(() => this.inFlightPromises.delete(entry.chunkId));
+        if (!this.loaded.has(entry.chunkId) && !this.inFlight.has(entry.chunkId) && (this.retryAfter.get(entry.chunkId)??0)<=now) {
+          pending.push({entry,dist});
         }
         const loadedChunk = this.loaded.get(entry.chunkId);
         if (loadedChunk) {
@@ -488,6 +490,15 @@ export class ChunkManager {
         }
       }
     }
+    // Completion requests another repaint. Re-evaluate the closest tiles
+    // against the current camera instead of queuing an entire flight path.
+    if(this.compact)pending.sort((a,b)=>a.dist-b.dist);
+    for(const {entry,dist} of pending){
+      if(this.compact&&this.inFlight.size>=4)break;
+      const p=this.fetchAndMountChunk(entry,dist);
+      this.inFlightPromises.set(entry.chunkId,p);
+      void p.finally(()=>this.inFlightPromises.delete(entry.chunkId));
+    }
   }
 
   private async fetchAndMountChunk(entry: ChunkIndexEntry, distM:number): Promise<void> {
@@ -500,6 +511,7 @@ export class ChunkManager {
       if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${entry.url}`);
       const json = await res.json();
       const parsed = ChunkDataSchema.parse(json);
+      this.retryAfter.delete(entry.chunkId);
       if(parsed.cityId==='alcobaca'){
         const lots=parsed.buildings.filter(b=>!bridgeReturn(b.id)).map(b=>fitStreetLot(b,this.projection));
         parsed.buildings=districtBuildings(lots,this.projection);
@@ -601,6 +613,8 @@ export class ChunkManager {
       );
     } catch (err) {
       console.error(`[ChunkManager] Failed to load chunk ${entry.chunkId}:`, err);
+      // Failed nearby tiles must not monopolize all four loading slots.
+      if(this.compact)this.retryAfter.set(entry.chunkId,performance.now()+5000);
       this.scheduler.stateStore.setChunkState(entry.chunkId, 'UNREQUESTED');
     } finally {
       this.inFlight.delete(entry.chunkId);

@@ -25,9 +25,9 @@ function city(en:boolean,alcobaca=true,local=true){
     onPassport:alcobaca?noop:undefined,onAbout:noop,onLanguage:noop,journey:()=>null
   }));
 }
-function shortcuts(html:string){
-  expect(html).toContain('aria-expanded="false"');
-  expect(html).toContain('inert="" class="kit-fan"');
+function shortcuts(html:string,open=true){
+  expect(html).toContain(`aria-expanded="${open}"`);
+  expect(html.includes('inert="" class="kit-fan"')).toBe(!open);
   return Array.from(html.matchAll(/class="kit-choice" data-testid="([^"]+)"/g),m=>m[1]);
 }
 it('keeps full screen outside the backpack and labels both hint states',()=>{
@@ -41,7 +41,7 @@ it('keeps full screen outside the backpack and labels both hint states',()=>{
     expect(render(true,noop)).toContain('aria-pressed="true"');
   }
 });
-it('keeps the six city shortcuts folded away in both languages',()=>{
+it('opens the city with all six shortcuts available in both languages',()=>{
   for(const en of [false,true]){
     const html=city(en);
     expect(shortcuts(html)).toEqual(['walk','drive','fly','views','passport','more']);
@@ -55,7 +55,7 @@ it('does not offer local travel modes on the regional map or in another city',()
 });
 it('keeps the abbey exit and movement controls outside the folded menu',()=>{
   const html=renderToStaticMarkup(createElement(Visit,{en:false,world:{} as CityWorldLayer,hour:14,muted:true,exit:noop}));
-  expect(shortcuts(html)).toEqual(['abbey-story','abbey-guide','abbey-finds','abbey-map','abbey-book','abbey-sound']);
+  expect(shortcuts(html,false)).toEqual(['abbey-story','abbey-guide','abbey-finds','abbey-map','abbey-book','abbey-sound']);
   expect(html).toContain('data-testid="abbey-exit"');
   expect(html).toContain('aria-label="Avançar"');
 });

@@ -1,7 +1,7 @@
 import {bookLeaves} from './BookLeaves';
 import {abbeyGallery,cloisterIds} from './AbbeyGallery';
 import {streetWall,abbeyWing,type Frontage} from './Frontage';
-import {abbeyFigures,abbeySteps,Cards as Assembly} from './CardModel';
+import {abbeySteps,Cards as Assembly} from './CardModel';
 import {westStair} from './AbbeyEntrance';
 import { foldedRoof, parapet, type Design } from './Architecture';
 import * as THREE from 'three';
@@ -88,7 +88,9 @@ export function paperFootprint(rings: Rings, bottom: number, top: number, wall: 
   const floors = Math.min(7,Math.max(1,Math.round(height/(heritage ? 5.2 : 3.65))));
   const style=design?.style??0;
   const trim=design?.trim??'#607d70';
-  const colors = ['#ead5ad','#fff1d3','#496271','#ba8d5c',trim];
+  // west_front.py uses limestone, moulding, recess, timber and shaded stone.
+  const colors = monastery ? ['#d5c8b3','#faf3df','#283037','#543528','#a28f78']
+    : ['#ead5ad','#fff1d3','#496271','#ba8d5c',trim];
   if(detail>0&&!heritage){
     if(plan?.lights && design?.form==='gable'){
       const a=paths[0][plan.front],b=paths[0][(plan.front+1)%paths[0].length];
@@ -147,9 +149,9 @@ export function paperFootprint(rings: Rings, bottom: number, top: number, wall: 
     if (monastery && ring === paths[0] && i<2) {
       if(!i){
         const mid=a.distanceTo(paths[0][2])/2,ground=floorAt(len);
-        cards(abbey,mid,ground+.45,1,piece(front,[s*3,-c*3,3.8,.22]));
-        abbeyFigures(new Assembly(face).at(...point(mid,0,ground),Math.atan2(s,c)));
-        abbeySteps(new Assembly(piece(emit,baseTravel)).at(...point(mid,0,0),Math.atan2(s,c)),westStair(sample??(()=>ground)));
+        const stairs=westStair(sample??(()=>ground));
+        cards(abbey,mid,stairs.landing,1,piece(front,[s*3,-c*3,3.8,.22]));
+        abbeySteps(new Assembly(piece(emit,baseTravel)).at(...point(mid,0,0),Math.atan2(s,c)),stairs);
       }
       return;
     }

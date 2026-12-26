@@ -247,7 +247,8 @@ export function buildHouseChunk(
     };
     const input = toFitInput(b, projection, anchor, kit.excludeIds.has(b.id));
     const profile=kit.profiles?.[b.id];
-    const civic=cloisterIds.has(b.id)||kit.excludeIds.has(b.id) || b.id==='osm_relation_15257346' || b.id==='osm_way_1120306743';
+    const abbeyWing=b.id==='osm_relation_15257346'||b.id==='osm_way_1120306743';
+    const civic=cloisterIds.has(b.id)||kit.excludeIds.has(b.id)||abbeyWing;
     const design=designFor(b.id,b.areaM2??0,b.heightM,profile,civic);
     const original=kit.fronts?.[b.id],observed=observedFronts[b.id];
     const lot=streetLot(b),cut=lot===true?undefined:lot;
@@ -308,7 +309,7 @@ export function buildHouseChunk(
     const top = Math.max(...ground)+height;
     const heritage=civic;
     const sample=kit.styles?.nearest(center.x,center.y,24)?.s.wall;
-    const wall=venue?.wall??shop?.wall??(heritage?'#fff5dd':plan?.paint??(design.style>=7?['#ecc68d','#f4e3ba','#dfaa94','#bbccbf','#f8eaca'][Math.floor(hash01(b.id+'square')*5)]:design.style===6?'#ebd7b6':sample ? '#'+new THREE.Color(sample).lerp(new THREE.Color('#f6e5c7'),.56).getHexString() : WALLS[Math.floor(hash01(b.id)*WALLS.length)]));
+    const wall=abbeyWing?'#fffefd':venue?.wall??shop?.wall??(heritage?'#fff5dd':plan?.paint??(design.style>=7?['#ecc68d','#f4e3ba','#dfaa94','#bbccbf','#f8eaca'][Math.floor(hash01(b.id+'square')*5)]:design.style===6?'#ebd7b6':sample ? '#'+new THREE.Color(sample).lerp(new THREE.Color('#f6e5c7'),.56).getHexString() : WALLS[Math.floor(hash01(b.id)*WALLS.length)]));
     const roof = venue?.roof??shop?.roof??plan?.tile??(plan?.kind==='hangar'?'#bfb2a0':glasshouse?'#718a8d':facingSquare ? (b.id.endsWith("1")?"#b65c39":"#c96542") : profile?.tile ?? kit.styles?.nearest(center.x,center.y,14)?.s.roof ?? pickRoof(b.id,b.chunkId));
     const v = new THREE.Vector3(), w = new THREE.Vector3();
     // Choose the longest eave, then move its hinge to the bounding tangent

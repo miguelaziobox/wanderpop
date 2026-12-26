@@ -1,7 +1,7 @@
 # WanderPop project archive
 
 Read [START_HERE.md](START_HERE.md) first. For a short extract run `node tools/project-context.mjs find "phase 40"` from the project root. This archive preserves past decisions and checks. Use the latest checkpoint and the referenced code to confirm current behaviour.
-> **Maintenance rule:** after every task/update/creation, update this file (sections 3–9 as needed + append a line to §8 History) and the full specification. Last updated: 2026-12-20.
+> **Maintenance rule:** after every task/update/creation, update this file (sections 3–9 as needed + append a line to §8 History) and the full specification. Last updated: 2026-12-26.
 
 ## 1. What it is
 Browser app "WanderPop — Alcobaça": MapLibre GL map + Three.js (CustomLayer, shared WebGL context) 3D miniature of Alcobaça, Portugal, built from real data. Stack: Vite 6, React 19, TypeScript strict, zustand 5 (`useShallow` from `zustand/react/shallow`), MapLibre 5, Three 0.174, zod, vitest. Languages pt-PT / en (`src/locales`). The Git remote is [miguelaziobox/wanderpop](https://github.com/miguelaziobox/wanderpop).
@@ -394,3 +394,12 @@ Old-dataset backup (Phase 10): `C:\Users\b550xe\AppData\Local\Temp\claude\s\3928
 
 <!-- task phase82-open-preview -->
 - 2026-12-20 · alcobaca · done · Open local preview — Opened WanderPop in the Codex browser. — Verified title and interactive map controls.
+
+<!-- task phase83-production -->
+- 2026-12-20 · all · done · GitHub and Vercel release — Published d6320ca with the abbey visit, menus and IC9 access. — 241 tests and 780 production HTTP checks passed.
+
+<!-- task alcobaca-front-mesh -->
+- 2026-12-26 · alcobaca · partial · West front from photos — Rebuilt the west front mesh and generated its JSON before interruption. — 5719 faces exported, integration pending.
+
+<!-- task alcobaca-west-front -->
+- 2026-12-26 · alcobaca · done · West front and square — Integrated photo-based stonework, belfries, rose, portal, wings, stair and walking bounds. Reframed view 39. — 244 tests passed. Build passed with chunk size warning. Matching exports. Chrome 1280x850 and 390x844 verified.

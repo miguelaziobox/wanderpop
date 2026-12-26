@@ -17,8 +17,8 @@ export function Choice({icon,label,test,run,hint,count}:{icon:Icon;label:string;
 
 type Page='main'|'views'|'more'|'weather'|'route';
 type Menu={page:Page;go:(page:Page)=>void;choose:(fn:()=>void)=>()=>void};
-export function TravelBag({en,children}:{en:boolean;children:(menu:Menu)=>ReactNode}){
-  const [open,setOpen]=useState(false);
+export function TravelBag({en,children,initiallyOpen=false}:{en:boolean;children:(menu:Menu)=>ReactNode;initiallyOpen?:boolean}){
+  const [open,setOpen]=useState(initiallyOpen);
   const [page,setPage]=useState<Page>('main');
   const host=useRef<HTMLDivElement>(null),toggle=useRef<HTMLButtonElement>(null);
   const id=useId();

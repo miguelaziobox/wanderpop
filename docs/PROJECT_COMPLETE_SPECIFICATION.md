@@ -1,6 +1,6 @@
 # WanderPop — Alcobaça: Complete Technical & Creative Build Specification
 
-**Updated 2026-12-20**
+**Updated 2026-12-26**
 Read [START_HERE.md](START_HERE.md) first. Sections 10.12–10.38 describe the app and its release configuration.
 **Repository root** `E:\_apps\WanderPop`  
 **Status** Production build and 180 automated checks across 32 files passed. Live browser checks for Phases 38–40 are pending. The project includes measured and estimated geometry.
@@ -1185,3 +1185,36 @@ Opened WanderPop in the Codex browser.
 **Next** IC9 junction beyond terrain.
 
 **Files** No application files changed.
+
+<!-- task phase83-production -->
+### 2026-12-20 · all · done · GitHub and Vercel release
+
+Published d6320ca with the abbey visit, menus and IC9 access.
+
+**Checks** 241 tests and 780 production HTTP checks passed.
+
+**Next** IC9 junction beyond terrain.
+
+**Files** GitHub main at d6320ca12bab4a2c0819e8d50bb0e6360bee04c1 and four local project records.
+
+<!-- task alcobaca-front-mesh -->
+### 2026-12-26 · alcobaca · partial · West front from photos
+
+Rebuilt the west front mesh and generated its JSON before interruption.
+
+**Checks** 5719 faces exported, integration pending.
+
+**Next** Align palette and steps, remove old figures, test.
+
+**Files** assets/blender/west_front.py, src/world/abbey.json
+
+<!-- task alcobaca-west-front -->
+### 2026-12-26 · alcobaca · done · West front and square
+
+Integrated photo-based stonework, belfries, rose, portal, wings, stair and walking bounds. Reframed view 39.
+
+**Checks** 244 tests passed. Build passed with chunk size warning. Matching exports. Chrome 1280x850 and 390x844 verified.
+
+**Next** Keep photographed proportions distinct from surveyed dimensions.
+
+**Files** assets/blender/west_front.py, src/world/{abbey.json,PaperFootprint,AbbeyEntrance,PublicRealm,CardModel,Frontage,HouseChunkBuilder}, src/app/App.tsx, src/components/Views.tsx, tests/unit/westFront.test.ts, docs/ABBEY_VISIT.md, docs/START_HERE.md

@@ -739,3 +739,33 @@ Opened WanderPop in the Codex browser.
 - Commands — cua.createBrowserTab for http://127.0.0.1:5187/?view=15 and tab.markDeliverable
 - Outcome — Verified title and interactive map controls.
 - Next — IC9 junction beyond terrain.
+
+<!-- task phase83-production -->
+### 2026-12-20 · all · done · GitHub and Vercel release
+
+Published d6320ca with the abbey visit, menus and IC9 access.
+
+- Files — GitHub main at d6320ca12bab4a2c0819e8d50bb0e6360bee04c1 and four local project records.
+- Commands — npm.cmd run typecheck, npm.cmd test, npm.cmd run build, git push origin main, node output/verify-vercel56.mjs https://wanderpop-lemon.vercel.app/, node output/verify-release83.mjs
+- Outcome — 241 tests and 780 production HTTP checks passed.
+- Next — IC9 junction beyond terrain.
+
+<!-- task alcobaca-front-mesh -->
+### 2026-12-26 · alcobaca · partial · West front from photos
+
+Rebuilt the west front mesh and generated its JSON before interruption.
+
+- Files — assets/blender/west_front.py, src/world/abbey.json
+- Commands — python assets/blender/west_front.py
+- Outcome — 5719 faces exported, integration pending.
+- Next — Align palette and steps, remove old figures, test.
+
+<!-- task alcobaca-west-front -->
+### 2026-12-26 · alcobaca · done · West front and square
+
+Integrated photo-based stonework, belfries, rose, portal, wings, stair and walking bounds. Reframed view 39.
+
+- Files — assets/blender/west_front.py, src/world/{abbey.json,PaperFootprint,AbbeyEntrance,PublicRealm,CardModel,Frontage,HouseChunkBuilder}, src/app/App.tsx, src/components/Views.tsx, tests/unit/westFront.test.ts, docs/ABBEY_VISIT.md, docs/START_HERE.md
+- Commands — python assets/blender/west_front.py | blender -b --factory-startup --python-exit-code 1 -P assets/blender/west_front.py | node output/checkWest.cjs | npm.cmd test | npm.cmd run build
+- Outcome — 244 tests passed. Build passed with chunk size warning. Matching exports. Chrome 1280x850 and 390x844 verified.
+- Next — Keep photographed proportions distinct from surveyed dimensions.

@@ -143,34 +143,33 @@ export function church(id:string,ax:number,ay:number,ground:(x:number,y:number)=
   if(i===2)m.at(0,d,0).gable(5.4,5.6,6.1,1.6,ivory,roof);
 }
 
-export function abbeySteps(m:Cards,{toe,run,first,rise,foot}:ReturnType<typeof westStair>){
+export function abbeySteps(m:Cards,{toe,run,first,rise,foot,width,landing,edge,inner,outer}:ReturnType<typeof westStair>){
+  const stone='#d5c8b3',light='#faf3df',shade='#a28f78';
   for(let k=0;k<8;k++){
     const front=toe+k*run,back=k===7?-.28:front+run,z=first+rise*k;
-    m.box(0,(front+back)/2,foot,20.36,back-front+.006,z-foot-.065,wood);
-    m.box(0,(front+back)/2-.035,z-.065,20.4,back-front+.074,.065,k%2?ivory:cream);
+    m.box(0,(front+back)/2,foot,width(k),back-front+.006,z-foot-.065,shade);
+    m.box(0,(front+back)/2-.035,z-.065,width(k)+.04,back-front+.074,.065,stone);
   }
+  // Returns on the raised terrace. The paired inner pinnacles frame the stair.
   for(const s of [-1,1]){
-    for(let k=0;k<4;k++){
-      const y=toe+1.4+k*2.8,h=first+.62+k*.29;
-      m.box(s*10.75,y,foot,1.35,2.81,h-foot,wood);
-      m.box(s*10.75,y,h,1.54,2.84,.21,cream);
+    const x=s*(outer+inner)/2,w=outer-inner;
+    m.box(x,(edge-3.1)/2,foot,w,-3.1-edge,landing-foot,stone);
+    m.box(x,edge+.44,landing,w,.88,1.58,stone);
+    m.box(x,edge+.42,landing+1.58,w+.24,1.17,.23,light);
+    m.box(x,edge,landing,w,.21,.17,shade);
+    for(let i=-1;i<=1;i++){
+      m.box(x+i*2.42,edge-.03,landing+.36,2.1,.08,.92,shade);
+      m.box(x+i*2.42,edge-.09,landing+.43,1.95,.08,.78,stone);
     }
-    for(const y of [-10.8,-3.3]){
-      const z=first+(y<-6?.83:1.7);
-      m.box(s*10.75,y,z,1.44,1.48,.94,cream);
-      m.round(s*10.75,y,z+.94,.61,.29,.85,wood);
-      m.round(s*10.75,y,z+1.79,.31,0,.62,cream);
+    m.box(s*15.83,(edge-3.1)/2,landing,.94,-3.1-edge,1.58,stone);
+    m.box(s*15.83,(edge-3.1)/2,landing+1.58,1.12,-3.1-edge,.23,light);
+    for(const [u,y] of [[9,edge+.44],[10.48,edge+.44],[15.83,edge+.44],[15.83,-6.14],[15.83,-4.14]]){
+      const z=landing+1.81;
+      m.box(s*u,y,z,.77,.77,1.39,stone);
+      m.box(s*u,y,z+1.39,1.08,1.08,.22,light);
+      for(let j=0;j<4;j++){
+        m.round(s*u,y,z+1.61+j*.49,.57-.12*j,.34-.11*j,.5,j%2?stone:light);
+      }
     }
-  }
-}
-export function abbeyFigures(m:Cards){
-  for(const s of [-1,1]){
-    for(const x of [3.65,6.04]){
-      m.box(s*x,-2.14,10.2,1.19,.67,.53,wood);
-      m.round(s*x,-2.23,10.73,.46,.27,1.73,cream);
-      m.round(s*x,-2.23,12.46,.26,.23,.49,wood);
-    }
-    m.round(s*10.4,-2.94,24.25,.84,.38,1.38,'#af7840');
-    m.round(s*10.4,-2.94,24.07,.89,.86,.22,dark);
   }
 }

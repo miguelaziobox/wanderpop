@@ -388,23 +388,26 @@ export function abbeyWing(north:boolean,len:number,top:number,floorAt:(x:number)
   const m=new Cards((points,color)=>face(points.map(([x,y,z])=>point(x,y,z)),color));
   const n=north?20:18,span=len/n;
   const g=floorAt(len/2),height=top-g;
-  m.box(len/2,-.12,top-.41,len,.68,.39,bone);
-  m.box(len/2,-.08,g+height*.48,len,.36,.25,maple);
+  const limestone='#d5c8b3',rail='#343d3a',belt=g+height*.57;
+  m.box(len/2,-.12,top-.54,len,.68,.52,limestone);
+  m.box(len/2,-.08,belt-.32,len,.52,.25,limestone);
   for(let i=0;i<n;i++){
     const x=(i+.5)*span,base=floorAt(x);
     const arcade=north&&i<5;
     for(let f=arcade?1:0;f<2;f++){
-      const w=f?1.61:1.26,h=f?3:2.08;
-      const z=top-(f?.36:.78)*height;
-      m.box(x,-.1,z-.18,w+.38,.23,h+.42,maple);
-      m.box(x,-.25,z,w,.16,h,glass[1]);
+      const w=f?1.6:1.22,h=f?Math.min(3.05,top-belt-2.23):2.32;
+      const z=f?belt:g+height*.17;
+      m.box(x,-.1,z-.18,w+.43,.23,h+.42,limestone);
+      m.box(x,-.25,z,w,.16,h,'#353b38');
       m.box(x,-.36,z,.07,.07,h,bone);
       for(let k=1;k<4;k++)m.box(x,-.35,z+h*k/4,w,.08,.063,ashlar);
       m.box(x,-.19,z+h+.29,w+.84,.53,.2,bone);
       m.box(x,-.21,z-.32,w+.74,.6,.21,bone);
       if(f){
-        m.box(x,-.5,z+.75,w+.2,.09,.095,ink);
-        for(let k=-4;k<=4;k++)m.box(x+k*.21,-.51,z-.14,.052,.09,.9,ink);
+        m.box(x,-.14,z+h+.49,1.35,.33,.72,limestone);
+        m.box(x,-.31,z+h+.52,1.04,.05,.53,bone);
+        m.box(x,-.5,z+.75,w+.2,.09,.095,rail);
+        for(let k=-4;k<=4;k++)m.box(x+k*.21,-.51,z-.14,.052,.09,.9,rail);
       }
     }
     if(arcade){
@@ -418,10 +421,12 @@ export function abbeyWing(north:boolean,len:number,top:number,floorAt:(x:number)
       m.box(i*span,-.24,base,span*.21,.65,spring-base,ashlar);
       m.box(i*span,-.35,spring-.19,span*.32,.8,.41,bone);
     }
-    if(i===0||i===n-1||i%6===5){
-      m.box(x-span*.43,-.29,base,.57,.73,top-base,ashlar);
-      m.round(x-span*.43,-.3,top,.49,.32,.72,bone);
-      m.round(x-span*.43,-.3,top+.72,.31,.05,1.01,ashlar);
+    if(i===0||i%5===0||i===n-1){
+      const u=i===n-1?len-.45:Math.max(.45,i*span);
+      m.box(u,-.29,base,.88,.73,top-base,limestone);
+      m.box(u,-.22,top-.84,1.31,1,.6,limestone);
+      m.round(u,-.18,top,.58,.36,.88,bone);
+      m.round(u,-.18,top+.88,.45,.05,2.24,limestone);
     }
   }
   if(north)arcadeStairs(new Cards((ps,c)=>face(ps.map(([x,y,z])=>point(x,y,z)),c,baseTravel)),span*5,paving);

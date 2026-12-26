@@ -1,4 +1,5 @@
 import {CameraGuard} from './CameraGuard';
+import {touchDisplay} from '@/app/display';
 import {pedroCars} from './PedroQuarter';
 import {placeForBuilding,placeByKey,openSpace} from './Places';
 import {groundInlays} from './GroundInlays';
@@ -86,6 +87,9 @@ export interface CityWorldOptions {
  * in the SAME WebGL context — guaranteeing zero-cut 2D-to-3D geographic registration.
  */
 export class CityWorldLayer implements CustomLayerInterface {
+  private readonly touch=touchDisplay();
+  private deferredHouses?:LandmarkRecord[];
+  private deferredInlays=false;
   readonly id = 'wanderpop-3d-world';
   readonly type = 'custom' as const;
   readonly renderingMode = '3d' as const;
@@ -269,9 +273,13 @@ export class CityWorldLayer implements CustomLayerInterface {
       overrides,
       (count) => { useWanderPopStore.getState().setLoadingChunksCount(count); this.map?.triggerRepaint(); },
       (x, y) => this.terrain.sampleElevationAtLocal(x, y),
-      this.buildingMode === 'styled' ? 'styled' : 'simple'
+      this.buildingMode === 'styled' ? 'styled' : 'simple',
+      this.touch && this.buildingMode==='houses'
     );
-    if (this.buildingMode === 'houses') void this.initHouses(landmarks);
+    if (this.buildingMode === 'houses') {
+      if(this.touch)this.deferredHouses=landmarks;
+      else void this.initHouses(landmarks);
+    }
 
     // Rotate local Z-up (East=+X, North=+Y, Up=+Z) into Three.js Y-up for MapLibre Mercator alignment
     this.worldContentGroup.rotation.x = -Math.PI / 2;
@@ -279,7 +287,7 @@ export class CityWorldLayer implements CustomLayerInterface {
 
     // Soft warm handcrafted paper lighting (matches reference images 03–06)
     const sunLight=this.keyLight;
-    sunLight.castShadow=true;
+    sunLight.castShadow=!this.touch;
     const size=Math.min(window.innerWidth,window.innerHeight)<600?768:window.matchMedia('(pointer: coarse)').matches?1024:1536;
     sunLight.shadow.mapSize.set(size,size);
     Object.assign(sunLight.shadow.camera,{left:-118,right:118,top:118,bottom:-118,near:1,far:720});
@@ -692,7 +700,10 @@ export class CityWorldLayer implements CustomLayerInterface {
           this.map?.triggerRepaint();
         }
       }
-      if(details)void this.loadInlays();
+      if(details){
+        if(this.touch)this.deferredInlays=true;
+        else void this.loadInlays();
+      }
       this.chunkManager.regroundTrees((x,y)=>this.terrain.sampleElevationAtLocal(x,y),this.clearance);
       for (const lm of this.landmarkActors) {
         lm.root.position.z = this.terrain.sampleElevationAtLocal(lm.x, lm.y);
@@ -724,10 +735,10 @@ export class CityWorldLayer implements CustomLayerInterface {
     this.renderer = new THREE.WebGLRenderer({
       canvas: map.getCanvas(),
       context: gl,
-      antialias: true,
+      antialias: !this.touch,
     });
     this.renderer.autoClear = false;
-    this.renderer.shadowMap.enabled=true;
+    this.renderer.shadowMap.enabled=!this.touch;
     this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping=THREE.NeutralToneMapping;
@@ -1258,6 +1269,18 @@ export class CityWorldLayer implements CustomLayerInterface {
 
     const store = useWanderPopStore.getState();
     const zoom = this.map.getZoom();
+    // Let the regional map open without downloading urban artwork. Start
+    // during the approach, before roads and detailed buildings are visible.
+    if(zoom>=12){
+      if(this.deferredHouses){
+        void this.initHouses(this.deferredHouses);
+        this.deferredHouses=undefined;
+      }
+      if(this.deferredInlays){
+        this.deferredInlays=false;
+        void this.loadInlays();
+      }
+    }
     const pitch = this.map.getPitch();
     const tour=this.tour;
     const flight=this.flight;

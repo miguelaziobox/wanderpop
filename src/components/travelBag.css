@@ -10,7 +10,7 @@
   --kit-side:max(16px,env(safe-area-inset-right));
   --kit-floor:max(20px,env(safe-area-inset-bottom));
 }
-.kit-art{display:inline-block;width:32px;aspect-ratio:1;vertical-align:middle;background:url('/travel-kit.png') no-repeat;background-size:400% 400%;pointer-events:none;flex:none;filter:drop-shadow(0 2px 1px #53220044)}
+.kit-art{display:inline-block;width:32px;aspect-ratio:1;vertical-align:middle;background:url('/travel-kit.webp') no-repeat;background-size:400% 400%;pointer-events:none;flex:none;filter:drop-shadow(0 2px 1px #53220044)}
 .wp-shell button:focus-visible{outline:3px solid #ffb638;outline-offset:3px}
 .wp-shell .travel-kit{
   --bag:clamp(72px,10vmin,96px);--disc:clamp(67px,9vmin,85px);--fan:clamp(215px,31vmin,290px);
@@ -142,7 +142,7 @@
  .wp-shell .wp-journey-dock>.wp-btn-primary svg{display:none}
  .wp-shell .wp-zoom-stack{bottom:max(30px,env(safe-area-inset-bottom))}
  .wp-shell .wp-viewport:has(.travel-kit[data-open=true]) .wp-zoom-stack{visibility:hidden}
- .wp-shell:has(.wp-viewport .travel-kit[data-open=true]) .wp-topbar{visibility:hidden}
+ .wp-shell:has(.wp-viewport .travel-kit[data-open=true]:not([data-page=main])) .wp-topbar{visibility:hidden}
  .wp-shell .wp-stamped{bottom:auto;top:52px}
 }
 .wp-shell .wp-viewport:has(.travel-kit[data-open=true]) .wp-hints{pointer-events:none;visibility:hidden}
@@ -172,7 +172,7 @@
 .wp-shell .wp-envelope{top:max(68px,env(safe-area-inset-top));right:var(--kit-side);padding:9px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 95px);overflow:auto;align-items:flex-start}
 .wp-shell .wp-envelope>div{display:grid;gap:7px}
 .wp-shell .wp-envelope>div button{font-size:17px;border-radius:12px}
-.wp-shell .wp-envelope>div button .kit-art{width:55px;margin:0 7px;background-image:url('/travel-kit.png');background-size:400% 400%;height:auto;transform:none;box-shadow:none}
+.wp-shell .wp-envelope>div button .kit-art{width:55px;margin:0 7px;background-image:url('/travel-kit.webp');background-size:400% 400%;height:auto;transform:none;box-shadow:none}
 .wp-envelope i.kit-art:before{display:none}
 .wp-shell .wp-envelope>button{padding:6px 10px;border-radius:50%;min-width:44px}
 .wp-shell .wp-place{top:auto;bottom:calc(var(--kit-floor) + 108px);max-height:calc(100dvh - 180px);right:var(--kit-side)}
@@ -270,7 +270,7 @@
 @media(prefers-reduced-motion:no-preference){
  .kit-flap{
    position:absolute;inset:0;pointer-events:none;transform-origin:49% 20%;
-   background:url('/travel-kit.png') 0 100%/400% 400% no-repeat;
+   background:url('/travel-kit.webp') 0 100%/400% 400% no-repeat;
    clip-path:polygon(15% 23%,27% 18%,70% 18%,78% 22%,71% 49%,61% 53%,55% 53%,52% 66%,37% 66%,36% 53%,16% 50%,13% 42%);
    transform:perspective(140px) rotateX(0deg);
    transition:transform .32s ease,opacity .12s .04s
@@ -281,4 +281,32 @@
  }
  .kit-sheet:not([inert]){animation:kit-unfold .23s ease-out}
  @keyframes kit-unfold{from{transform:scale(.8);opacity:0}}
+}
+
+/* Keep the expanded menu clear of the centre on tablets and split screens. */
+@media (pointer:coarse){
+ .wp-shell .wp-viewport>.travel-kit{
+   --bag:clamp(64px,9vmin,82px);
+   --disc:clamp(60px,8.5vmin,76px);
+   --fan:clamp(193px,28vmin,245px);
+ }
+ .wp-shell .kit-sheet{width:min(380px,100vw - var(--kit-side) - max(12px,env(safe-area-inset-left)))}
+ .wp-shell .travel-kit[data-open=true] .kit-choice{transition-duration:.21s,.12s,.1s}
+ .wp-shell .kit-choice b{font-size:clamp(12px,1.7vmin,14px)}
+}
+@media (max-height:430px) and (min-width:470px){
+ .wp-shell .wp-viewport .kit-sheet{width:min(360px,100vw - var(--kit-side) - 124px)}
+ .wp-shell .wp-viewport .kit-fan:has(>:nth-child(6)){
+   inset:auto calc(100% + 17px) 0 auto;display:grid;grid-template-columns:repeat(3,80px);
+   gap:29px 12px;justify-items:center;padding-bottom:15px
+ }
+ .wp-shell .wp-viewport .kit-fan:has(>:nth-child(6)) .kit-choice{
+   position:relative;inset:auto;transform:none;transition-delay:0s
+ }
+}
+@media (max-height:350px){
+ .wp-shell .wp-viewport>.travel-kit{--fan:171px;--disc:55px}
+}
+@media (max-width:440px){
+ .wp-shell .wp-viewport>.travel-kit{bottom:max(50px,env(safe-area-inset-bottom))}
 }
