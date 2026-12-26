@@ -418,6 +418,15 @@ export function abbeyWing(north:boolean,len:number,top:number,floorAt:(x:number)
         arch.push(point(x+r*Math.cos(a),-.13,spring+r*Math.sin(a)));
       }
       face(arch,ink);
+      // Wedge-shaped limestone blocks around the portaria's round arches.
+      const voussoir=(j:number,radius:number)=>{
+        const a=j*Math.PI/14;
+        return point(x+radius*Math.cos(a),-.46,spring+radius*Math.sin(a));
+      };
+      for(let j=0;j<14;j++){
+        face([voussoir(j,r),voussoir(j,r+.34),voussoir(j+1,r+.34),voussoir(j+1,r)],j%2?limestone:bone);
+      }
+      m.box(x,-.46,spring+r-.12,.41,.19,.63,bone);
       m.box(i*span,-.24,base,span*.21,.65,spring-base,ashlar);
       m.box(i*span,-.35,spring-.19,span*.32,.8,.41,bone);
     }

@@ -1218,3 +1218,36 @@ Integrated photo-based stonework, belfries, rose, portal, wings, stair and walki
 **Next** Keep photographed proportions distinct from surveyed dimensions.
 
 **Files** assets/blender/west_front.py, src/world/{abbey.json,PaperFootprint,AbbeyEntrance,PublicRealm,CardModel,Frontage,HouseChunkBuilder}, src/app/App.tsx, src/components/Views.tsx, tests/unit/westFront.test.ts, docs/ABBEY_VISIT.md, docs/START_HERE.md
+
+<!-- task phase84-tablet-release -->
+### 2026-12-26 · all · done · Tablet performance and release
+
+Published 8bd9fcc with open backpack, responsive controls, lighter touch rendering and Alcobaça west front.
+
+**Checks** 245 tests, build, 777 production HTTP checks and four Chrome touch layouts passed.
+
+**Next** Measure on physical tablet if available.
+
+**Files** src/app, src/components, src/world, src/styles.css, public/travel-kit.webp, tests/unit, docs, assets/blender/west_front.py
+
+<!-- task phase85-north-square -->
+### 2026-12-26 · alcobaca · done · North façade and backpack
+
+Added north wing masonry and view 42. Touch shortcuts dock by orientation.
+
+**Checks** 246 tests and build passed. Six emulated layouts checked.
+
+**Next** Physical device QA.
+
+**Files** AbbeyNorth.ts, Frontage.ts, PaperFootprint.ts, HouseChunkBuilder.ts, App.tsx, Views.tsx, travelBag.css, frontages.test.ts, ABBEY_VISIT.md
+
+<!-- task phase86-north-reference -->
+### 2026-12-26 · alcobaca · done · North square
+
+Modelled portal, fountain, oculus and stepped terrace from three photos.
+
+**Checks** 246 tests and build passed. Checked view 42 in Chrome.
+
+**Next** Check on tablet.
+
+**Files** AbbeyNorth.ts, HouseChunkBuilder.ts, PublicRealm.ts, Views.tsx, frontages.test.ts, realm.test.ts, ABBEY_VISIT.md

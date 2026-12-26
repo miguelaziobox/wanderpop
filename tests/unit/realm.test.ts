@@ -14,6 +14,10 @@ describe('Alcobaça public spaces',()=>{
     expect(data.bridges).toHaveLength(21);
     expect(new Set(data.art.map(a=>a[0])).size).toBe(7);
     const realm=new PublicRealm(data,()=>0);
+    // The traveler's feet land on the paving, including the two stair flights.
+    expect(realm.walkingGround(-65,66.8)+.17).toBeCloseTo(.67);
+    expect(realm.walkingGround(-65,71)+.17).toBeCloseTo(.45);
+    expect(realm.walkingGround(-65,77.2)+.17).toBeCloseTo(.34);
     expect(realm.root.children.length).toBeGreaterThan(1);
     for(const obj of realm.root.children){
       const attr=(obj as Mesh).geometry.getAttribute('position');

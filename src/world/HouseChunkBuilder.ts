@@ -1,6 +1,7 @@
 import {venues,venueModel} from './Venues';
 import {retail,store} from './Retail';
 import {streetLot,fitFront} from './StreetLots';
+import {northWing,northStone} from './AbbeyNorth';
 import {cloisterIds} from './AbbeyGallery';
 import {campusBuilding,isCampus} from './Campuses';
 import {baseTravel,capTravel,type Travel} from './Plywood';
@@ -247,7 +248,7 @@ export function buildHouseChunk(
     };
     const input = toFitInput(b, projection, anchor, kit.excludeIds.has(b.id));
     const profile=kit.profiles?.[b.id];
-    const abbeyWing=b.id==='osm_relation_15257346'||b.id==='osm_way_1120306743';
+    const abbeyWing=!!northWing(b.id)||b.id==='osm_way_1120306743';
     const civic=cloisterIds.has(b.id)||kit.excludeIds.has(b.id)||abbeyWing;
     const design=designFor(b.id,b.areaM2??0,b.heightM,profile,civic);
     const original=kit.fronts?.[b.id],observed=observedFronts[b.id];
@@ -310,7 +311,7 @@ export function buildHouseChunk(
     const heritage=civic;
     const sample=kit.styles?.nearest(center.x,center.y,24)?.s.wall;
     const wall=abbeyWing?'#fffefd':venue?.wall??shop?.wall??(heritage?'#fff5dd':plan?.paint??(design.style>=7?['#ecc68d','#f4e3ba','#dfaa94','#bbccbf','#f8eaca'][Math.floor(hash01(b.id+'square')*5)]:design.style===6?'#ebd7b6':sample ? '#'+new THREE.Color(sample).lerp(new THREE.Color('#f6e5c7'),.56).getHexString() : WALLS[Math.floor(hash01(b.id)*WALLS.length)]));
-    const roof = venue?.roof??shop?.roof??plan?.tile??(plan?.kind==='hangar'?'#bfb2a0':glasshouse?'#718a8d':facingSquare ? (b.id.endsWith("1")?"#b65c39":"#c96542") : profile?.tile ?? kit.styles?.nearest(center.x,center.y,14)?.s.roof ?? pickRoof(b.id,b.chunkId));
+    const roof = northWing(b.id)?profile?.tile??'#bf6846':venue?.roof??shop?.roof??plan?.tile??(plan?.kind==='hangar'?'#bfb2a0':glasshouse?'#718a8d':facingSquare ? (b.id.endsWith("1")?"#b65c39":"#c96542") : profile?.tile ?? kit.styles?.nearest(center.x,center.y,14)?.s.roof ?? pickRoof(b.id,b.chunkId));
     const v = new THREE.Vector3(), w = new THREE.Vector3();
     // Choose the longest eave, then move its hinge to the bounding tangent
     // so even concave roofs swing above the building, clear of the ground.
@@ -343,7 +344,8 @@ export function buildHouseChunk(
       const kind=hex===roof||hex==='#c46244'?CLS.roof:
         hex===wall||hex==='#8fc1dc'||hex==='#fff4db'||hex==='#d98e80'?CLS.plaster:
         hex==='#496271'||hex==='#48606a'||hex==='#54717a'||hex==='#718a8d'||hex==='#6b828e'?CLS.glass:
-        hex==='#343d3a'?CLS.metal:
+        hex==='#343d3a'||hex==='#28282a'||hex==='#393739'?CLS.metal:
+        abbeyWing&&northStone.has(hex)?CLS.stone:
         hex===design.trim||hex==='#235b4d'||hex==='#683832'||hex==='#482825'||hex==='#674e39'||hex==='#55473c'?CLS.door:CLS.wood;
       const slope=Math.hypot(v.x,v.y);
       const path=travel??(kind===CLS.roof?capTravel:kind===CLS.glass||kind===CLS.door?[0,0,2.6,.18]:

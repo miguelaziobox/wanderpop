@@ -403,3 +403,12 @@ Old-dataset backup (Phase 10): `C:\Users\b550xe\AppData\Local\Temp\claude\s\3928
 
 <!-- task alcobaca-west-front -->
 - 2026-12-26 · alcobaca · done · West front and square — Integrated photo-based stonework, belfries, rose, portal, wings, stair and walking bounds. Reframed view 39. — 244 tests passed. Build passed with chunk size warning. Matching exports. Chrome 1280x850 and 390x844 verified.
+
+<!-- task phase84-tablet-release -->
+- 2026-12-26 · all · done · Tablet performance and release — Published 8bd9fcc with open backpack, responsive controls, lighter touch rendering and Alcobaça west front. — 245 tests, build, 777 production HTTP checks and four Chrome touch layouts passed.
+
+<!-- task phase85-north-square -->
+- 2026-12-26 · alcobaca · done · North façade and backpack — Added north wing masonry and view 42. Touch shortcuts dock by orientation. — 246 tests and build passed. Six emulated layouts checked.
+
+<!-- task phase86-north-reference -->
+- 2026-12-26 · alcobaca · done · North square — Modelled portal, fountain, oculus and stepped terrace from three photos. — 246 tests and build passed. Checked view 42 in Chrome.

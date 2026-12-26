@@ -769,3 +769,33 @@ Integrated photo-based stonework, belfries, rose, portal, wings, stair and walki
 - Commands — python assets/blender/west_front.py | blender -b --factory-startup --python-exit-code 1 -P assets/blender/west_front.py | node output/checkWest.cjs | npm.cmd test | npm.cmd run build
 - Outcome — 244 tests passed. Build passed with chunk size warning. Matching exports. Chrome 1280x850 and 390x844 verified.
 - Next — Keep photographed proportions distinct from surveyed dimensions.
+
+<!-- task phase84-tablet-release -->
+### 2026-12-26 · all · done · Tablet performance and release
+
+Published 8bd9fcc with open backpack, responsive controls, lighter touch rendering and Alcobaça west front.
+
+- Files — src/app, src/components, src/world, src/styles.css, public/travel-kit.webp, tests/unit, docs, assets/blender/west_front.py
+- Commands — npm.cmd test | npm.cmd run build | git push origin main | node output/verify84.mjs https://wanderpop-lemon.vercel.app/ | node output/citytablet84.cjs https://wanderpop-lemon.vercel.app/
+- Outcome — 245 tests, build, 777 production HTTP checks and four Chrome touch layouts passed.
+- Next — Measure on physical tablet if available.
+
+<!-- task phase85-north-square -->
+### 2026-12-26 · alcobaca · done · North façade and backpack
+
+Added north wing masonry and view 42. Touch shortcuts dock by orientation.
+
+- Files — AbbeyNorth.ts, Frontage.ts, PaperFootprint.ts, HouseChunkBuilder.ts, App.tsx, Views.tsx, travelBag.css, frontages.test.ts, ABBEY_VISIT.md
+- Commands — npm.cmd test, npm.cmd run build, node output/northdock85.cjs
+- Outcome — 246 tests and build passed. Six emulated layouts checked.
+- Next — Physical device QA.
+
+<!-- task phase86-north-reference -->
+### 2026-12-26 · alcobaca · done · North square
+
+Modelled portal, fountain, oculus and stepped terrace from three photos.
+
+- Files — AbbeyNorth.ts, HouseChunkBuilder.ts, PublicRealm.ts, Views.tsx, frontages.test.ts, realm.test.ts, ABBEY_VISIT.md
+- Commands — npm.cmd test, npm.cmd run build, node output/north86d.cjs alcobaca86
+- Outcome — 246 tests and build passed. Checked view 42 in Chrome.
+- Next — Check on tablet.

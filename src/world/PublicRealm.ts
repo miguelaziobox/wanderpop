@@ -171,7 +171,8 @@ export class PublicRealm {
       return Math.max(ground,first+rise*Math.min(count,Math.floor((across-toe)/run))-.17);
     }
     const base=this.paving?Math.max(ground,this.paving(x,y))-.17:ground;
-    return Math.max(base,this.west.walk(x,y));
+    const terrace=squareRise(x,y);
+    return Math.max(base,this.west.walk(x,y),terrace?ground+terrace-.17:ground);
   }
   constructor(data:RealmData,private ground:Ground,clearance=new StreetClearance(),evening={value:0},space?:WalkSpace,private paving?:(x:number,y:number,vehiclesOnly?:boolean)=>number){
     const g=ground;
@@ -396,11 +397,58 @@ export function reserveGardenWalks(clearance:StreetClearance){
     for(let i=1;i<p.length;i++)clearance.add(...p[i-1],...p[i],r);
   });
 }
+// Praça D. Afonso Henriques. The two flights follow the line of plane trees.
+const treads=[ [0,.23],[.42,.34],[.84,.45],[1.26,.56],[1.68,.67],
+  [2.1,.56],[2.52,.45],[12,.34],[12.42,.23],[12.84,.16],[13.26,.1],[13.68,0] ];
+function squareRise(x:number,y:number){
+  if(x< -91||x> -40||y<62||y>84)return 0;
+  const v=y-65+(x+65)*.085;
+  for(let i=treads.length-1;i>=0;i--)if(v>=treads[i][0])return treads[i][1];
+  return 0;
+}
+function abbeySquare(m:Cards,g:Ground){
+  const pt=(x:number,v:number,h:number):Point=>{
+    const y=65+v-(x+65)*.085;
+    return [x,y,g(x,y)+h];
+  };
+  for(let i=0;i<treads.length-1;i++){
+    const [v,z]=treads[i],end=treads[i+1][0],next=treads[i+1][1];
+    for(let x=-91;x< -40;x+=3){
+      m.face([pt(x,v,z),pt(x+3,v,z),pt(x+3,end,z),pt(x,end,z)],
+        i===6?(x%2?'#d7c6ae':'#d9cab4'):'#e3dbc9');
+      m.face([pt(x,end,z),pt(x+3,end,z),pt(x+3,end,next),pt(x,end,next)],'#a79b88');
+    }
+    for(const x of [-91,-40])m.face([pt(x,v,0),pt(x,end,0),pt(x,end,z),pt(x,v,z)],'#b6aa95');
+  }
+  for(const x of [-54,-47]){
+    const cafe=m.at(...pt(x,6.6,.45),-.085);
+    cafe.round(0,0,0,.065,.065,2.95,oak,6);
+    cafe.round(0,0,2.46,2.66,.08,.54,ivory,8);
+    cafe.round(0,0,2.36,2.66,2.66,.1,cream,8);
+    for(const side of [-1,1]){
+      const table=cafe.at(side*1.26,0,0);
+      table.round(0,0,0,.18,.07,.74,stoneGrey,6);
+      table.round(0,0,.74,.56,.56,.08,ivory);
+      for(const s of [-1,1]){
+        table.box(0,s*.84,.41,.46,.46,.08,ivory);
+        table.box(0,s*1.04,.46,.46,.07,.46,ivory);
+        for(const a of [-1,1])table.box(a*.18,s*.84,0,.045,.36,.41,stoneGrey);
+      }
+    }
+  }
+  for(const x of [-59,-55,-50,-45]){
+    const pot=m.at(...pt(x,10.6,.45));
+    pot.round(0,0,0,.29,.49,.59,stoneGrey,5);
+    pot.round(0,0,.57,.55,.31,.41,sage,7);
+  }
+}
+const stoneGrey='#a79e8d';
 function garden(m:Cards,g:Ground,path:Path,clearance:StreetClearance){
+  abbeySquare(m,g);
   gardenWalks(path);
   for(const [x,y,angle=.36] of [[65,448],[91,460],[119,466],[135,446],[208,416],[219,419],[-38,231],[-76,72],...squareBenches]){
     if(!clearance.clear(x,y,1.42))continue;
-    const bench=m.at(x,y,g(x,y)+.03,angle);
+    const bench=m.at(x,y,g(x,y)+squareRise(x,y)+.03,angle);
     for(let j=0;j<3;j++)bench.box(0,j*.23,.47,2.46,.205,.09,wood);
     for(const s of [-1,1]){
       bench.box(s*.9,.27,-.29,.14,.56,.76,dark);

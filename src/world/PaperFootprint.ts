@@ -1,3 +1,4 @@
+import {northElevation,northWing} from './AbbeyNorth';
 import {bookLeaves} from './BookLeaves';
 import {abbeyGallery,cloisterIds} from './AbbeyGallery';
 import {streetWall,abbeyWing,type Frontage} from './Frontage';
@@ -165,6 +166,20 @@ export function paperFootprint(rings: Rings, bottom: number, top: number, wall: 
         return sample?.(ax+x,ay+y)??floorAt(u);
       });
       return;
+    }
+    const north=northWing(id);
+    if(north&&ring===paths[0]){
+      // The dormitory face is split into three nearly collinear surveyed edges.
+      const split=id==='osm_way_1120306744';
+      if(i===north.edge){
+        const end=split?ring[0]:b,width=a.distanceTo(end);
+        const dx=(end.x-a.x)/width,dy=(end.y-a.y)/width;
+        const project=(u:number,v:number,z:number):Point=>[a.x+dx*u-dy*v,a.y+dy*u+dx*v,z];
+        northElevation(id,width,top,u=>Math.max(bottom,(sample?.(ax+a.x+dx*u,ay+a.y+dy*u)??bottom)-.12),project,face);
+        return;
+      }
+      if(split&&i>north.edge)return;
+      if((id==='osm_way_1120540578'||id==='osm_way_1120540579')&&i!==1)return;
     }
     if(detail>0 && plan && !heritage && style!==6){
       if(ring===paths[0])streetWall(id,plan,i,len,top,floorAt,point,face,trim,style);

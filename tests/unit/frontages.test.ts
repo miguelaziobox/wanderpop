@@ -1,6 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import {readFileSync,readdirSync} from 'node:fs';
 import {abbeyWing,streetWall,type Frontage} from '@/world/Frontage';
+import {northElevation,northWing} from '@/world/AbbeyNorth';
 import {canopy,ghostPaper,type Face,type Point} from '@/world/PaperFootprint';
 import {civicModel,marketId,courtId} from '@/world/Civic';
 import type {BuildingRecord} from '@/schemas/citySchema';
@@ -83,6 +84,32 @@ describe('street-facing openings and paper buildings',()=>{
         if(pts[0][1]===-.064)shops++;
       },'#835133',1);
       expect([sashes,shops]).toEqual([upper,lower]);
+    }
+  });
+  it('distinguishes the portal, fountain, paired arches and palace facing the square',()=>{
+    const wings=buildings.filter(b=>northWing(b.id));
+    expect(wings).toHaveLength(4);
+    for(const b of wings){
+      const {edge,bays}=northWing(b.id)!;
+      const ring=b.footprint[0];
+      const a=geo.lonLatToLocal(...ring[edge],0),end=geo.lonLatToLocal(...ring[edge===0?1:0],0);
+      const len=Math.hypot(end.x-a.x,end.y-a.y);
+      const levels=new Set<number>();
+      let doors=0,arches=0,oculi=0,water=0,grilles=0;
+      northElevation(b.id,len,b.heightM,()=>0,(x,y,z)=>[x,y,z],(ps,color)=>{
+        if(color==='#48606a')levels.add(ps[0][2]);
+        if(color==='#50372a')doors++;
+        if(color==='#28282a'&&ps.length===15)arches++;
+        if(color==='#28282a'&&ps.length===32)oculi++;
+        if(color==='#669996')water++;
+        if(color==='#393739')grilles++;
+        if(!ps.every(([x,y,z])=>x>=-.3&&x<=len+.3&&Number.isFinite(y+z)))throw Error(b.id);
+      });
+      expect(len/bays).toBeGreaterThan(3.5);
+      if(b.id==='osm_relation_15257346')expect([levels.size,doors]).toEqual([3,1]);
+      if(b.id==='osm_way_1120540578')expect([arches,oculi]).toEqual([8,1]);
+      if(b.id==='osm_way_1120540579')expect([grilles,water]).toEqual([4,24]);
+      if(b.id==='osm_way_1120306744')expect([doors,arches]).toEqual([1,8]);
     }
   });
   it('limits the square arcade to the museum entrance',()=>{

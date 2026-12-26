@@ -5,8 +5,8 @@ Read wanderpop-city. Use `node tools/project-context.mjs city` or `node tools/pr
 ## Active baseline
 
 - Windows PowerShell, npm.cmd, Vite 6 + React 19 + TypeScript + Zustand. MapLibre and Three.js share WebGL. Portuguese and English. Preview port 4187.
-- Alcobaça is the reference city. Óbidos is bundled with less coverage. 2,244 source buildings, 2,252 overview volumes, 43 places, 13 local stories, 41 views, 85 traffic circuits, ten city stamps and ten abbey stamps. Backpack starts open → A pé, Conduzir, Voar, Vistas, Passaporte or Mais. Compass → axes and zoom.
-- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 245 tests.
+- Alcobaça is the reference city. Óbidos is bundled with less coverage. 2,244 source buildings, 2,252 overview volumes, 43 places, 13 local stories, 42 views, 85 traffic circuits, ten city stamps and ten abbey stamps. Backpack open (bottom portrait, right landscape) → A pé, Conduzir, Voar, Vistas, Passaporte or Mais. Compass → axes and zoom.
+- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 246 tests.
 - Local metres east/north/up, GeoJSON longitude then latitude. Keep per-city coordinates and identifiers isolated. Pipeline rebuilds replace chunks. Check paths and protect hand edits before generating.
 
 ## Find the relevant code
@@ -22,7 +22,7 @@ Read wanderpop-city. Use `node tools/project-context.mjs city` or `node tools/pr
 | Map hints | ObjectHints.ts, Surprises.ts, CityWorld.ts, mapTools.css. Top right hints and full screen. Cars, trees and folding houses respond without arrows. |
 | Streaming and lighting | src/world/CityWorld.ts, ChunkManager.ts, PaperSky.ts |
 | Buildings and folding | HouseChunkBuilder.ts, MarketDistrict.ts, MarketDetails.ts, PedroQuarter.ts, Frontage.ts, ObservedFronts.ts, PaperFootprint.ts, houseMaterial.ts |
-| Terrain, monastery and roads | TerrainMesh.ts, LevelGround.ts, GroundInlays.ts, tools/geo/alcobaca_{ground,ic9}.py, AbbeyEntrance.ts, assets/blender/west_front.py → abbey.json (view 39), RoadNetwork.ts, RoadGrade.ts, RoadDraper.ts, PavingHeight.ts, StreetLots.ts, src/materials/MaterialPalette.ts |
+| Terrain, monastery and roads | TerrainMesh.ts, LevelGround.ts, GroundInlays.ts, tools/geo/alcobaca_{ground,ic9}.py, AbbeyNorth.ts and PublicRealm.ts (north front and steps, view 42), AbbeyEntrance.ts, assets/blender/west_front.py → abbey.json (view 39), RoadNetwork.ts, RoadGrade.ts, RoadDraper.ts, PavingHeight.ts, StreetLots.ts, src/materials/MaterialPalette.ts |
 | Free walk | FootTour.ts, CityWorld.ts, WalkSpace.ts, src/components/{Walk.tsx, walk.css}, tests/unit/footTour.test.ts |
 | Driving | src/components/Drive.tsx, drive.css, driveGestures.ts, Garage.tsx, Driver.ts, CameraGuard.ts, CityWorld.ts, streetObstacles.ts, tests/unit/{driver,flow45,headOn,roads32}.test.ts |
 | 3D balloon | BalloonFlight.ts, Balloon.ts, CityWorld.ts, src/components/{Flight.tsx,flight.css}, tests/unit/balloon.test.ts |
@@ -35,11 +35,11 @@ Read wanderpop-city. Use `node tools/project-context.mjs city` or `node tools/pr
 Bare names under src/world. Run npm.cmd test and npm.cmd run build. Close out with the skill.
 
 ## Latest checkpoint
-<!-- task alcobaca-west-front -->
-2026-12-26 · alcobaca · done · West front and square
+<!-- task phase86-north-reference -->
+2026-12-26 · alcobaca · done · North square
 
-Integrated photo-based stonework, belfries, rose, portal, wings, stair and walking bounds. Reframed view 39.
+Modelled portal, fountain, oculus and stepped terrace from three photos.
 
-**Checks** 244 tests passed. Build passed with chunk size warning. Matching exports. Chrome 1280x850 and 390x844 verified.
+**Checks** 246 tests and build passed. Checked view 42 in Chrome.
 
-**Next** Keep photographed proportions distinct from surveyed dimensions.
+**Next** Check on tablet.

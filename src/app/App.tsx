@@ -92,8 +92,10 @@ function createLandmarkMarkerEl(
 const Story=React.lazy(()=>import('@/components/Story'));
 const AbbeyVisit=React.lazy(()=>import('@/abbey/Visit'));
 
-function portalZoom(w:number,h:number){
-  return views[38][4]+Math.log2(Math.max(320,Math.min(h,1.65*w))/660);
+const abbeyViews=[views[38],views[41]] as const;
+function abbeyZoom(view:typeof abbeyViews[number],w:number,h:number){
+  if(view===views[38])return view[4]+Math.log2(Math.max(320,Math.min(h,1.65*w))/660);
+  return view[4]+Math.log2(Math.max(.32,Math.min(1.25,w/1070,h/640)));
 }
 
 export const App: React.FC = () => {
@@ -310,22 +312,26 @@ export const App: React.FC = () => {
         // Handle orientation changes, split screen and moving across displays.
         let resizing=0;
         const viewport=map.getContainer();
-        let previousFit=portalZoom(viewport.clientWidth,viewport.clientHeight);
+        let previousWidth=viewport.clientWidth,previousHeight=viewport.clientHeight;
         const resize=()=>{
           cancelAnimationFrame(resizing);
           resizing=requestAnimationFrame(()=>{
             const ratio=mapDensity();
             if(map.getPixelRatio()!==ratio)map.setPixelRatio(ratio);
             else map.resize();
-            const fit=portalZoom(viewport.clientWidth,viewport.clientHeight);
-            const [,,lon,lat,,pitch,bearing]=views[38];
             // Reframe a preset on rotation without undoing a user's pan or zoom.
-            if(fit!==previousFit && !map.isMoving() && Math.abs(map.getZoom()-previousFit)<.01 &&
-              Math.abs(map.getPitch()-pitch)<.01 && Math.abs(map.getBearing()-bearing)<.01 &&
-              map.getCenter().distanceTo(new maplibregl.LngLat(lon,lat))<1){
-              map.jumpTo({zoom:fit});
+            for(const view of abbeyViews){
+              const [,,lon,lat,,pitch,bearing]=view;
+              const fit=abbeyZoom(view,viewport.clientWidth,viewport.clientHeight);
+              const previousFit=abbeyZoom(view,previousWidth,previousHeight);
+              if(fit!==previousFit && !map.isMoving() && Math.abs(map.getZoom()-previousFit)<.01 &&
+                Math.abs(map.getPitch()-pitch)<.01 && Math.abs(map.getBearing()-bearing)<.01 &&
+                map.getCenter().distanceTo(new maplibregl.LngLat(lon,lat))<1){
+                map.jumpTo({zoom:fit});
+              }
             }
-            previousFit=fit;
+            previousWidth=viewport.clientWidth;
+            previousHeight=viewport.clientHeight;
           });
         };
         window.addEventListener('resize',resize);
@@ -902,8 +908,8 @@ export const App: React.FC = () => {
     selectPlace(undefined);invite(null);
     const [,,lon,lat,targetZoom,pitch,bearing]=view;
     const {clientWidth:w,clientHeight:h}=map.getContainer();
-    // Keep both towers inside the portrait frame for the west elevation.
-    const zoom=view===views[38]?portalZoom(w,h):
+    const preset=abbeyViews.find(candidate=>candidate===view);
+    const zoom=preset?abbeyZoom(preset,w,h):
       targetZoom<7?Math.max(6,Math.min(7.5,Math.log2(Math.max(1,h-148)/10.7))):
       pitch>=70?Math.min(22.35,targetZoom+Math.log2(Math.max(h,320)/660)):
       targetZoom>17?targetZoom+Math.min(0,Math.log2(w/780)*.86):targetZoom;

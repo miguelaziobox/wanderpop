@@ -44,6 +44,7 @@ export const views = [
   ['Portal do Mosteiro','Monastery entrance',-8.979304,39.548169,18.46,81.5,95],
   ['Praça ao nível da rua','Square at street level',-8.98039,39.54898,21.45,84,-128],
   ['Luz na praça','Light across the square',-8.98042,39.54858,21.27,85.3,-162],
+  ['Praça D. Afonso Henriques','Afonso Henriques Square',-8.979362,39.549088,19.52,53,165],
 ] as const;
 export type View = (typeof views)[number];
 

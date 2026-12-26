@@ -283,30 +283,58 @@
  @keyframes kit-unfold{from{transform:scale(.8);opacity:0}}
 }
 
-/* Keep the expanded menu clear of the centre on tablets and split screens. */
-@media (pointer:coarse){
+/* Dock the city controls along the short edge of a handheld screen.
+   Keep the backpack in the same position when the shortcuts disappear. */
+@media (any-pointer:coarse), (max-width:900px), (max-height:490px){
  .wp-shell .wp-viewport>.travel-kit{
-   --bag:clamp(64px,9vmin,82px);
-   --disc:clamp(60px,8.5vmin,76px);
-   --fan:clamp(193px,28vmin,245px);
+   --side:max(6px,env(safe-area-inset-right));--floor:max(36px,env(safe-area-inset-bottom));
+   --bag:clamp(44px,12vw,66px);--slot:clamp(44px,(100vw - var(--side) - env(safe-area-inset-left) - 6px - var(--bag))/6,76px);
+   right:var(--side);bottom:var(--floor)
  }
- .wp-shell .kit-sheet{width:min(380px,100vw - var(--kit-side) - max(12px,env(safe-area-inset-left)))}
- .wp-shell .travel-kit[data-open=true] .kit-choice{transition-duration:.21s,.12s,.1s}
- .wp-shell .kit-choice b{font-size:clamp(12px,1.7vmin,14px)}
-}
-@media (max-height:430px) and (min-width:470px){
- .wp-shell .wp-viewport .kit-sheet{width:min(360px,100vw - var(--kit-side) - 124px)}
- .wp-shell .wp-viewport .kit-fan:has(>:nth-child(6)){
-   inset:auto calc(100% + 17px) 0 auto;display:grid;grid-template-columns:repeat(3,80px);
-   gap:29px 12px;justify-items:center;padding-bottom:15px
+ .wp-shell .wp-viewport>.travel-kit[data-open=true][data-page=main]{
+   display:flex;flex-direction:row-reverse;align-items:center;width:max-content;height:auto;
+   background:var(--birch);box-shadow:var(--edge);border-radius:23px;pointer-events:auto
  }
- .wp-shell .wp-viewport .kit-fan:has(>:nth-child(6)) .kit-choice{
-   position:relative;inset:auto;transform:none;transition-delay:0s
+ .wp-shell .wp-viewport .kit-toggle{width:var(--bag);height:var(--bag);flex:none}
+ .wp-shell .wp-viewport .kit-fan{display:flex;position:static}
+ .wp-shell .wp-viewport .kit-fan[inert]{display:none}
+ .wp-shell .wp-viewport .travel-kit .kit-choice{
+   position:relative;inset:auto;transform:none;transition:none;border:0;border-radius:17px;
+   background:none;box-shadow:none;width:var(--slot);height:clamp(54px,14vw,72px);display:flex;
+   flex-direction:column;justify-content:center;align-items:center;gap:1px
  }
-}
-@media (max-height:350px){
- .wp-shell .wp-viewport>.travel-kit{--fan:171px;--disc:55px}
-}
-@media (max-width:440px){
- .wp-shell .wp-viewport>.travel-kit{bottom:max(50px,env(safe-area-inset-bottom))}
+ .wp-shell .wp-viewport .kit-choice:before{display:none}
+ .wp-shell .wp-viewport .kit-choice:active{background:#fff6ceaa}
+ .wp-shell .wp-viewport .kit-choice .kit-art{width:min(70%,46px);margin:0}
+ .wp-shell .wp-viewport .kit-choice b{
+   position:static;box-shadow:none;background:none;padding:0;
+   font:800 clamp(9px,2.4vw,12px)/1.1 var(--wp-font-sans);letter-spacing:-.03em
+ }
+ .wp-shell .wp-viewport .kit-choice em{top:-5px;right:0;font-size:9px;padding:2px 3px}
+ .wp-shell .wp-viewport .kit-sheet{width:min(380px,100vw - var(--side) - max(10px,env(safe-area-inset-left)))}
+ .wp-shell .wp-viewport:has(.travel-kit[data-open=true][data-page=main]) .wp-zoom-stack{
+   visibility:visible;bottom:calc(max(36px,env(safe-area-inset-bottom)) + 88px)
+ }
+ @media (orientation:portrait) and (max-width:410px){
+   .wp-shell .wp-viewport .kit-choice b{transform:scaleX(.86)}
+ }
+ @media (orientation:landscape){
+   .wp-shell .wp-viewport>.travel-kit{
+     --floor:max(12px,env(safe-area-inset-bottom));--slot:clamp(44px,(100dvh - var(--floor) - 76px - env(safe-area-inset-top))/7,76px);
+     --bag:var(--slot);--rail:clamp(62px,10vh,82px);width:var(--rail)
+   }
+   .wp-shell .wp-viewport>.travel-kit[data-open=true][data-page=main]{flex-direction:column-reverse}
+   .wp-shell .wp-viewport .kit-fan{flex-direction:column}
+   .wp-shell .wp-viewport .travel-kit .kit-choice{width:var(--rail);height:var(--slot)}
+   .wp-shell .wp-viewport .kit-choice .kit-art{width:calc(var(--slot)*.63)}
+   .wp-shell .wp-viewport .kit-choice b{font-size:clamp(10px,1.7vh,12px)}
+   .wp-shell .wp-viewport .kit-toggle{margin-inline:auto}
+   .wp-shell .wp-viewport .kit-sheet{bottom:0;right:calc(100% + 10px);width:min(370px,100vw - var(--rail) - var(--side) - 30px - env(safe-area-inset-left));max-height:calc(100dvh - var(--floor) - 10px - env(safe-area-inset-top))}
+   .wp-shell .wp-viewport .kit-sheet:after{display:none}
+   .wp-shell .wp-viewport:has(.travel-kit[data-open=true][data-page=main]) .wp-zoom-stack{bottom:34px}
+ }
+ @media (orientation:landscape) and (max-height:415px){
+   .wp-shell .wp-viewport .kit-fan:has(>:nth-child(6)){display:grid;grid-template-columns:repeat(2,var(--rail));row-gap:6px;padding-top:5px}
+   .wp-shell .wp-viewport .kit-fan[inert]:has(>:nth-child(6)){display:none}
+ }
 }
