@@ -5,8 +5,8 @@ Read wanderpop-city. Use `node tools/project-context.mjs city` or `node tools/pr
 ## Active baseline
 
 - Windows PowerShell, npm.cmd, Vite 6 + React 19 + TypeScript + Zustand. MapLibre and Three.js share WebGL. Portuguese and English. Preview port 4187.
-- Alcobaça reference, Óbidos bundled. 2,244 source buildings, 2,255 overview volumes, 43 places, 13 local stories, 48 views, 85 traffic circuits, ten city stamps and ten abbey stamps. Backpack open (bottom portrait, right landscape) → A pé, Conduzir, Voar, Vistas, Passaporte or Mais. Compass → axes and zoom.
-- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 257 tests.
+- Alcobaça reference, Óbidos bundled. 2,244 source buildings, 2,259 overview volumes, 43 places, 13 local stories, 49 views, 85 traffic circuits, ten city stamps and ten abbey stamps. Backpack open (bottom portrait, right landscape) → A pé, Conduzir, Voar, Vistas, Passaporte or Mais. Compass → axes and zoom.
+- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 258 tests.
 - Local metres east/north/up, GeoJSON longitude then latitude. Isolate city IDs and coordinates. Protect hand edits before rebuilding chunks.
 
 ## Find the relevant code
@@ -35,11 +35,11 @@ Read wanderpop-city. Use `node tools/project-context.mjs city` or `node tools/pr
 Bare names under src/world. npm.cmd test, npm.cmd run build, skill closeout.
 
 ## Latest checkpoint
-<!-- task phase95-hillside -->
-2027-01-01 · alcobaca · done · Hillside streets
+<!-- task phase97-terminal -->
+2027-01-01 · alcobaca · done · Combatentes
 
-Views 46–48. Miguel Bombarda, Cândido dos Reis and Maria e Oliveira. Fronts, walls, walks and markings.
+Added four buildings in front of the terminal and view 49. Local only.
 
-**Checks** 257 tests and build OK. Touch views checked locally.
+**Checks** 258 tests and build OK. Checked 390 and 960 px.
 
-**Next** Check against recent street photos.
+**Next** Live remains b9b0fdd.

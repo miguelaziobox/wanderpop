@@ -3,7 +3,7 @@ import type {LocalGeoProjection} from '@/geo/projections';
 import type {Frontage} from './Frontage';
 import type {Rings} from './PaperFootprint';
 import {pedroLots,westStub,eastAnchor} from './PedroQuarter';
-import {streetRows,riverHall,northRow} from './AlcobacaRows';
+import {streetRows,riverHall,northRow,terminal} from './AlcobacaRows';
 
 // Alcobaça only. Heights are interpreted eaves, not the height of the highest
 // DSM return on a parcel. Footprints use the same local metres as StreetLots.
@@ -102,6 +102,10 @@ function fitted(record:BuildingRecord,id:string,p:LocalGeoProjection):DistrictRe
   if(!outline)return result;
   result.minHeightM=base;
   if(pedroLots[id])result.sourceRefs=['DGT Orto 2018','Mapillary street interpretation'];
+  if(record.id===terminal&&id!==terminal){
+    delete result.name;
+    result.sourceRefs=['DGT LiDAR 2024','Mapillary street interpretation (Oct 2019)'];
+  }
   result.footprintSource='manual';
   delete result.osmType;
   delete result.lidarCheck;
@@ -125,7 +129,7 @@ function fitted(record:BuildingRecord,id:string,p:LocalGeoProjection):DistrictRe
 export function districtBuildings(records:BuildingRecord[],projection:LocalGeoProjection){
   const result=records.map(b=>blocks[b.id]?fitted(b,b.id,projection):b);
   const anchor=records.find(b=>b.id===market||b.id==='ovt_5505260bd91f4da685cb5443a6bbf567'
-    ||b.id===westStub||b.id===eastAnchor||b.id===northRow||b.id===riverHall);
+    ||b.id===westStub||b.id===eastAnchor||b.id===northRow||b.id===riverHall||b.id===terminal);
   if(anchor)for(const [id,b] of Object.entries(blocks)){
     if(b.slot<0&&b.chunk===anchor.chunkId)result.push(fitted(anchor,id,projection));
   }

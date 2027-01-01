@@ -3,7 +3,7 @@ import {expect,it} from 'vitest';
 import {LocalGeoProjection} from '@/geo/projections';
 import type {BuildingRecord} from '@/schemas/citySchema';
 import {blocks,districtBuildings,gafa} from '@/world/MarketDistrict';
-import {streetRows,northRow,southRow,riverHall,bombarda} from '@/world/AlcobacaRows';
+import {streetRows,northRow,southRow,riverHall,bombarda,combatentesPoint} from '@/world/AlcobacaRows';
 import {rowDetails} from '@/world/RowDetails';
 import {Cards} from '@/world/CardModel';
 import {fitOverview,fitStreetLot} from '@/world/StreetLots';
@@ -28,7 +28,18 @@ it('preserves both Vieira parcels when stepping down from the bridge to the work
     expect(Math.abs(total-area(raw[ids[0]].shapes[0][0]))).toBeLessThan(.1);
   }
   expect([northRow,southRow,'vieira_mint','vieira_bridge'].map(id=>blocks[id].plan.floors)).toEqual([1,1,3,4]);
-  expect(Object.values(overview).flat()).toHaveLength(2255);
+  expect(Object.values(overview).flat()).toHaveLength(2259);
+});
+
+it('fills the four Combatentes lots without blocking the pavement or duplicating the station name',()=>{
+  const records=districtBuildings(read('chunks/c_2_1').buildings,projection);
+  const row=records.filter(b=>b.id.startsWith('combatentes_'));
+  expect(row.map(b=>b.floors)).toEqual([5,4,4,5]);
+  expect(row.every(b=>!b.name)).toBe(true);
+  const space=new WalkSpace();
+  space.buildings(overview);
+  for(const u of [12,29,46,61])expect(space.clear(...combatentesPoint(u,13),.4)).toBe(false);
+  expect(space.freeLine(combatentesPoint(4,4.5),combatentesPoint(68,4.5),.7)).toBe(true);
 });
 
 it('fits the five Bombarda facades along their surveyed street edges on a slope',()=>{

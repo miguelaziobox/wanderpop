@@ -51,6 +51,7 @@ export const views = [
   ['Rua Miguel Bombarda','Rua Miguel Bombarda',-8.9809928,39.5497708,20.05,47,24],
   ['Rua Cândido dos Reis','Rua Cândido dos Reis',-8.9816568,39.5497259,20.05,53,24],
   ['Rua Maria e Oliveira','Rua Maria e Oliveira',-8.9831945,39.5497977,19.9,51,-19],
+  ['Avenida dos Combatentes','Avenida dos Combatentes',-8.9757157,39.5495283,19.03,49,-23],
 ] as const;
 export type View = (typeof views)[number];
 

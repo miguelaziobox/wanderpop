@@ -1350,3 +1350,25 @@ Views 46–48. Miguel Bombarda, Cândido dos Reis and Maria e Oliveira. Fronts, 
 **Next** Check against recent street photos.
 
 **Files** docs/ALCOBACA_STREETS.md, src/world/{AlcobacaRows,AlcobacaStreets,PublicRealm,RowDetails}.ts, src/components/Views.tsx, tests/unit/{marketDistrict,roads32}.test.ts
+
+<!-- task phase96-release -->
+### 2027-01-01 · alcobaca · done · Street release
+
+Published b9b0fdd to main and Vercel. Views 43–48.
+
+**Checks** 257 tests and build OK. 14 live assets matched. Checked both touch layouts.
+
+**Next** Physical device QA.
+
+**Files** Phase 94 and 95 streets, buildings, views, tests and docs
+
+<!-- task phase97-terminal -->
+### 2027-01-01 · alcobaca · done · Combatentes
+
+Added four buildings in front of the terminal and view 49. Local only.
+
+**Checks** 258 tests and build OK. Checked 390 and 960 px.
+
+**Next** Live remains b9b0fdd.
+
+**Files** AlcobacaRows, RowDetails, MarketDistrict, Views, marketDistrict and phase37 tests, ALCOBACA_STREETS, START_HERE

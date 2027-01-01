@@ -889,3 +889,23 @@ Views 46–48. Miguel Bombarda, Cândido dos Reis and Maria e Oliveira. Fronts, 
 - Commands — python output/list95.py, python output/info95.py, python output/dist95.py, node output/views95.cjs streets95, node output/preview95.cjs final95, node output/paint95.cjs paint95, npm.cmd test, npm.cmd run build, git -c core.whitespace=cr-at-eol diff --check -- src tests
 - Outcome — 257 tests and build OK. Touch views checked locally.
 - Next — Check against recent street photos.
+
+<!-- task phase96-release -->
+### 2027-01-01 · alcobaca · done · Street release
+
+Published b9b0fdd to main and Vercel. Views 43–48.
+
+- Files — Phase 94 and 95 streets, buildings, views, tests and docs
+- Commands — npm.cmd test, npm.cmd run build, git push origin main, node output/live96.mjs, node output/mobile96.cjs
+- Outcome — 257 tests and build OK. 14 live assets matched. Checked both touch layouts.
+- Next — Physical device QA.
+
+<!-- task phase97-terminal -->
+### 2027-01-01 · alcobaca · done · Combatentes
+
+Added four buildings in front of the terminal and view 49. Local only.
+
+- Files — AlcobacaRows, RowDetails, MarketDistrict, Views, marketDistrict and phase37 tests, ALCOBACA_STREETS, START_HERE
+- Commands — python output/height97.py, npm.cmd test, npm.cmd run build, node output/views97.cjs final97
+- Outcome — 258 tests and build OK. Checked 390 and 960 px.
+- Next — Live remains b9b0fdd.

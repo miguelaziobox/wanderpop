@@ -439,3 +439,9 @@ Old-dataset backup (Phase 10): `C:\Users\b550xe\AppData\Local\Temp\claude\s\3928
 
 <!-- task phase95-hillside -->
 - 2027-01-01 · alcobaca · done · Hillside streets — Views 46–48. Miguel Bombarda, Cândido dos Reis and Maria e Oliveira. Fronts, walls, walks and markings. — 257 tests and build OK. Touch views checked locally.
+
+<!-- task phase96-release -->
+- 2027-01-01 · alcobaca · done · Street release — Published b9b0fdd to main and Vercel. Views 43–48. — 257 tests and build OK. 14 live assets matched. Checked both touch layouts.
+
+<!-- task phase97-terminal -->
+- 2027-01-01 · alcobaca · done · Combatentes — Added four buildings in front of the terminal and view 49. Local only. — 258 tests and build OK. Checked 390 and 960 px.

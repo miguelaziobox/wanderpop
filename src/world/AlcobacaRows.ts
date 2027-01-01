@@ -59,6 +59,28 @@ streetRows.lid_78={chunk:'c_-3_2',slot:6,height:6.86,slope:.16,
 
 // Avenida Manuel da Silva Carolino, opposite the bus terminal.
 export const terminal='osm_way_276655841';
+// Avenida dos Combatentes. Metres along the north carriageway and towards
+// the station. Roof breaks and rear limits estimated from DGT MDS-MDT (2024).
+export function combatentesPoint(u:number,v:number):[number,number]{
+  return [221.23+.9185*u-.3957*v,83.51+.3957*u+.9185*v];
+}
+const avenueLot=(left:number,right:number,back:number)=>[
+  combatentesPoint(left,7.1),combatentesPoint(right,7.1),combatentesPoint(right,back),combatentesPoint(left,back)];
+const avenueBlock={chunk:'c_2_1',slot:-1,slope:.23};
+streetRows.combatentes_blue={...avenueBlock,height:16.4,outline:avenueLot(4,21,19.2),
+  plan:{...tiled,front:0,floors:5,bays:[3,6],balconies:[0,5],rail:'iron',paint:'#bed4df',
+    trim:'#415267',shop:true,door:1,blind:[1]}};
+streetRows.combatentes_coral={...avenueBlock,height:13.15,outline:avenueLot(21,38,20),
+  plan:{...tiled,front:0,floors:4,bays:[5,6],balconies:[2,3],rail:'gallery',paint:'#df8974',
+    trim:'#623e36',shop:false,door:2,blind:[1,3]}};
+streetRows.combatentes_cream={...avenueBlock,height:13.4,outline:avenueLot(38,54,20),
+  plan:{...tiled,front:0,floors:4,bays:[4,6],balconies:[2,3],rail:'gallery',paint:'#f6e2ba',
+    trim:'#655046',shop:true,door:0,blind:[1,3]}};
+streetRows.combatentes_corner={...avenueBlock,height:16.65,
+  outline:[combatentesPoint(54,7.1),combatentesPoint(66.9,7.1),combatentesPoint(68.3,8.5),
+    combatentesPoint(68.3,26.5),combatentesPoint(54,26.5)],
+  plan:{...tiled,roof:'hip',front:0,floors:5,bays:[4,4],balconies:[1,2],rail:'slab',band:'a04b42',
+    paint:'#f7ebd1',trim:'#695044',shop:true,door:3,blind:[1,2,4]}};
 streetRows[terminal]={chunk:'c_2_1',slot:0,height:8.1,slope:.11,
   plan:{front:2,floors:1,paint:'#e1c59c',trim:'#905844',roof:'gable',tile:'#bba28a',
     shop:false,sash:'ribbon',blind:[2,3]}};
