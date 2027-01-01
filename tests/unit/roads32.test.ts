@@ -18,6 +18,8 @@ import {it,expect} from 'vitest';
 import {writeFileSync,readFileSync} from 'node:fs';
 import {LocalGeoProjection} from '@/geo/projections';
 import {makeRoadNetwork,roadStations} from '@/world/RoadNetwork';
+import {alcobacaSidewalks,hillsideStreets} from '@/world/AlcobacaStreets';
+import {Cards} from '@/world/CardModel';
 import {roadGrade} from '@/world/RoadGrade';
 import {pavingHeight} from '@/world/PavingHeight';
 import {StreetClearance} from '@/world/StreetClearance';
@@ -87,7 +89,7 @@ it('checks the full Alcobaca driving network',()=>{
   const grade=roadGrade(grid,proj);
   const clearance=new StreetClearance();
   reserveGardenWalks(clearance);
-  const build=makeRoadNetwork(graph,proj,grade,realm.surfaces,clearance);
+  const build=makeRoadNetwork(graph,proj,grade,realm.surfaces,clearance,alcobacaSidewalks);
   terrain.loadGrid(grid,proj);
   for(const coords of [
     [[-212,-56],[-192,-82],[-165,-101],[-164,-30],[-144,22],[-130,-42]],
@@ -104,6 +106,27 @@ it('checks the full Alcobaca driving network',()=>{
   }
   const surface=pavingHeight(new Float32Array(v),vehicleEnd);
   const deck=(x:number,y:number)=>surface(x,y,true);
+  let paint=0;
+  hillsideStreets(new Cards((points,color)=>{
+    for(const [x,y,z] of points){
+      if(color==='#e7aa3c'){
+        paint++;
+        expect(z-deck(x,y)).toBeCloseTo(.024,4);
+      }else if(Number.isFinite(deck(x,y)))throw Error('Wall on driving surface at '+x+','+y);
+    }
+  }),ground,deck);
+  expect(paint).toBeGreaterThan(0);
+  // Both sidewalks remain walkable across the bridge, the workshops and
+  // the Castelo bend. A car must still see the original edge of the tar.
+  const bend=roadStations([{x:-344.16,y:265.96},{x:-330.51,y:271.21},{x:-315.42,y:273.5}])
+    .reduce((a,b)=>Math.abs(a.x+330.51)<Math.abs(b.x+330.51)?a:b);
+  for(const [x,y,angle] of [[-48.845,367.55,.204],[-104,356.16,.204],[bend.x,bend.y,.26]]){
+    for(const side of [-2.46,2.46]){
+      const u=x-side*Math.sin(angle),v=y+side*Math.cos(angle);
+      expect(deck(u,v),[x,y,side].join(',')).toBe(-Infinity);
+      expect(surface(u,v),[x,y,side].join(',')).toBeGreaterThan(ground(u,v)+.1);
+    }
+  }
   // Check the shipped ground mesh against the current driving geometry,
   // even when a city rebake was accidentally skipped.
   const bytes=readFileSync('public/city-data/alcobaca/ground34.bin');

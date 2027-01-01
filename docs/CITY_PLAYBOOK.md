@@ -859,3 +859,33 @@ Inline loader. Start map before 3D. Skip debug data.
 - Commands — npm.cmd test, npm.cmd run build, node output/boot92.cjs old and new, node output/fast92.cjs old and new, node output/bootCheck92.cjs
 - Outcome — 254 tests and build OK. Simulated slow map 5.4s to 2.4s. Retry OK.
 - Next — Local only. Device QA.
+
+<!-- task phase93-release -->
+### 2027-01-01 · all · done · Startup release
+
+Published b603cc9 to main and Vercel.
+
+- Files — Phase 92 startup code, tests and docs
+- Commands — git push origin main, node output/live93.mjs
+- Outcome — HTTP 200. Loader and 14 JS/CSS files verified.
+- Next — Physical device QA.
+
+<!-- task phase94-streets -->
+### 2027-01-01 · alcobaca · done · Street review
+
+Views 43–45. Castelo, Afonso Lopes Vieira and Carolino streets and facades from Oct 2019 panoramas.
+
+- Files — docs/ALCOBACA_STREETS.md, src/world/{AlcobacaRows,AlcobacaStreets,RowDetails,MarketDistrict,MarketDetails,ObservedFronts,PublicRealm,StreetLots,RoadNetwork,CityWorld}.ts, src/components/Views.tsx, tests/unit/{marketDistrict,roads32,phase37}.test.ts
+- Commands — python output/list94.py, python output/vol94.py, python output/dist94.py, node output/check94.cjs before94, node output/final94.cjs final94, node output/carolino94.cjs final94, npm.cmd test, npm.cmd run build, git -c core.whitespace=cr-at-eol diff --check -- src tests
+- Outcome — 256 tests and build OK. Touch layouts checked locally.
+- Next — Check on devices. Review Miguel Bombarda.
+
+<!-- task phase95-hillside -->
+### 2027-01-01 · alcobaca · done · Hillside streets
+
+Views 46–48. Miguel Bombarda, Cândido dos Reis and Maria e Oliveira. Fronts, walls, walks and markings.
+
+- Files — docs/ALCOBACA_STREETS.md, src/world/{AlcobacaRows,AlcobacaStreets,PublicRealm,RowDetails}.ts, src/components/Views.tsx, tests/unit/{marketDistrict,roads32}.test.ts
+- Commands — python output/list95.py, python output/info95.py, python output/dist95.py, node output/views95.cjs streets95, node output/preview95.cjs final95, node output/paint95.cjs paint95, npm.cmd test, npm.cmd run build, git -c core.whitespace=cr-at-eol diff --check -- src tests
+- Outcome — 257 tests and build OK. Touch views checked locally.
+- Next — Check against recent street photos.

@@ -3,14 +3,15 @@ import type {LocalGeoProjection} from '@/geo/projections';
 import type {Frontage} from './Frontage';
 import type {Rings} from './PaperFootprint';
 import {pedroLots,westStub,eastAnchor} from './PedroQuarter';
+import {streetRows,riverHall,northRow} from './AlcobacaRows';
 
 // Alcobaça only. Heights are interpreted eaves, not the height of the highest
 // DSM return on a parcel. Footprints use the same local metres as StreetLots.
-type Block = {
+export type Block = {
   chunk:string; slot:number; height:number; plan:Frontage; outline?:Rings[0];
   garden?:number; slope?:number; base?:number;
 };
-export const blocks:Record<string,Block>={...pedroLots};
+export const blocks:Record<string,Block>={...pedroLots,...streetRows};
 function villa(id:string,chunk:string,slot:number,front:number,height:number,garden:number,
   tile:string,trim:string,plan:Partial<Frontage>,outline?:Rings[0]){
   blocks[id]={chunk,slot,height,garden,outline,slope:.32,plan:{
@@ -97,6 +98,7 @@ function fitted(record:BuildingRecord,id:string,p:LocalGeoProjection):DistrictRe
   const {height,outline,plan,base=0}=blocks[id];
   const result:DistrictRecord={...record,id,[district]:blocks[id],heightM:height,heightSource:'estimated',floors:plan.floors,
     heightMethod:'Alcobaça street interpretation',roofType:plan.roof==='cross'?'complex':plan.roof??record.roofType};
+  if(streetRows[id])result.sourceRefs=[...(record.sourceRefs??[]),'Mapillary street interpretation (Oct 2019)'];
   if(!outline)return result;
   result.minHeightM=base;
   if(pedroLots[id])result.sourceRefs=['DGT Orto 2018','Mapillary street interpretation'];
@@ -123,7 +125,7 @@ function fitted(record:BuildingRecord,id:string,p:LocalGeoProjection):DistrictRe
 export function districtBuildings(records:BuildingRecord[],projection:LocalGeoProjection){
   const result=records.map(b=>blocks[b.id]?fitted(b,b.id,projection):b);
   const anchor=records.find(b=>b.id===market||b.id==='ovt_5505260bd91f4da685cb5443a6bbf567'
-    ||b.id===westStub||b.id===eastAnchor);
+    ||b.id===westStub||b.id===eastAnchor||b.id===northRow||b.id===riverHall);
   if(anchor)for(const [id,b] of Object.entries(blocks)){
     if(b.slot<0&&b.chunk===anchor.chunkId)result.push(fitted(anchor,id,projection));
   }

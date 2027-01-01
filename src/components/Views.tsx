@@ -45,6 +45,12 @@ export const views = [
   ['Praça ao nível da rua','Square at street level',-8.98039,39.54898,21.45,84,-128],
   ['Luz na praça','Light across the square',-8.98042,39.54858,21.27,85.3,-162],
   ['Praça D. Afonso Henriques','Afonso Henriques Square',-8.979362,39.549088,19.52,53,165],
+  ['Rua do Castelo','Rua do Castelo',-8.9823092,39.5510374,20,57,57],
+  ['Rua Dr. Afonso Lopes Vieira','Rua Dr. Afonso Lopes Vieira',-8.9798512,39.551792,20.45,77,79],
+  ['Av. Manuel da Silva Carolino','Av. Manuel da Silva Carolino',-8.9754594,39.5500044,19.65,60,-22],
+  ['Rua Miguel Bombarda','Rua Miguel Bombarda',-8.9809928,39.5497708,20.05,47,24],
+  ['Rua Cândido dos Reis','Rua Cândido dos Reis',-8.9816568,39.5497259,20.05,53,24],
+  ['Rua Maria e Oliveira','Rua Maria e Oliveira',-8.9831945,39.5497977,19.9,51,-19],
 ] as const;
 export type View = (typeof views)[number];
 

@@ -1317,3 +1317,36 @@ Inline loader. Start map before 3D. Skip debug data.
 **Next** Local only. Device QA.
 
 **Files** index.html, main, mount, startup, App, Flight, BalloonFlight, Campuses, campusKeys, cityZoom, ChunkManager, CityWorld, Places, startup tests and START_HERE
+
+<!-- task phase93-release -->
+### 2027-01-01 · all · done · Startup release
+
+Published b603cc9 to main and Vercel.
+
+**Checks** HTTP 200. Loader and 14 JS/CSS files verified.
+
+**Next** Physical device QA.
+
+**Files** Phase 92 startup code, tests and docs
+
+<!-- task phase94-streets -->
+### 2027-01-01 · alcobaca · done · Street review
+
+Views 43–45. Castelo, Afonso Lopes Vieira and Carolino streets and facades from Oct 2019 panoramas.
+
+**Checks** 256 tests and build OK. Touch layouts checked locally.
+
+**Next** Check on devices. Review Miguel Bombarda.
+
+**Files** docs/ALCOBACA_STREETS.md, src/world/{AlcobacaRows,AlcobacaStreets,RowDetails,MarketDistrict,MarketDetails,ObservedFronts,PublicRealm,StreetLots,RoadNetwork,CityWorld}.ts, src/components/Views.tsx, tests/unit/{marketDistrict,roads32,phase37}.test.ts
+
+<!-- task phase95-hillside -->
+### 2027-01-01 · alcobaca · done · Hillside streets
+
+Views 46–48. Miguel Bombarda, Cândido dos Reis and Maria e Oliveira. Fronts, walls, walks and markings.
+
+**Checks** 257 tests and build OK. Touch views checked locally.
+
+**Next** Check against recent street photos.
+
+**Files** docs/ALCOBACA_STREETS.md, src/world/{AlcobacaRows,AlcobacaStreets,PublicRealm,RowDetails}.ts, src/components/Views.tsx, tests/unit/{marketDistrict,roads32}.test.ts

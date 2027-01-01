@@ -3,6 +3,9 @@ import {expect,it} from 'vitest';
 import {LocalGeoProjection} from '@/geo/projections';
 import type {BuildingRecord} from '@/schemas/citySchema';
 import {blocks,districtBuildings,gafa} from '@/world/MarketDistrict';
+import {streetRows,northRow,southRow,riverHall,bombarda} from '@/world/AlcobacaRows';
+import {rowDetails} from '@/world/RowDetails';
+import {Cards} from '@/world/CardModel';
 import {fitOverview,fitStreetLot} from '@/world/StreetLots';
 import {WalkSpace} from '@/world/WalkSpace';
 import {CameraGuard} from '@/world/CameraGuard';
@@ -13,6 +16,59 @@ const read=(key:string)=>JSON.parse(readFileSync('public/city-data/alcobaca/'+ke
 const projection=new LocalGeoProjection(read('manifest').mapOrigin);
 const overview=read('overview');
 fitOverview(overview);
+
+it('preserves both Vieira parcels when stepping down from the bridge to the workshops',()=>{
+  const raw=JSON.parse(readFileSync('src/world/alcobacaSetbacks.json','utf8'));
+  const area=(ring:number[][])=>ring.reduce((sum,[x,y],i)=>{
+    const [u,v]=ring[(i+1)%ring.length];
+    return sum+(x*v-y*u)/2;
+  },0);
+  for(const ids of [[northRow,'vieira_mint','vieira_bridge'],[riverHall,'vieira_rose']]){
+    const total=ids.reduce((sum,id)=>sum+area(streetRows[id].outline!),0);
+    expect(Math.abs(total-area(raw[ids[0]].shapes[0][0]))).toBeLessThan(.1);
+  }
+  expect([northRow,southRow,'vieira_mint','vieira_bridge'].map(id=>blocks[id].plan.floors)).toEqual([1,1,3,4]);
+  expect(Object.values(overview).flat()).toHaveLength(2255);
+});
+
+it('fits the five Bombarda facades along their surveyed street edges on a slope',()=>{
+  const {chunk,slot,plan}=streetRows[bombarda];
+  const ring:[number,number][]=overview[chunk][slot][2][0];
+  const sides:number[]=[];
+  rowDetails(bombarda,i=>{
+    sides.push(i);
+    const [x,y]=ring[i],[u,v]=ring[i+1],w=Math.hypot(u-x,v-y);
+    const m=new Cards(points=>{
+      for(const [x,y,z] of points){
+        if(!Number.isFinite(x+y+z)||Math.abs(x)>w/2+.1||y<-.46)throw Error('Panel outside Bombarda lot');
+      }
+    });
+    return {m,w,h:8,ground:x=>x*.06};
+  },'#b75436');
+  expect(sides).toEqual([2,3,4,5,6]);
+  expect(plan.blind).toEqual(sides);
+});
+
+it('keeps the raised workshop crests on the facade and uses all three Castelo wall runs',()=>{
+  for(const id of [northRow,southRow,'lid_78']){
+    const sides=new Set<number>(),height=blocks[id].height;
+    let high=0,faces=0;
+    const m=new Cards(points=>{
+      faces++;
+      for(const [x,y,z] of points){
+        if(!Number.isFinite(x+y+z)||y<-.51)throw Error('Invalid street detail '+id);
+        high=Math.max(high,z);
+      }
+    });
+    rowDetails(id,side=>{
+      sides.add(side);
+      return {m,w:id==='lid_78'?25:55,h:height,ground:x=>x*.013};
+    },'#b75436');
+    expect(faces).toBeGreaterThan(100);
+    expect([...sides]).toEqual(id==='lid_78'?[3,4,6]:[blocks[id].plan.front]);
+    if(id!=='lid_78')expect(high-height).toBeCloseTo(.92);
+  }
+});
 
 it('matches street and overview shapes and heights, including the split market parcel',()=>{
   const found=new Set<string>();

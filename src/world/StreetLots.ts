@@ -1,5 +1,6 @@
 import raw from './alcobacaSetbacks.json';
 import {districtOverview} from './MarketDistrict';
+import {streetRows} from './AlcobacaRows';
 import type {BuildingRecord} from '@/schemas/citySchema';
 import type {LocalGeoProjection} from '@/geo/projections';
 import type {Rings} from './PaperFootprint';
@@ -19,9 +20,13 @@ const refits:Record<string,[number,number][]>={
   osm_way_1120555582:[[804.35,542.55],[803.06,536.32],[809.44,535.26],[810.57,541.48]],
   ovt_4e1d95e722e1490db8c474131cf7ee4e:[[-194.03,1115.91],[-194.88,1119.03],[-201.53,1117.22],[-200.69,1114.11]]
 };
+// Keep the setback and overview in sync when a street survey splits a lot.
+for(const [id,{outline,slot}] of Object.entries(streetRows)){
+  if(slot>=0&&outline)refits[id]=outline;
+}
 for(const [id,ring] of Object.entries(refits)){
   const lot=lots[id];
-  if(lot&&lot!==true)lots[id]={...lot,shapes:[[ring]],edges:[0,1,2,3]};
+  if(lot&&lot!==true)lots[id]={...lot,shapes:[[ring]],edges:ring.map((_,i)=>i)};
 }
 const key=Symbol('street lot');
 type LotRecord=BuildingRecord & {[key]?:true|Cut};
@@ -37,7 +42,7 @@ export function fitStreetLot(b:BuildingRecord,projection:LocalGeoProjection):Lot
   }));
   const ring=refits[b.id];
   if(!ring)return {...b,footprint,[key]:lot};
-  const {lon,lat}=projection.localToLonLat(ring.reduce((s,p)=>s+p[0],0)/4,ring.reduce((s,p)=>s+p[1],0)/4);
+  const {lon,lat}=projection.localToLonLat(ring.reduce((s,p)=>s+p[0],0)/ring.length,ring.reduce((s,p)=>s+p[1],0)/ring.length);
   return {...b,footprint,centroid:[lon,lat],[key]:lot};
 }
 

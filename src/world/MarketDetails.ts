@@ -3,6 +3,7 @@ import {blocks,gafa} from './MarketDistrict';
 import {pedroLots,pedroDetails} from './PedroQuarter';
 import type {Face,Rings} from './PaperFootprint';
 import {capTravel} from './Plywood';
+import {rowDetails} from './RowDetails';
 
 type Ground=(x:number,y:number)=>number;
 const charcoal='#343d3a',ivory='#fff6df',glass='#496271';
@@ -106,6 +107,7 @@ export function districtDetails(id:string,ring:Rings[0],top:number,roof:string,s
       ground:(t:number,d:number)=>sample(a+c*t-s*d,b+s*t+c*d)-floor};
   };
   if(pedroLots[id])return pedroDetails(pedroLots[id].wing,edge);
+  rowDetails(id,edge,roof);
   const {m,w,h,ground}=edge(plan.front);
   if(id===gafa){
     gallery(m,w,h,false);

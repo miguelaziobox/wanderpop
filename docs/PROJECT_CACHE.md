@@ -430,3 +430,12 @@ Old-dataset backup (Phase 10): `C:\Users\b550xe\AppData\Local\Temp\claude\s\3928
 
 <!-- task phase92-startup -->
 - 2027-01-01 · all · done · Faster startup — Inline loader. Start map before 3D. Skip debug data. — 254 tests and build OK. Simulated slow map 5.4s to 2.4s. Retry OK.
+
+<!-- task phase93-release -->
+- 2027-01-01 · all · done · Startup release — Published b603cc9 to main and Vercel. — HTTP 200. Loader and 14 JS/CSS files verified.
+
+<!-- task phase94-streets -->
+- 2027-01-01 · alcobaca · done · Street review — Views 43–45. Castelo, Afonso Lopes Vieira and Carolino streets and facades from Oct 2019 panoramas. — 256 tests and build OK. Touch layouts checked locally.
+
+<!-- task phase95-hillside -->
+- 2027-01-01 · alcobaca · done · Hillside streets — Views 46–48. Miguel Bombarda, Cândido dos Reis and Maria e Oliveira. Fronts, walls, walks and markings. — 257 tests and build OK. Touch views checked locally.

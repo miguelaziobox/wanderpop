@@ -7,7 +7,8 @@ import {buildDrapedRoadVertices,roadHalfWidth} from './RoadDraper';
 
 type Point={x:number;y:number};
 type Node=Point & {links:Link[];width:number;kind:number};
-type Link={a:Node;b:Node;width:number;kind:number;used:boolean;service:boolean};
+type Sidewalk=(x:number,north:boolean)=>number;
+type Link={a:Node;b:Node;width:number;kind:number;used:boolean;service:boolean;walk?:Sidewalk};
 type XYZ=[number,number,number];
 const distance=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.y-b.y);
 const mix=(a:Point,b:Point,t:number)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
@@ -69,7 +70,8 @@ function layer(){
 // Construct the drivable mesh first. The caller then mounts the graded grid
 // and adds the lower-priority pedestrian ribbons against its new elevation.
 export function makeRoadNetwork(graph:Pick<WalkGraph,'nodes'|'edges'>,proj:LocalGeoProjection,
-  grade:RoadGrade,surfaces:Record<string,string>,clearance:StreetClearance){
+  grade:RoadGrade,surfaces:Record<string,string>,clearance:StreetClearance,
+  sidewalks:Readonly<Record<string,Sidewalk>>={}){
   const nodes=new Map<string,Node>(),links:Link[]=[],walks:WalkGraph['edges']=[];
   const {minX,maxX,minY,maxY}=grade.bounds;
   for(const n of graph.nodes){
@@ -89,7 +91,7 @@ export function makeRoadNetwork(graph:Pick<WalkGraph,'nodes'|'edges'>,proj:Local
     const type=surfaces[e.osmId??''];
     const kind=type==='asphalt'||(!type&&width>=2.1)?1:type==='wood'?2:
       ['ground','unpaved','compacted','gravel'].includes(type)?3:0;
-    const link={a,b,width,kind,used:false,service:h==='service'};
+    const link={a,b,width,kind,used:false,service:h==='service',walk:sidewalks[e.osmId??'']};
     links.push(link);
     for(const n of [a,b]){
       n.links.push(link);
@@ -99,6 +101,7 @@ export function makeRoadNetwork(graph:Pick<WalkGraph,'nodes'|'edges'>,proj:Local
   grade.constrain(links);
   const roads=layer(),drives=layer(),main=new RoadClip(),all=new RoadClip();
   const lanes:number[]=[];
+  const kerbs:[XYZ,XYZ,XYZ,XYZ][]=[];
   const sides:XYZ[]=[];
   function support(a:XYZ,b:XYZ){
     sides.push(a,b);
@@ -117,6 +120,9 @@ export function makeRoadNetwork(graph:Pick<WalkGraph,'nodes'|'edges'>,proj:Local
     const points=roadStations(run,loop);
     if(points.length<2)return;
     const {kind,width:r,service}=edge,target=service?drives:roads;
+    // Widths describe complete junction-to-junction runs. Never split the
+    // smoothed driving surface to insert a change of pedestrian finish.
+    const walk=edge.walk;
     const lengths=[0];
     for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]+distance(points[i-1],points[i]));
     const total=lengths[lengths.length-1],stripe=kind===1&&r>=2.7&&total>15;
@@ -159,6 +165,13 @@ export function makeRoadNetwork(graph:Pick<WalkGraph,'nodes'|'edges'>,proj:Local
       clearance.add(a.p.x,a.p.y,b.p.x,b.p.y,r+pad);
       support(a.cl,b.cl);support(b.cr,a.cr);
       const quad=[a.r,b.r,b.l,a.l];
+      if(walk&&a.s>=3&&total-b.s>=3){
+        const outer=(t:typeof a,side:number):XYZ=>{
+          const d=side*(r+walk(t.p.x,side*t.dx>0));
+          return [t.p.x-t.dy*d,t.p.y+t.dx*d,t.center];
+        };
+        kerbs.push([a.l,b.l,outer(a,1),outer(b,1)],[b.r,a.r,outer(b,-1),outer(a,-1)]);
+      }
       if(walks.length)all.add(quad);
       if(!service)main.add(quad);
       target.surfaceVerts.push(...a.r,...b.r,...b.l,...a.r,...b.l,...a.l);
@@ -207,6 +220,24 @@ export function makeRoadNetwork(graph:Pick<WalkGraph,'nodes'|'edges'>,proj:Local
     const foot=buildDrapedRoadVertices({nodes:graph.nodes,edges:walks},proj,ground,grade.bounds,surfaces,clearance);
     all.trim(foot.surfaceVerts,roads.surfaceVerts,foot.pavement,roads.pavement);
     all.trim(foot.casingVerts,roads.casingVerts);
+    // Add calcada after vehicleEnd so only walkers follow the raised kerb.
+    // Use the existing stone shader and casing batch for the vertical faces.
+    const rim=([x,y,z]:XYZ):XYZ=>[x,y,z+.095];
+    const across=(a:XYZ,b:XYZ,t:number):XYZ=>{
+      const x=a[0]+t*(b[0]-a[0]),y=a[1]+t*(b[1]-a[1]);
+      return [x,y,ground(x,y)+.26];
+    };
+    for(const [a,b,c,d] of kerbs){
+      let u=rim(a),v=rim(b);
+      roads.casingVerts.push(...a,...b,...v,...a,...v,...u);
+      // Sample across broad setbacks as well as along the sloping street.
+      for(const t of [.5,1]){
+        const l=across(a,c,t),r=across(b,d,t);
+        roads.surfaceVerts.push(...u,...v,...r,...u,...r,...l);
+        roads.pavement.push(0,0,0,0,0,0);
+        u=l;v=r;
+      }
+    }
     const laneCoords=new Float32Array(roads.surfaceVerts.length);
     laneCoords.set(lanes);
     return {...roads,laneCoords,vehicleEnd};

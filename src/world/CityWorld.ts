@@ -9,6 +9,7 @@ import {Balloon} from './Balloon';
 import {fitOverview} from './StreetLots';
 import {roadGrade} from './RoadGrade';
 import {makeRoadNetwork} from './RoadNetwork';
+import {alcobacaSidewalks} from './AlcobacaStreets';
 import type {TerrainGrid} from '@/schemas/citySchema';
 import {makeStoryNave} from './StoryNave';
 import {PublicRealm,reserveGardenWalks,type RealmData} from './PublicRealm';
@@ -579,7 +580,8 @@ export class CityWorldLayer implements CustomLayerInterface {
     this.streetSegments=driveSegments(graph,this.projection,true);
     this.drivingSegments=this.streetSegments.filter(segment=>!segment.pedestrian);
     this.streetTiles=[];
-    const connect=grade?makeRoadNetwork(graph,this.projection,roadGrade(grid,this.projection),this.realmData?.surfaces??{},this.clearance):null;
+    const connect=grade?makeRoadNetwork(graph,this.projection,roadGrade(grid,this.projection),
+      this.realmData?.surfaces??{},this.clearance,alcobacaSidewalks):null;
     this.terrain.loadGrid(grid,this.projection,this.surfaceTileSize);
     const ground=(x:number,y:number)=>this.terrain.sampleElevationAtLocal(x,y,true);
     const {casingVerts,surfaceVerts,pavement,laneCoords,vehicleEnd}=connect?connect(ground):buildDrapedRoadVertices(

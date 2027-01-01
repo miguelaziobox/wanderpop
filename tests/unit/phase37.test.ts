@@ -72,7 +72,8 @@ it('locates the green park, removes false bridge buildings and joins the moved h
   const before=count();fitOverview(o);
   // Two bridge decks removed, one split campus wing, one villa, four market
   // volumes and four additions beside D. Pedro I (the fifth replaces a stub).
-  expect(count()).toBe(before-2+1+1+4+4);
+  // Two Vieira parcels now have five distinct roof levels.
+  expect(count()).toBe(before-2+1+1+4+4+3);
   expect(bridgeReturn('lid_208')&&bridgeReturn('lid_112')).toBe(true);
   const rec=read('chunks/c_3_-4').buildings.find((b:{id:string})=>b.id==='lid_185');
   const lot=streetLot(fitStreetLot(rec,proj));

@@ -1,4 +1,5 @@
 import {parkDetails} from './Parks';
+import {casteloWall,hillsideStreets,vieiraParapet} from './AlcobacaStreets';
 import {rinoGate} from './Palacete';
 import {schoolGrounds} from './SchoolGrounds';
 import {pedroGround} from './PedroQuarter';
@@ -149,6 +150,10 @@ function statue(m:Cards,id:number){
 export class PublicRealm {
   root=new THREE.Group();
   private material=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.98});
+  // Match the graded road's depth bias. On the hill a flush strip of paint
+  // otherwise disappears under the asphalt at oblique camera angles.
+  private markings=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,
+    roughness:1,polygonOffset:true,polygonOffsetFactor:-5,polygonOffsetUnits:-5});
   private depth=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,side:THREE.DoubleSide});
   readonly reveal=new THREE.Vector4(10,0,0,-1);
   private readonly arcade:ReturnType<typeof arcadeProfile>;
@@ -181,10 +186,10 @@ export class PublicRealm {
     this.arcade=arcadeProfile(21.49,(u,v)=>g(-113.51-.0847*u+.9964*v,57.41-.9964*u-.0847*v));
     const buffers=new Map<string,{pos:number[];rgb:number[]}>();
     const color=new THREE.Color();
-    const m=new Cards((points,hex)=>{
-      space?.furniture(points,g);
+    const cards=(paint=false)=>new Cards((points,hex)=>{
+      if(!paint)space?.furniture(points,g);
       const [x,y]=points[0];
-      const id=Math.floor(x/320)+','+Math.floor(y/320);
+      const id=paint?'road paint':Math.floor(x/320)+','+Math.floor(y/320);
       let b=buffers.get(id);
       if(!b){b={pos:[],rgb:[]};buffers.set(id,b)}
       color.set(hex);
@@ -192,6 +197,7 @@ export class PublicRealm {
         b.pos.push(...pt);b.rgb.push(color.r,color.g,color.b);
       }
     });
+    const m=cards();
     // Wood uprights hinge out of the card base. Both passes use the building wave clock.
     const hinge=(shader:Parameters<THREE.Material['onBeforeCompile']>[0])=>{
       shader.uniforms.reveal={value:this.reveal};
@@ -238,6 +244,8 @@ export class PublicRealm {
     sports(m,g,data);
     schoolGrounds(m,g,clearance);
     if(data.groundDetails?.pedro)pedroGround(m,g);
+    casteloWall(m,g);
+    hillsideStreets(m,g,this.paving,cards(true));
     for(const [id,x,y] of data.art){
       space?.add(x,y,x,y,1.12);
       const size=id===2847122669?1.34:1;
@@ -282,6 +290,7 @@ export class PublicRealm {
       };
       const n=Math.max(2,Math.ceil(l/2)),z=deck(0);
       const local=m.at(x,y,z,Math.atan2(dy,dx));
+      const vieira=drive&&Math.abs((x+dx*.5)+48.845)<.1&&Math.abs((y+dy*.5)-367.55)<.1;
       const end=deck(1)-z;
       if(!paved)this.decks.push({x,y,dx,dy,length:l,width:w,z,end});
       const level=(t:number)=>paved?deck(t/n)-z:end*t/n+.3*Math.sin(Math.PI*t/n);
@@ -294,6 +303,10 @@ export class PublicRealm {
         if(!drive&&[a,(a+b)*.5,b].some(t=>roadAt(t,0)))continue;
         if(!paved)local.face([[a,-w,u],[b,-w,v],[b,w,v],[a,w,u]],drive?'#79756e':j%2?'#c49968':'#deb885');
         for(const s of [-1,1]){
+          if(vieira){
+            vieiraParapet(local,s*(w+1.04),a,b,u,v);
+            continue;
+          }
           const r=s*w;
           if([a,(a+b)*.5,b].some(t=>roadAt(t,s*(w+.4))))continue;
           local.face([[a,r,u-.77],[b,r,v-.77],[b,r,v],[a,r,u]],oak);
@@ -333,16 +346,18 @@ export class PublicRealm {
       }
       geo.setAttribute('reliefHeight',new THREE.BufferAttribute(heights,1));
       geo.computeVertexNormals();
-      const mesh=new THREE.Mesh(geo,this.material);
+      const mesh=new THREE.Mesh(geo,id==='road paint'?this.markings:this.material);
       mesh.customDepthMaterial=this.depth;
       mesh.name='Alcobaça '+id;
-      mesh.castShadow=mesh.receiveShadow=true;
+      mesh.castShadow=id!=='road paint';
+      mesh.receiveShadow=true;
       this.root.add(mesh);
     }
   }
   dispose(){
     this.root.children.forEach(o=>(o as THREE.Mesh).geometry.dispose());
     this.material.dispose();
+    this.markings.dispose();
     this.depth.dispose();
   }
 }
