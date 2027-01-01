@@ -16,6 +16,7 @@ export function CameraAxes({en, adjust, zoomIn,zoomOut}: {
 }) {
   const [open, setOpen] = useState(false);
   const frame = useRef(0);
+  const drag=useRef<{id:number;x:number;y:number;moved:boolean}|null>(null);
   const stop = () => {
     cancelAnimationFrame(frame.current);
     frame.current = 0;
@@ -42,11 +43,26 @@ export function CameraAxes({en, adjust, zoomIn,zoomOut}: {
       window.removeEventListener('keydown',escape,true);
     }
   },[open]);
-  const label = en ? 'Rotate and tilt camera' : 'Rodar e inclinar a vista';
+  const label = (en ? 'Rotate and tilt camera' : 'Rodar e inclinar a vista')+
+    (zoomIn?(en?' · Drag or tap':' · Arrastar ou tocar'):'');
   return <div ref={host} className="camera-axes" onContextMenu={e => e.preventDefault()}>
     <button type="button" className="wp-zoom-btn" data-testid="camera-axes"
       aria-label={label} title={label} aria-expanded={open}
-      onClick={() => {stop(); setOpen(!open)}}>
+      onPointerDown={e=>{
+        if(!zoomIn||!e.isPrimary||e.button!==0)return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        drag.current={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
+      }}
+      onPointerMove={e=>{
+        const p=drag.current;
+        if(!p||p.id!==e.pointerId||!e.currentTarget.hasPointerCapture(p.id))return;
+        const dx=e.clientX-p.x,dy=e.clientY-p.y;
+        if(!p.moved&&Math.hypot(dx,dy)<6)return;
+        p.moved=true;p.x=e.clientX;p.y=e.clientY;
+        adjust(dx*.45,-dy*.3);
+      }}
+      onPointerCancel={()=>{drag.current=null}}
+      onClick={e=>{stop();if(!e.detail||!drag.current?.moved)setOpen(!open);drag.current=null}}>
       <Token icon={zoomIn?'compass':'camera'}/>
     </button>
     {open && <div className="camera-pad" role="group" aria-label={label}>

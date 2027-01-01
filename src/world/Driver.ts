@@ -78,8 +78,20 @@ export class Driver implements Body{
   centerView(){this.orbit=0;this.rangeFactor=1}
   private speedLimit=Infinity;
   private warning='';
-  // Project footprints onto our own path. Match a leader without steering
-  // around it. Cross traffic and pedestrians are treated as stationary.
+  // When turning out of a queue, check the swept body along the same
+  // bicycle arc as step(). A clear exit permits a crawl, never a jump.
+  private clearTurn(a:Body,sign:number){
+    const slip=Math.atan(.5*Math.tan(this.steer)),ds=.16*sign,turn=ds*Math.sin(slip)/1.23;
+    const p:Body={x:this.x,y:this.y,dx:this.dx,dy:this.dy,v:this.v,id:this.id,car:true};
+    let heading=this.heading;
+    for(let i=0;i<20;i++){
+      p.x+=ds*Math.cos(heading+slip+turn/2);
+      p.y+=ds*Math.sin(heading+slip+turn/2);
+      heading+=turn;p.dx=Math.cos(heading);p.dy=Math.sin(heading);
+      if(overlap(p,a))return false;
+    }
+    return true;
+  }
   private follow(k:Controls){
     this.speedLimit=Infinity;
     const sign=this.v<0||(!this.v&&k.reverse)?-1:1;
@@ -93,7 +105,8 @@ export class Driver implements Body{
       const gap=ahead-2.31-(a.car?2.31*Math.abs(dot)+.92*cross:.54)-.85;
       const pace=a.car&&dot*sign>.8?Math.max(0,a.v*dot*sign):0;
       const room=Math.max(0,gap);
-      const limit=Math.min(Math.sqrt(pace*pace+9*room),room*1.35+pace*.4);
+      let limit=Math.min(Math.sqrt(pace*pace+9*room),room*1.35+pace*.4);
+      if(a.car&&limit<1.6&&Math.abs(this.v)<2&&Math.abs(this.steer)>.17&&this.clearTurn(a,sign))limit=1.6;
       if(limit<this.speedLimit){
         this.speedLimit=limit<.24?0:limit;
         this.warning=a.car?'traffic':'person';

@@ -155,6 +155,17 @@ export function rowDetails(id:string,edge:(i:number)=>Edge,roof:string){
     }
   }
   if(id===terminal)busStation(edge(2));
+  if(id==='osm_way_1120555576'){
+    const {m,w,h}=edge(1);
+    for(const side of [-1,1])m.box(side*(w/2-.23),-.09,-.34,.42,.25,h+.34,stone);
+    m.box(0,-.08,-.28,2.52,.23,3.8,stone);
+    m.box(0,-.21,-.18,2.01,.12,3.33,'#49362d');
+    m.box(0,-.28,.04,.06,.04,3.1,shadow);
+    m.box(0,-.19,3.46,2.89,.52,.21,ivory);
+    m.box(0,-.08,h-.23,w+.22,.39,.24,stone);
+    m.box(0,-.15,h+1.12,.16,.17,1.4,stone);
+    m.box(0,-.15,h+2.03,.96,.17,.16,stone);
+  }
   if(id==='combatentes_blue'){
     const {w,h,ground,m}=edge(0);
     for(let i=0;i<=3;i++){

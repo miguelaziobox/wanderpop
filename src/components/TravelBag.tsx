@@ -15,22 +15,23 @@ export function Choice({icon,label,test,run,hint,count}:{icon:Icon;label:string;
   </button>
 }
 
-type Page='main'|'views'|'more'|'weather'|'route';
+type Page='main'|'views'|'more'|'route';
 type Menu={page:Page;go:(page:Page)=>void;choose:(fn:()=>void)=>()=>void};
-export function TravelBag({en,children,initiallyOpen=false}:{en:boolean;children:(menu:Menu)=>ReactNode;initiallyOpen?:boolean}){
-  const [open,setOpen]=useState(initiallyOpen);
+export function TravelBag({en,children,pinned=false}:{en:boolean;children:(menu:Menu)=>ReactNode;pinned?:boolean}){
+  const [open,setOpen]=useState(pinned);
   const [page,setPage]=useState<Page>('main');
   const host=useRef<HTMLDivElement>(null),toggle=useRef<HTMLButtonElement>(null);
   const id=useId();
   const bag=en?'Traveller’s backpack':'Mochila do viajante';
   const close=()=>{setOpen(false);toggle.current?.focus({preventScroll:true})};
   const go=(next:Page)=>{setPage(next);toggle.current?.focus({preventScroll:true})};
-  const choose=(fn:()=>void)=>()=>{close();fn()};
+  const dismissPage=()=>pinned?go('main'):close();
+  const choose=(fn:()=>void)=>()=>{dismissPage();fn()};
   useEffect(()=>{
-    if(!open)return;
-    const dismiss=(e:Event)=>{if(!host.current?.contains(e.target as Node))setOpen(false)};
+    if(!open||(pinned&&page==='main'))return;
+    const dismiss=(e:Event)=>{if(!host.current?.contains(e.target as Node)){if(pinned)setPage('main');else setOpen(false)}};
     const escape=(e:KeyboardEvent)=>{
-      if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}
+      if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dismissPage()}
     };
     document.addEventListener('pointerdown',dismiss,true);
     document.addEventListener('focusin',dismiss);
@@ -40,7 +41,7 @@ export function TravelBag({en,children,initiallyOpen=false}:{en:boolean;children
       document.removeEventListener('focusin',dismiss);
       window.removeEventListener('keydown',escape,true);
     };
-  },[open]);
+  },[open,page,pinned]);
   return <div ref={host} className="travel-kit" data-open={open} data-page={page}>
     <button ref={toggle} type="button" className="kit-toggle" title={bag} aria-expanded={open} aria-controls={id}
       aria-label={bag} data-testid="backpack" onClick={()=>{if(!open)setPage('main');setOpen(!open)}}>
@@ -48,9 +49,9 @@ export function TravelBag({en,children,initiallyOpen=false}:{en:boolean;children
     </button>
     <div id={id} role="group" aria-label={bag} inert={!open} className={page==='main'?'kit-fan':'kit-sheet'}>
       {page!=='main'&&<div className="kit-heading">
-        <button type="button" onClick={()=>go(page==='weather'||page==='route'?'more':'main')} aria-label={en?'Back':'Voltar'}>←</button>
-        <strong>{({views:en?'Explore':'Explorar',more:en?'More':'Mais',weather:en?'Weather':'Tempo',route:en?'Tour':'Passeio'})[page]}</strong>
-        <button type="button" onClick={close} aria-label={en?'Close':'Fechar'}>×</button>
+        <button type="button" onClick={()=>go(page==='route'?'more':'main')} aria-label={en?'Back':'Voltar'}>←</button>
+        <strong>{({views:en?'Explore':'Explorar',more:en?'More':'Mais',route:en?'Tour':'Passeio'})[page]}</strong>
+        <button type="button" onClick={dismissPage} aria-label={en?'Close':'Fechar'}>×</button>
       </div>}
       {children({page,go,choose})}
     </div>

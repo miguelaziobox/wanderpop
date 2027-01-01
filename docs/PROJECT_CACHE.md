@@ -445,3 +445,9 @@ Old-dataset backup (Phase 10): `C:\Users\b550xe\AppData\Local\Temp\claude\s\3928
 
 <!-- task phase97-terminal -->
 - 2027-01-01 · alcobaca · done · Combatentes — Added four buildings in front of the terminal and view 49. Local only. — 258 tests and build OK. Checked 390 and 960 px.
+
+<!-- task phase98-release -->
+- 2027-01-01 · alcobaca · done · Combatentes release — Published e5090e1 to main and Vercel. View 49. — 14 live assets matched. Four buildings visible at 390 and 960 px.
+
+<!-- task phase99-cemetery -->
+- 2027-01-01 · alcobaca · done · Cemetery and controls — View 50, pinned bag, centred entry, map tools, touch compass, crossing and turning fixes. — 262 tests, build and touch emulation OK.

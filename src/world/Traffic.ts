@@ -109,6 +109,7 @@ export class Traffic {
   private path:Body[]=[];
   private nearby:{car:Agent;gap:number}[]=[];
   private giveWay=new Set<Agent>();
+  private clearing=new Set<Agent>();
   private buckets=new Map<number,Agent[]>();
   private active:Agent[][]=[];
   constructor(private routes:Route[],private fits?:(pose:Body)=>boolean){
@@ -198,6 +199,7 @@ export class Traffic {
     this.path.length=0;
     this.nearby.length=0;
     this.giveWay.clear();
+    this.clearing.clear();
     if(!player)return;
     const direction=player.reversing||player.v<0?-1:1;
     const slip=Math.atan(.5*Math.tan(player.steer??0));
@@ -223,6 +225,13 @@ export class Traffic {
     this.nearby.sort((a,b)=>a.gap-b.gap||a.car.id-b.car.id);
     for(let index=0;index<this.nearby.length;index++){
       const {car:a,gap}=this.nearby[index];
+      // Do not trap a car that already occupies the crossing between the
+      // player and its own queue. Keep the brakes for actual obstacles.
+      if(!a.turn&&!a.yieldTo&&gap<25&&this.path.some(p=>Math.abs(p.dx*a.dx+p.dy*a.dy)<.72&&overlap(p,a))&&
+        !a.future.some((p,i)=>i<=6&&overlap(p,player))){
+        this.clearing.add(a);
+        continue;
+      }
       // If the player turns into an existing queue, move excess cars back
       // along their own lane only when that increases clearance.
       if(index>=2&&gap<12**2&&!a.turn){
@@ -275,7 +284,7 @@ export class Traffic {
     }
     // A child may keep holding the accelerator. Look for an exit as we
     // retreat instead of requiring both cars to come to another stop.
-    if(a.retreated>=6){
+    if(a.retreated>=4){
       a.retreated=0;
       this.reroute(a);
       if(!a.yieldTo){a.v=0;return true}
@@ -283,7 +292,7 @@ export class Traffic {
     // Keep the nose facing forward. Negative speed moves the chassis along
     // the already travelled lane and never turns it through a building.
     const missingGap=extra?12.5-Math.sqrt(this.pathDistance(a)):(direct?10:6.5)-ahead;
-    a.v=-Math.min(2.15,Math.max(0,missingGap*1.6),Math.max(0,-a.v)+dt*3);
+    a.v=-Math.min(2.8,Math.max(0,missingGap*1.6),Math.max(0,-a.v)+dt*3.8);
     if(a.v>-.08){a.v=0;return true}
     const next={...a};
     locate(a,dt*a.v,next);
@@ -348,7 +357,7 @@ export class Traffic {
     }
     this.planApproach();
     for(const a of this.agents){
-      if(a.car&&(a.yieldTo||this.driver&&a.wait>=.35)&&this.yieldSpace(a,dt))continue;
+      if(a.car&&!this.clearing.has(a)&&(a.yieldTo||this.driver&&a.wait>=.35)&&this.yieldSpace(a,dt))continue;
       if(a.v<0)a.v=0;
       a.v=Math.min(a.v+dt*(a.car?2.15:1.52),Math.max(a.goal,a.v-dt*(a.car?8:4.7)));
       if(this.driver&&Math.abs(a.x-this.driver.x)<7&&Math.abs(a.y-this.driver.y)<7){

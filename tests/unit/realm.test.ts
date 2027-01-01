@@ -3,12 +3,30 @@ import {readFileSync} from 'node:fs';
 import type {Mesh,InstancedMesh} from 'three';
 import {PublicRealm,type RealmData} from '@/world/PublicRealm';
 import {StreetLife} from '@/world/StreetLife';
+import {cemetery,cemeteryPoint} from '@/world/Cemetery';
+import {Cards} from '@/world/CardModel';
+import {WalkSpace} from '@/world/WalkSpace';
 import {churches,church} from '@/world/CardModel';
 import {buildDrapedRoadVertices} from '@/world/RoadDraper';
 import {LocalGeoProjection} from '@/geo/projections';
 
 const data:RealmData=JSON.parse(readFileSync('public/city-data/alcobaca/realm.json','utf8'));
 describe('Alcobaça public spaces',()=>{
+  it('keeps cemetery entrances and chapel approaches open on sloped ground',()=>{
+    const space=new WalkSpace();
+    let triangles=0;
+    cemetery(new Cards(points=>{
+      triangles+=points.length-2;
+      if(points.some(p=>!p.every(Number.isFinite)))throw Error('Invalid cemetery geometry');
+    }),(x,y)=>.1*x+.06*y,space);
+    expect(triangles).toBeGreaterThan(1000);
+    expect(triangles).toBeLessThan(40000);
+    for(const [a,b] of [[[1,-2],[.4,40]],[[1,57],[.2,243]],[[-27,39.3],[22,39.6]],
+      [[-27,116],[0,116]],[[-22,136],[22,135.5]],[[-22,169],[22,168]]]){
+      expect(space.freeLine(cemeteryPoint(a[0],a[1]),cemeteryPoint(b[0],b[1]),.41)).toBe(true);
+    }
+    for(const [u,v] of [[-12,0],[12,240],[5,4],[6.25,3+22*3.26]])expect(space.clear(...cemeteryPoint(u,v),.4)).toBe(false);
+  });
   it('batches mapped sports, crossing and artwork geometry into finite cells',()=>{
     expect(data.courts).toHaveLength(4);
     expect(data.bridges).toHaveLength(21);

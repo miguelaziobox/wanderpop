@@ -1372,3 +1372,25 @@ Added four buildings in front of the terminal and view 49. Local only.
 **Next** Live remains b9b0fdd.
 
 **Files** AlcobacaRows, RowDetails, MarketDistrict, Views, marketDistrict and phase37 tests, ALCOBACA_STREETS, START_HERE
+
+<!-- task phase98-release -->
+### 2027-01-01 · alcobaca · done · Combatentes release
+
+Published e5090e1 to main and Vercel. View 49.
+
+**Checks** 14 live assets matched. Four buildings visible at 390 and 960 px.
+
+**Next** Physical device QA.
+
+**Files** Production release of phase 97
+
+<!-- task phase99-cemetery -->
+### 2027-01-01 · alcobaca · done · Cemetery and controls
+
+View 50, pinned bag, centred entry, map tools, touch compass, crossing and turning fixes.
+
+**Checks** 262 tests, build and touch emulation OK.
+
+**Next** Physical device QA. Live e5090e1.
+
+**Files** Cemetery, PublicRealm, AlcobacaRows, RowDetails, Driver, Traffic, CameraCoordinator, App, TravelBag, Views, MapControls, FullscreenButton, CameraAxes, CSS, tests, street review

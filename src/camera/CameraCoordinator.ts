@@ -27,6 +27,7 @@ export class CameraCoordinator {
       this.clearTimers();
     };
     this.map.on('dragstart', detachFollow);
+    this.map.on('zoomstart',e=>{if(e.originalEvent)detachFollow()});
     // rotate/pitch events also fire for programmatic easeTo/flyTo; only react to the user.
     this.map.on('rotatestart', (e) => {
       if (e.originalEvent) detachFollow();

@@ -20,9 +20,9 @@ it('keeps the active city accessible even when the compact book omits its ribbon
 function city(en:boolean,alcobaca=true,local=true){
   return renderToStaticMarkup(createElement(Views,{
     en,alcobaca,city:local,onPlace:noop,onDrive:noop,onFly:noop,onWalk:noop,onSound:noop,
-    onStreet:noop,onClouds:noop,onHour:noop,onAmbient:noop,onView:noop,onOrbit:noop,
-    street:false,clouds:20,hour:14,ambient:true,sound:true,count:4,
-    onPassport:alcobaca?noop:undefined,onAbout:noop,onLanguage:noop,journey:()=>null
+    onStreet:noop,onAmbient:noop,onView:noop,onOrbit:noop,
+    street:false,ambient:true,sound:true,count:4,
+    onPassport:alcobaca?noop:undefined,onAbout:noop,journey:()=>null
   }));
 }
 function shortcuts(html:string,open=true){
@@ -39,6 +39,15 @@ it('keeps full screen outside the backpack and labels both hint states',()=>{
     expect(render(false,noop)).toContain(en?'Show hints':'Mostrar pistas');
     expect(render(true,noop)).toContain(en?'Hide hints':'Ocultar pistas');
     expect(render(true,noop)).toContain('aria-pressed="true"');
+  }
+});
+it('keeps language and weather beside hints in both languages',()=>{
+  for(const en of [true,false]){
+    const toolbar=renderToStaticMarkup(createElement(MapTools,{en,toggle:noop,onLanguage:noop,
+      conditions:{clouds:21,hour:15,onHour:noop,onClouds:noop}}));
+    for(const id of ['language','weather','hints'])expect(toolbar).toContain('data-testid="'+id+'"');
+    expect(toolbar).toContain(en?'Português':'English');
+    expect(toolbar).toContain(en?'Weather':'Tempo');
   }
 });
 it('opens the city with all six shortcuts available in both languages',()=>{

@@ -170,3 +170,32 @@ it('releases a queue behind a parked player without cutting across another car',
  }
  expect(t.agents.every(a=>a.dx<0&&a.v>0)).toBe(true);
 });
+it('clears a junction already occupied by a crossing queue while gas stays down',()=>{
+ const routes=[-1.6,-7.2,-12.8].map(y=>({...lane,seed:(20+y)/lane.length,
+   pts:lane.pts.map(([u,v]):[number,number]=>[5-v,u])}));
+ const t=new Traffic(routes);
+ const d=new Driver(()=>0,new WalkSpace(),t,[]);
+ t.driver=d;
+ for(const a of t.agents)a.v=0;
+ for(let i=0;i<120;i++){
+   d.advance(.05,gas);t.advance(.05);
+   for(const a of t.agents){
+     expect(overlap(a,d)).toBe(false);
+     expect(t.agents.some(b=>a!==b&&overlap(a,b))).toBe(false);
+   }
+ }
+ expect(t.agents[0].y).toBeGreaterThan(4);
+ expect(d.x).toBeGreaterThan(12);
+});
+
+it('can steer away from the back corner of a stopped car without reversing first',()=>{
+ const t=new Traffic([{...lane,seed:25.2/lane.length}]);
+ const d=new Driver(()=>0,new WalkSpace(),t,[]);
+ const car=t.agents[0];
+ car.v=0;car.y=-1.52;
+ for(let i=0;i<42;i++){
+   d.advance(.05,{...gas,left:true});
+   expect(overlap(car,d)).toBe(false);
+ }
+ expect(d.y).toBeGreaterThan(2);
+});

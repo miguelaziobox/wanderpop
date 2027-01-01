@@ -1,4 +1,5 @@
-import {useEffect,useState} from 'react';
+import {Token} from './TravelBag';
+import {useEffect,useState,useRef} from 'react';
 import './mapTools.css';
 
 type WebkitDocument = Document & {
@@ -52,9 +53,57 @@ export function FullscreenButton({en}:{en:boolean}){
   </>;
 }
 
-export function MapTools({en,hints=false,toggle}:{en:boolean;hints?:boolean;toggle?:()=>void}){
+type Conditions={clouds:number;onClouds:(n:number)=>void;hour:number;onHour:(n:number)=>void};
+function Weather({en,conditions:{clouds,onClouds,hour,onHour}}:{en:boolean;conditions:Conditions}){
+  const [open,setOpen]=useState(false);
+  const host=useRef<HTMLDivElement>(null);
+  const label=en?'Weather':'Tempo';
+  useEffect(()=>{
+    if(!open)return;
+    const dismiss=(e:Event)=>{if(!host.current?.contains(e.target as Node))setOpen(false)};
+    const escape=(e:KeyboardEvent)=>{if(e.key==='Escape'){setOpen(false);host.current?.querySelector('button')?.focus()}};
+    document.addEventListener('pointerdown',dismiss,true);
+    document.addEventListener('focusin',dismiss);
+    window.addEventListener('keydown',escape);
+    return ()=>{
+      document.removeEventListener('pointerdown',dismiss,true);
+      document.removeEventListener('focusin',dismiss);
+      window.removeEventListener('keydown',escape);
+    };
+  },[open]);
+  const evening=hour>=19.75;
+  const cover=en?'Cloud cover':'Nebulosidade';
+  const time=en?'Time of day':'Hora do dia';
+  const display=String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.round(hour%1*60)).padStart(2,'0');
+  const light=evening?(en?'Daylight':'Dia'):(en?'Dusk':'Anoitecer');
+  return <div ref={host}>
+    <button className="wp-weather" type="button" aria-expanded={open} aria-label={label} title={label}
+      data-testid="weather" onClick={()=>setOpen(!open)}><Token icon="weather"/></button>
+    {open&&<div className="kit-sheet weather-sheet" role="group" aria-label={label}>
+      <div className="kit-weather">
+        <label title={cover} className="wp-sun wp-clouds">
+          <strong>{cover}</strong>
+          <input type="range" min="0" max="100" aria-label={cover} aria-valuetext={clouds+'%'} value={clouds}
+            data-testid="clouds" onChange={e=>onClouds(Number(e.target.value))}/>
+          <output>{clouds}%</output>
+        </label>
+        <label className="wp-sun" title={time}><strong>{time}</strong>
+          <input type="range" min="6" max="22" step=".25" aria-label={time} aria-valuetext={display} value={hour}
+            data-testid="hour" onChange={e=>onHour(Number(e.target.value))}/>
+          <output>{display}</output>
+        </label>
+        <button onClick={()=>onHour(evening?14:21)} data-testid="light"><Token icon="weather"/>{light}</button>
+      </div>
+    </div>}
+  </div>;
+}
+
+export function MapTools({en,hints=false,toggle,conditions,onLanguage}:{en:boolean;conditions?:Conditions;onLanguage?:()=>void;hints?:boolean;toggle?:()=>void}){
   const label=hints?(en?'Hide hints':'Ocultar pistas'):(en?'Show hints':'Mostrar pistas');
   return <div className="wp-map-tools" role="group" aria-label={en?'Display':'Visualização'}>
+    {onLanguage&&<button className="wp-lang" type="button" onClick={onLanguage} data-testid="language"
+      aria-label={en?'Português':'English'} title={en?'Português':'English'}>{en?'PT':'EN'}</button>}
+    {conditions&&<Weather en={en} conditions={conditions}/>}
     {toggle&&<button className="wp-show-hints" type="button" aria-pressed={hints} onClick={toggle}
       data-testid="hints" aria-label={label} title={label}>
       <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">

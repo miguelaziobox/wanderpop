@@ -909,3 +909,23 @@ Added four buildings in front of the terminal and view 49. Local only.
 - Commands — python output/height97.py, npm.cmd test, npm.cmd run build, node output/views97.cjs final97
 - Outcome — 258 tests and build OK. Checked 390 and 960 px.
 - Next — Live remains b9b0fdd.
+
+<!-- task phase98-release -->
+### 2027-01-01 · alcobaca · done · Combatentes release
+
+Published e5090e1 to main and Vercel. View 49.
+
+- Files — Production release of phase 97
+- Commands — git push origin main, node output/live98.mjs, node output/mobile98.cjs
+- Outcome — 14 live assets matched. Four buildings visible at 390 and 960 px.
+- Next — Physical device QA.
+
+<!-- task phase99-cemetery -->
+### 2027-01-01 · alcobaca · done · Cemetery and controls
+
+View 50, pinned bag, centred entry, map tools, touch compass, crossing and turning fixes.
+
+- Files — Cemetery, PublicRealm, AlcobacaRows, RowDetails, Driver, Traffic, CameraCoordinator, App, TravelBag, Views, MapControls, FullscreenButton, CameraAxes, CSS, tests, street review
+- Commands — npm.cmd test, npm.cmd run build, node output/touch99.cjs, git diff --check
+- Outcome — 262 tests, build and touch emulation OK.
+- Next — Physical device QA. Live e5090e1.

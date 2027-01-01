@@ -52,6 +52,7 @@ export const views = [
   ['Rua Cândido dos Reis','Rua Cândido dos Reis',-8.9816568,39.5497259,20.05,53,24],
   ['Rua Maria e Oliveira','Rua Maria e Oliveira',-8.9831945,39.5497977,19.9,51,-19],
   ['Avenida dos Combatentes','Avenida dos Combatentes',-8.9757157,39.5495283,19.03,49,-23],
+  ['Cemitério de Alcobaça','Alcobaça Cemetery',-8.96974,39.55322,18.58,54,23],
 ] as const;
 export type View = (typeof views)[number];
 
@@ -67,24 +68,19 @@ export function Village(){
   </svg>
 }
 
-type Props={onPlace:(p:Place)=>void;onDrive:()=>void;onFly:()=>void;onWalk:()=>void;clouds:number;onClouds:(n:number)=>void;street:boolean;onStreet:()=>void;en:boolean; city:boolean; hour:number; onHour:(n:number)=>void; ambient:boolean; onAmbient:()=>void; onView:(v:View)=>void; onOrbit:()=>void};
+type Props={onPlace:(p:Place)=>void;onDrive:()=>void;onFly:()=>void;onWalk:()=>void;street:boolean;onStreet:()=>void;en:boolean; city:boolean; ambient:boolean; onAmbient:()=>void; onView:(v:View)=>void; onOrbit:()=>void};
 type Extras={
   sound:boolean;onSound:(on:boolean)=>void;onPassport?:()=>void;count:number;onAbout:()=>void;
-  onLanguage:()=>void;alcobaca:boolean;journey:(close:(fn:()=>void)=>()=>void)=>ReactNode;
+  alcobaca:boolean;journey:(close:(fn:()=>void)=>()=>void)=>ReactNode;
 };
 export function Views(props:Props&Extras){
-  const {onPlace,onDrive,onFly,onWalk,onSound,sound,street,onStreet,clouds,onClouds,en,city,hour,onHour,ambient,onAmbient,onView,onOrbit}=props;
+  const {onPlace,onDrive,onFly,onWalk,onSound,sound,street,onStreet,en,city,ambient,onAmbient,onView,onOrbit}=props;
   const [directory,browse]=useState(false);
   const t=(pt:string,english:string)=>en?english:pt;
-  const evening=hour>=19.75;
   const motion=ambient?(en?'Freeze street life':'Parar movimento nas ruas'):(en?'Animate street life':'Animar as ruas');
   const level=street?(en?'Return overhead':'Vista aérea'):(en?'Street level':'Ao nível da rua');
-  const cover=en?'Cloud cover':'Nebulosidade';
-  const time=en?'Time of day':'Hora do dia';
-  const display=String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.round(hour%1*60)).padStart(2,'0');
-  const light=evening?(en?'Daylight':'Dia'):(en?'Dusk':'Anoitecer');
   const orbit=en?'Orbit camera':'Rodar câmara';
-  return <TravelBag en={en} initiallyOpen>{({page,go,choose})=>{
+  return <TravelBag en={en} pinned>{({page,go,choose})=>{
     if(page==='main')return <>
       {props.alcobaca&&city&&<>
         <Choice test="walk" icon="walk" label={t('A pé','Walk')} hint={t('Passeio a pé','Free walk')} run={choose(onWalk)}/>
@@ -115,31 +111,14 @@ export function Views(props:Props&Extras){
       </button>)}
     </div>;
     if(page==='route')return props.journey(choose);
-    if(page==='weather')return <div className="kit-weather">
-      <label title={cover} className="wp-sun wp-clouds">
-        <strong>{cover}</strong>
-        <input type="range" min="0" max="100" aria-label={cover} aria-valuetext={clouds+'%'} value={clouds}
-          data-testid="clouds" onChange={e=>onClouds(Number(e.target.value))}/>
-        <output>{clouds}%</output>
-      </label>
-      <label className="wp-sun" title={time}><strong>{time}</strong>
-        <input type="range" min="6" max="22" step=".25" aria-label={time} aria-valuetext={display} value={hour}
-          data-testid="hour" onChange={e=>onHour(Number(e.target.value))}/>
-        <output>{display}</output>
-      </label>
-
-      <button onClick={()=>onHour(evening?14:21)} data-testid="light"><Token icon="weather"/>{light}</button>
-    </div>;
     return <div className="kit-options">
       {city&&<button data-testid="route" onClick={()=>go('route')}><Token icon="route"/>{t('Passeio','Tour')}</button>}
       {city&&props.alcobaca&&<>
-        <button data-testid="weather" onClick={()=>go('weather')}><Token icon="weather"/>{t('Tempo','Weather')}</button>
         <button data-testid="sound" aria-pressed={sound} onClick={()=>onSound(!sound)}><Token icon="sound"/>{sound?t('Silenciar','Mute'):t('Ativar som','Sound on')}</button>
         <button data-testid="ambient" aria-pressed={ambient} onClick={onAmbient}><Token icon="walk"/>{motion}</button>
         <button data-testid="orbit" onClick={choose(onOrbit)}><Token icon="camera"/>{orbit}</button>
         <button data-testid="street" onClick={choose(onStreet)}><Village/>{level}</button>
       </>}
-      <button onClick={props.onLanguage} data-testid="language"><b>{t('EN','PT')}</b>{t('English','Português')}</button>
       <button onClick={choose(props.onAbout)} data-testid="about"><span className="wp-info">i</span>{t('Sobre e cidades','About & cities')}</button>
     </div>
   }}</TravelBag>

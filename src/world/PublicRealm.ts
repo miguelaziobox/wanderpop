@@ -1,4 +1,5 @@
 import {parkDetails} from './Parks';
+import {cemetery} from './Cemetery';
 import {casteloWall,hillsideStreets,vieiraParapet} from './AlcobacaStreets';
 import {rinoGate} from './Palacete';
 import {schoolGrounds} from './SchoolGrounds';
@@ -186,8 +187,8 @@ export class PublicRealm {
     this.arcade=arcadeProfile(21.49,(u,v)=>g(-113.51-.0847*u+.9964*v,57.41-.9964*u-.0847*v));
     const buffers=new Map<string,{pos:number[];rgb:number[]}>();
     const color=new THREE.Color();
-    const cards=(paint=false)=>new Cards((points,hex)=>{
-      if(!paint)space?.furniture(points,g);
+    const cards=(paint=false,obstacles=true)=>new Cards((points,hex)=>{
+      if(!paint&&obstacles)space?.furniture(points,g);
       const [x,y]=points[0];
       const id=paint?'road paint':Math.floor(x/320)+','+Math.floor(y/320);
       let b=buffers.get(id);
@@ -244,6 +245,8 @@ export class PublicRealm {
     sports(m,g,data);
     schoolGrounds(m,g,clearance);
     if(data.groundDetails?.pedro)pedroGround(m,g);
+    // The cemetery registers whole rows and walls, avoiding per-face colliders.
+    if(data.groundDetails)cemetery(cards(false,false),g,space);
     casteloWall(m,g);
     hillsideStreets(m,g,this.paving,cards(true));
     for(const [id,x,y] of data.art){

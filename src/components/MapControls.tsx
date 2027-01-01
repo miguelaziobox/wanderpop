@@ -34,12 +34,12 @@ export const MapControls: React.FC<MapControlsProps> = ({
   const isRegional = journeyState === 'REGIONAL_EXPLORE';
   return (
     <>
-      {/* Subtle bottom-center primary journey pill */}
+      {/* Regional entry and walking status */}
       <div className="wp-journey-dock" role="region" aria-label={t.navigationRegion}>
         {isRegional && manifest && (
           <button
             type="button"
-            className="wp-btn wp-btn-primary"
+            className="wp-btn wp-btn-primary wp-explore"
             onClick={onExploreCity}
             data-testid="explore-city-btn"
           >

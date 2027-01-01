@@ -1,14 +1,18 @@
-/* A pair of cut-paper tabs, independent of the backpack. */
+/* A set of cut-paper tabs, independent of the backpack. */
 .wp-shell .wp-map-tools{
   position:fixed;top:max(14px,env(safe-area-inset-top));right:var(--kit-side);z-index:96;
   display:flex;gap:8px;align-items:center;pointer-events:auto;
 }
-.wp-shell .wp-map-tools>button:is(.wp-fullscreen,.wp-show-hints){
+.wp-shell .wp-map-tools :is(.wp-fullscreen,.wp-show-hints,.wp-weather,.wp-lang){
   display:flex;align-items:center;justify-content:center;gap:4px;
   min-width:46px;height:46px;padding:0;border:1px solid #ac723f;border-top-color:#fff1cf;
   border-radius:15px;cursor:pointer;touch-action:manipulation;box-shadow:var(--cut);
   background:var(--card);color:var(--kit-ink);font:800 15px var(--wp-font-sans);
 }
+.wp-shell .wp-map-tools .weather-sheet{top:calc(100% + 10px);bottom:auto;max-height:calc(100dvh - 84px - env(safe-area-inset-top));color:var(--kit-ink);font:700 14px var(--wp-font-sans)}
+.weather-sheet:after{display:none}
+.wp-shell .weather-sheet .kit-weather .wp-sun{width:auto}
+@media(max-width:390px){.wp-shell:has(.wp-lang) .wp-topbar{width:min(39vw,100vw - 219px);left:6px}}
 .wp-shell .wp-map-tools>button.wp-show-hints{padding:0 12px 0 7px}
 .wp-shell .wp-map-tools>button[aria-pressed=true]{
   background:var(--fibres),linear-gradient(#287766,#10483f);color:#fff3d4;border-color:#0f443c;
@@ -29,7 +33,7 @@
 }
 @media(max-width:600px),(max-height:520px){
   .wp-shell .wp-map-tools{top:max(10px,env(safe-area-inset-top));gap:6px}
-  .wp-shell .wp-map-tools>button:is(.wp-fullscreen,.wp-show-hints){min-width:44px;height:44px;padding:0;border-radius:14px}
+  .wp-shell .wp-map-tools :is(.wp-fullscreen,.wp-show-hints,.wp-weather,.wp-lang){min-width:44px;height:44px;padding:0;border-radius:14px}
   .wp-show-hints span{display:none}
 }
 @media(max-width:355px){

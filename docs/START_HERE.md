@@ -5,8 +5,8 @@ Read wanderpop-city. Use `node tools/project-context.mjs city` or `node tools/pr
 ## Active baseline
 
 - Windows PowerShell, npm.cmd, Vite 6 + React 19 + TypeScript + Zustand. MapLibre and Three.js share WebGL. Portuguese and English. Preview port 4187.
-- Alcobaça reference, Óbidos bundled. 2,244 source buildings, 2,259 overview volumes, 43 places, 13 local stories, 49 views, 85 traffic circuits, ten city stamps and ten abbey stamps. Backpack open (bottom portrait, right landscape) → A pé, Conduzir, Voar, Vistas, Passaporte or Mais. Compass → axes and zoom.
-- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 258 tests.
+- Alcobaça reference, Óbidos bundled. 2,244 source buildings, 2,259 overview volumes, 43 places, 13 local stories, 50 views, 85 traffic circuits, ten city stamps and ten abbey stamps. Backpack pinned until toggled. Drag compass or tap for axes and zoom. Weather and language by hints.
+- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 262 tests.
 - Local metres east/north/up, GeoJSON longitude then latitude. Isolate city IDs and coordinates. Protect hand edits before rebuilding chunks.
 
 ## Find the relevant code
@@ -19,7 +19,7 @@ Read wanderpop-city. Use `node tools/project-context.mjs city` or `node tools/pr
 | Interior | src/abbey/{Visit.tsx,interior,layout,church,cardStock,mouldings,furnishings,reveal}, docs/ABBEY_VISIT.md, docs/ABBEY_PLAN.svg, tests/unit/abbey.test.ts. |
 | Passport | src/components/Passport.tsx, passportData.ts, Keepsake.tsx, passport.css, App.tsx, tests/unit/passport.test.ts. Local v2. Visits, apple, story, night, bells, PNG postcard and ten named streets. |
 | Places | Places.ts, Venues.ts, Culture.ts, Retail.ts, src/components/PlaceCard.tsx, Views.tsx, LocalScene.tsx, StoryDetails.tsx, CultureScene.tsx, localStories.json, tests/unit/places.test.ts. Vistas → Locais. |
-| Map hints | ObjectHints.ts, Surprises.ts, CityWorld.ts, mapTools.css. Top right hints and full screen. Cars, trees and folding houses respond without arrows. |
+| Map tools | FullscreenButton.tsx, ObjectHints.ts, Surprises.ts, CityWorld.ts, mapTools.css. Cars, trees and folding houses respond without arrows. |
 | Streaming and lighting | src/world/CityWorld.ts, ChunkManager.ts, PaperSky.ts |
 | Buildings and folding | HouseChunkBuilder.ts, MarketDistrict.ts, MarketDetails.ts, docs/ALCOBACA_STREETS.md, PedroQuarter.ts, Frontage.ts, ObservedFronts.ts, PaperFootprint.ts, houseMaterial.ts |
 | Terrain, monastery and roads | TerrainMesh.ts, LevelGround.ts, GroundInlays.ts, tools/geo/alcobaca_{ground,ic9}.py, AbbeyNorth.ts and PublicRealm.ts (north front and steps, view 42), AbbeyEntrance.ts, assets/blender/west_front.py → abbey.json (view 39), RoadNetwork.ts, RoadGrade.ts, RoadDraper.ts, PavingHeight.ts, StreetLots.ts, src/materials/MaterialPalette.ts |
@@ -28,18 +28,18 @@ Read wanderpop-city. Use `node tools/project-context.mjs city` or `node tools/pr
 | 3D balloon | BalloonFlight.ts, Balloon.ts, CityWorld.ts, src/components/{Flight.tsx,flight.css}, tests/unit/balloon.test.ts |
 | Viajante | src/character/{Explorer.ts, Traveler.ts, explorer.svg}, src/materials/MaterialPalette.ts, tests/unit/explorer.test.ts |
 | People, vehicles, routing | StreetLife.ts, WalkSpace.ts, Traffic.ts, src/character/RouteFollower.ts |
-| Parks and sports | Parks.ts, Castle.ts, tools/geo/alcobaca_parks.py, src/components/Sports.tsx, match.ts, matchArt.ts, tests/unit/phase37.test.ts |
+| Parks and sports | Cemetery.ts, Parks.ts, Castle.ts, tools/geo/alcobaca_parks.py, src/components/Sports.tsx, match.ts, matchArt.ts, tests/unit/phase37.test.ts |
 | Touch and rendering | src/app/display.ts, src/components/{FullscreenButton.tsx,padInputs.ts}, src/styles.css, CityWorld.ts, ChunkManager.ts, DrawRuns.ts. Touch loads detail at zoom 12, streams four chunks and culls static faces. Preserve fullIndices for balloon clearance. |
 | Regression | tests/unit, search feature name or phase number |
 
 Bare names under src/world. npm.cmd test, npm.cmd run build, skill closeout.
 
 ## Latest checkpoint
-<!-- task phase97-terminal -->
-2027-01-01 · alcobaca · done · Combatentes
+<!-- task phase99-cemetery -->
+2027-01-01 · alcobaca · done · Cemetery and controls
 
-Added four buildings in front of the terminal and view 49. Local only.
+View 50, pinned bag, centred entry, map tools, touch compass, crossing and turning fixes.
 
-**Checks** 258 tests and build OK. Checked 390 and 960 px.
+**Checks** 262 tests, build and touch emulation OK.
 
-**Next** Live remains b9b0fdd.
+**Next** Physical device QA. Live e5090e1.

@@ -256,6 +256,10 @@ export const App: React.FC<{initial:MapStartup}> = ({initial}) => {
           minZoom: cityId==='alcobaca'?6:8.5,
           maxZoom: 22.35,
           maxPitch: 85.5,
+          // Leave one-finger pans and two-finger gestures anchored at the
+          // fingers, with less drift after a short flick on a small screen.
+          dragPan:touchDisplay()?{maxSpeed:1150,deceleration:4200}:true,
+          clickTolerance:touchDisplay()?6:3,
           attributionControl: false,
           canvasContextAttributes: { antialias: !touchDisplay() },
         });
@@ -1014,6 +1018,7 @@ export const App: React.FC<{initial:MapStartup}> = ({initial}) => {
   },[story]);
 
   const selected=useWanderPopStore(s=>s.selectedBuilding);
+  const showTools=!insideAbbey&&!tour&&!driving&&!flight&&!choosing&&!story&&!sport;
   function toggleHints(){
     const next=!hints;
     hintsRef.current=next;
@@ -1060,8 +1065,9 @@ export const App: React.FC<{initial:MapStartup}> = ({initial}) => {
           still={useWanderPopStore.getState().prefersReducedMotion} exit={endStory}/>
       </React.Suspense>}
       <BookLogo title={t.appTitle} city={manifest?.cityName}/>
-      <MapTools en={locale==='en'} hints={hints} toggle={cityId==='alcobaca'&&manifest&&!webglFailed&&
-        !insideAbbey&&!tour&&!driving&&!flight&&!choosing&&!story&&!sport?toggleHints:undefined}/>
+      <MapTools en={locale==='en'} hints={hints} toggle={showTools&&cityId==='alcobaca'&&manifest&&!webglFailed?toggleHints:undefined}
+        conditions={showTools&&cityId==='alcobaca'&&manifest&&!webglFailed?{clouds,onClouds:setClouds,hour,onHour:setHour}:undefined}
+        onLanguage={showTools?()=>setLocale(locale==='pt-PT'?'en':'pt-PT'):undefined}/>
       {/* Keep stamp notifications independent of the backpack */}
           {manifest&&cityId==='alcobaca'&&!webglFailed&&<Passport opener={passport} book={book} en={locale==='en'} go={k=>{
             const world=worldRef.current;
@@ -1100,13 +1106,13 @@ export const App: React.FC<{initial:MapStartup}> = ({initial}) => {
         <div aria-hidden="true" className={`wp-lens ${closeUp?'wp-macro':''} ${hour>=19.75?'wp-dusk':''}`}/>
         {!insideAbbey&&<Views alcobaca={!!manifest&&cityId==='alcobaca'&&!webglFailed} sound={!muted} count={book.collected.length}
             onPassport={manifest&&cityId==='alcobaca'&&!webglFailed?()=>passport.current?.():undefined}
-            onLanguage={()=>setLocale(locale==='pt-PT'?'en':'pt-PT')} onAbout={()=>setAboutOpen(true)}
+            onAbout={()=>setAboutOpen(true)}
             journey={choose=><JourneyMenu onReturnRegional={choose(handleReturnRegional)} onToggleWalk={choose(handleToggleWalk)}
               onRecenter={choose(handleRecenter)} onReplayUnfold={choose(handleReplayUnfold)}/>}
             onPlace={focusPlace} onWalk={walkFreely} onDrive={showGarage} onFly={fly} en={locale==='en'} city={journeyState==='CITY_WALK'||journeyState==='LANDMARK_FOCUS'||journeyState==='PAUSED'}
             onSound={on=>{mute(!on);worldRef.current?.surprises.sound(on)}}
-            clouds={clouds} onClouds={setClouds} street={street} onStreet={toggleStreet}
-            hour={hour} onHour={setHour} ambient={ambient} onAmbient={()=>setAmbient(!ambient)} onView={visit} onOrbit={orbit}/>}
+            street={street} onStreet={toggleStreet}
+            ambient={ambient} onAmbient={()=>setAmbient(!ambient)} onView={visit} onOrbit={orbit}/>}
 
         {tourWait&&<aside className="wp-building" role="status">{locale==='en'?'Wait for the city to load and try again.':'Aguarde pelo carregamento da cidade e tente novamente.'}</aside>}
         {driveWait&&<aside className="wp-building" role="status">{locale==='en'?'Zoom in and wait for roads to load.':'Aproxime a vista e aguarde pelas estradas.'}</aside>}

@@ -7,6 +7,9 @@ export const northRow='ovt_370b9e3b882c4d8dbb69807aa2b11bdc';
 export const southRow='ovt_e4197104c78b4e7a873fb82f388bd083';
 export const riverHall='ovt_5b6c51422e3e4afba8794a11977d17b1';
 export const streetRows:Record<string,Block>={};
+streetRows.osm_way_1120555576={chunk:'c_7_5',slot:0,height:5.25,slope:.48,
+  plan:{front:1,floors:1,paint:'#faf0da',trim:'#81715c',roof:'gable',tile:'#ae5338',
+    shop:false,sash:'arched',blind:[1,3]}};
 
 // Rua Dr. Afonso Lopes Vieira. The tall dwellings are at the bridge end.
 // The long low fronts and the pointed entrance have their own card details.

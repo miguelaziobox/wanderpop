@@ -130,10 +130,12 @@
 .wp-shell .wp-journey-dock{width:auto;bottom:max(42px,env(safe-area-inset-bottom));max-width:calc(100vw - 198px)}
 .wp-shell .wp-journey-dock>.wp-btn-primary{font-size:clamp(12px,2.4vw,16px);min-height:44px;padding:10px 15px;white-space:normal;justify-content:center;line-height:1.2;background:var(--fibres),#175448;border:2px solid #ffe6ad;box-shadow:var(--edge)}
 .wp-shell .wp-loading-chip{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.wp-shell .wp-journey-dock:has(.wp-explore){top:50%;bottom:auto;transform:translate(-50%,-50%);max-width:90vw}
+.wp-shell .wp-journey-dock>.wp-explore{font-size:16px;padding:12px 20px}
 .wp-shell .wp-journey-dock:empty{display:none}
 .wp-shell .wp-journey-dock:has(.wp-btn){pointer-events:auto}
 .wp-shell .wp-stamped{z-index:24}
-.wp-shell:has(.drive-select) :is(.travel-kit,.wp-zoom-stack),.wp-viewport:has(.travel-kit[data-open=true]) .wp-journey-dock{display:none}
+.wp-shell:has(.drive-select) :is(.travel-kit,.wp-zoom-stack),.wp-viewport:has(.travel-kit[data-open=true]:not([data-page=main])) .wp-journey-dock{display:none}
 .wp-shell .maplibregl-ctrl-bottom-left .maplibregl-ctrl-attrib{font-size:10px;line-height:16px;margin:0 0 2px 6px}
 .wp-shell .maplibregl-ctrl-attrib.maplibregl-compact{min-height:24px}
 @media(max-width:600px),(max-height:480px){
@@ -145,7 +147,7 @@
  .wp-shell:has(.wp-viewport .travel-kit[data-open=true]:not([data-page=main])) .wp-topbar{visibility:hidden}
  .wp-shell .wp-stamped{bottom:auto;top:52px}
 }
-.wp-shell .wp-viewport:has(.travel-kit[data-open=true]) .wp-hints{pointer-events:none;visibility:hidden}
+.wp-shell .wp-viewport:has(.travel-kit[data-open=true]:not([data-page=main])) .wp-hints{pointer-events:none;visibility:hidden}
 
 /* Cut edges, timber trays and pressed paper keys. Keep the vehicle pedals, seals,
    story illustrations and floor plan as interactive shapes in their own right. */
