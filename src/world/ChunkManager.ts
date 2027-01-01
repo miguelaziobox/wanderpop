@@ -1,3 +1,4 @@
+import {HOUSE_REVEAL_ZOOM} from './cityZoom';
 import {cullDrawRuns} from './DrawRuns';
 import {bridgeReturn,fitStreetLot} from './StreetLots';
 import {districtBuildings} from './MarketDistrict';
@@ -55,7 +56,7 @@ interface LoadedChunk {
 /** Detail switch distances (hysteresis avoids rebuild flicker at the boundary). */
 const HOUSE_NEAR_M = 260;
 const HOUSE_FAR_M = 325;
-export const HOUSE_REVEAL_ZOOM = 15.85;
+export {HOUSE_REVEAL_ZOOM};
 
 /**
  * Spatial chunk streamer with:

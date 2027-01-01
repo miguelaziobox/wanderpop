@@ -839,3 +839,23 @@ Cull faces and trees. Optimize traffic.
 - Commands — npm.cmd test, npm.cmd run build, node output/compareProd90.cjs, python output/compareImages90.py, node output/motion90.cjs
 - Outcome — 251 tests and build OK. Chrome 3x CPU, phone 29 to 38 FPS, tablet 22 to 29.
 - Next — Local only. Device QA.
+
+<!-- task phase91-release -->
+### 2027-01-01 · all · done · Mobile release
+
+Published 1aace77 to main and Vercel.
+
+- Files — Phase 90 code, tests and project records
+- Commands — git push origin main, node output/live91.mjs
+- Outcome — HTTP 200. JS, CSS and both manifests match dist.
+- Next — Physical device QA.
+
+<!-- task phase92-startup -->
+### 2027-01-01 · all · done · Faster startup
+
+Inline loader. Start map before 3D. Skip debug data.
+
+- Files — index.html, main, mount, startup, App, Flight, BalloonFlight, Campuses, campusKeys, cityZoom, ChunkManager, CityWorld, Places, startup tests and START_HERE
+- Commands — npm.cmd test, npm.cmd run build, node output/boot92.cjs old and new, node output/fast92.cjs old and new, node output/bootCheck92.cjs
+- Outcome — 254 tests and build OK. Simulated slow map 5.4s to 2.4s. Retry OK.
+- Next — Local only. Device QA.

@@ -1,3 +1,4 @@
+import {campusKey} from './campusKeys';
 import * as THREE from 'three';
 import {Cards,ivory,wood,cream,dark} from './CardModel';
 import {capTravel,ply} from './Plywood';
@@ -15,25 +16,9 @@ const halls:Record<string,[number,number,number,number,number,number,number,stri
   osm_way_863806844:[621,-852,.075,47.4,28.1,7.2,2.9,ivory],
   osm_way_863806860:[497.2,-40.7,1.995,33,16.3,6.65,2.1,ivory],
 };
-type Style='frei'|'pedro'|'centro'|'ines'|'agro'|'infancia'|'special'|'wing';
-const schools:Record<string,Style>={
-  ovt_61caf5d9301f41e095d68276d9d3b11e:'centro',lid_165:'wing',
-  lid_205:'ines',ovt_7e5bce2ab0364803bf7badc6129df59c:'ines',
-  ovt_3f78bf47ec49407dafa1756bf4330224:'ines',ovt_30a14cec98dc40edb26a7d1340e87582:'ines',
-  osm_way_863806843:'ines',osm_way_863755884:'wing',osm_way_863622277:'wing',
-  ovt_1c184801fe8d4e4aa5c3c0d3fde75eb0:'special',
-  lid_27:'wing',lid_30:'wing',lid_33:'wing',ovt_e234a28484994c6c85f4dd62b4746d49:'wing',
-  lid_38:'wing',ovt_e237be0d044c45858b9e56601fe08084:'agro',
-  ovt_db8b0830f9654904b26fd4bb731acc38:'agro',ovt_3db2def2272e4857833b350c1dd37c28:'agro',
-  ovt_6f47666c2f174f9aa2367baaf4ef4fd0:'agro',ovt_d4aed8649e764b88b1aa3d4236b0d59e:'agro',
-  ovt_d5f2bfd67547470197df6c7b2b66c8cd:'agro',ovt_ae3a7a468c284c469bfbb4467599481a:'agro',
-};
-for(let i=0;i<6;i++)schools['osm_way_'+(497484181+i)]='frei';
-for(let i=0;i<5;i++)schools['osm_way_'+(495217721+i)]='pedro';
-for(const id of [1119643110,1119643111,1119643112,1120311665])schools['osm_way_'+id]='infancia';
-for(const id of [863806845,863806846,863806847,863806848])schools['osm_way_'+id]='agro';
+export {campusKey};
 const historic='osm_way_278570746';
-export const isCampus=(id:string)=>!!schools[id]||!!halls[id]||id===poolId||id===historic;
+export const isCampus=(id:string)=>!!campusKey(id)||!!halls[id]||id===poolId||id===historic;
 
 // Each sheet carries its own tangent through to the shared folding shader.
 function panel(emit:Face,x:number,y:number,z:number,a:number){
@@ -184,7 +169,7 @@ export function campusBuilding(id:string,rings:Rings,ax:number,ay:number,g:Groun
     else wing(emit,508.1-ax,-36-ay,z,a,33,8,4.6,cream);
     return;
   }
-  const school=schools[id],ring=rings[0];
+  const school=campusKey(id),ring=rings[0];
   const [x,y]=ring.reduce(([sx,sy],[u,v])=>[sx+u/ring.length,sy+v/ring.length],[0,0]);
   const z=g(x+ax,y+ay)+.24;
   const floors=school==='wing'||school==='infancia'||school==='agro'||id==='osm_way_497484183'||id==='osm_way_497484186'?1:
@@ -246,5 +231,3 @@ export function campusBuilding(id:string,rings:Rings,ax:number,ay:number,g:Groun
     for(let j=0;j<2;j++)for(let i=0;i<6;i++)cap.box(490+i*2.15-ax,32+j*3-ay,z+h+.11,2,2.72,.19,glass);
   }
 }
-
-export const campusKey=(id:string)=>schools[id];

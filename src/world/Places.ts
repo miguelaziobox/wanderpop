@@ -1,5 +1,5 @@
 import parks from './alcobacaParks.json';
-import {campusKey} from './Campuses';
+import {campusKey} from './campusKeys';
 
 export const groups=[
   ['Património','Heritage'],['Vida local','Local life'],['Escolas','Schools'],['Sabores','Food & cafés'],['Supermercados','Supermarkets']

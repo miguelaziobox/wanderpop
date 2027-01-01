@@ -37,9 +37,9 @@ import {
   type BuildingOverride,
   type LandmarkRecord,
 } from '@/schemas/citySchema';
-import { addPaperRelief, buildPaperMapStyle, regionalPaperStyle } from '@/geo/mapLayers';
-import { CityWorldLayer } from '@/world/CityWorld';
-import { HOUSE_REVEAL_ZOOM } from '@/world/ChunkManager';
+import {fetchJson,prepareMap,type MapStartup} from './startup';
+import type { CityWorldLayer } from '@/world/CityWorld';
+import { HOUSE_REVEAL_ZOOM } from '@/world/cityZoom';
 import { CameraCoordinator } from '@/camera/CameraCoordinator';
 import { useWanderPopStore } from '@/camera/JourneyStateMachine';
 import { computeTravelerVisibility } from '@/camera/travelerVisibility';
@@ -47,12 +47,6 @@ import { MapControls, JourneyMenu } from '@/components/MapControls';
 import { MonumentInfoPanel } from '@/components/MonumentInfoPanel';
 import { AboutModal } from '@/components/AboutModal';
 import { PerformanceHUD } from '@/debug/PerformanceHUD';
-
-async function fetchJson(url: string, label: string): Promise<unknown> {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${label} HTTP ${res.status} (${url})`);
-  return res.json();
-}
 
 function createRegionalTravelerSvg(ariaLabel: string): HTMLDivElement {
   const el = document.createElement('div');
@@ -98,7 +92,7 @@ function abbeyZoom(view:typeof abbeyViews[number],w:number,h:number){
   return view[4]+Math.log2(Math.max(.32,Math.min(1.25,w/1070,h/640)));
 }
 
-export const App: React.FC = () => {
+export const App: React.FC<{initial:MapStartup}> = ({initial}) => {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const worldRef = useRef<CityWorldLayer | null>(null);
@@ -240,60 +234,17 @@ export const App: React.FC = () => {
       }
     };
 
+    const panel=document.getElementById('wp-start');
     const boot = async () => {
       try {
-        const parsedManifest = CityManifestSchema.parse(
-          await fetchJson(catalogEntry.manifestUrl, 'Manifest')
-        );
-
-        const [chunkIdxJson, walkJson, lmJson] = await Promise.all([
-          fetchJson(parsedManifest.chunkIndexUrl, 'Chunk index'),
-          fetchJson(parsedManifest.walkGraphUrl, 'Walk graph'),
-          fetchJson(parsedManifest.landmarkManifestUrl, 'Landmarks'),
-        ]);
-
-        const chunkIndex = ChunkIndexSchema.parse(chunkIdxJson);
-        const walkGraph = WalkGraphSchema.parse(walkJson);
-        const landmarkManifest = LandmarkManifestSchema.parse(lmJson);
-
-        let initialOverrides: Record<string, BuildingOverride> = {};
-        if (parsedManifest.overridesUrl) {
-          try {
-            const ovRes = await fetch(parsedManifest.overridesUrl);
-            if (ovRes.ok) {
-              const parsedOv = CityOverridesFileSchema.parse(await ovRes.json());
-              initialOverrides = parsedOv.overrides;
-            }
-          } catch {
-            // Optional overrides file
-          }
-        }
-
-        if (cancelled || !mapContainerRef.current) return;
-
-        setManifest(parsedManifest);
-        setLandmarks(landmarkManifest.landmarks);
-        setOverrides(initialOverrides);
-        document.title = `WanderPop — ${parsedManifest.cityName}`;
-
-        const regCam = parsedManifest.regionalCamera;
-        let style=buildPaperMapStyle(cfg.vectorTileUrl);
-        let regionalOnly=false;
-        if(cityId==='alcobaca' && cfg.vectorTileUrl==='https://tiles.openfreemap.org/planet') {
-          try {
-            const res=await fetch(cfg.vectorTileUrl,{signal:AbortSignal.timeout(1800)});
-            if(!res.ok) throw new Error('Regional tile service unavailable');
-            const meta=await res.json();
-            if(!meta.tiles?.length) throw new Error('Missing tile URLs');
-            style.sources.openmaptiles={type:'vector',tiles:meta.tiles,minzoom:meta.minzoom??0,maxzoom:meta.maxzoom??14,
-              attribution:'© OpenStreetMap contributors · OpenFreeMap · OpenMapTiles'};
-          } catch {
-            regionalOnly=true;
-            style=regionalPaperStyle();
-          }
-        }
-        if(cancelled || !mapContainerRef.current) return;
-        if(cityId==='alcobaca')addPaperRelief(style,regionalOnly);
+        const startup=initial.cityId===cityId?initial:prepareMap({...catalogEntry,cityId,vectorTileUrl:cfg.vectorTileUrl});
+        const result=await startup.manifest;
+        if('error' in result)throw result.error;
+        const parsedManifest=CityManifestSchema.parse(result.data);
+        if(cancelled)return;
+        const regCam=parsedManifest.regionalCamera;
+        const style=await startup.style;
+        if(cancelled||!mapContainerRef.current)return;
         const map = new maplibregl.Map({
           container: mapContainerRef.current,
           pixelRatio:mapDensity(),
@@ -346,11 +297,39 @@ export const App: React.FC = () => {
         );
 
         map.on('webglcontextlost', () => {
+          panel?.remove();
           setWebglFailed(true);
         });
 
         const coordinator = new CameraCoordinator(map, parsedManifest);
         coordinatorRef.current = coordinator;
+
+        // Subscribe before any await. The regional map can paint and pan
+        // while the street graph and the 3D module are still arriving.
+        const loaded=new Promise<void>(resolve=>map.once('load',()=>{
+          resolve();
+          if(cancelled||!panel)return;
+          panel.classList.add('map-ready');
+          panel.querySelector('span')!.textContent=useWanderPopStore.getState().locale==='en'?'Preparing the city…':'A preparar a cidade…';
+        }));
+        const [{CityWorldLayer},chunkIdxJson,walkJson,lmJson,initialOverrides]=await Promise.all([
+          import('@/world/CityWorld'),
+          fetchJson(parsedManifest.chunkIndexUrl,'Chunk index'),
+          fetchJson(parsedManifest.walkGraphUrl,'Walk graph'),
+          fetchJson(parsedManifest.landmarkManifestUrl,'Landmarks'),
+          parsedManifest.overridesUrl
+            ?fetchJson(parsedManifest.overridesUrl,'Overrides').then(data=>CityOverridesFileSchema.parse(data).overrides).catch(()=>({}))
+            :{},
+          loaded,
+        ]);
+        if(cancelled)return;
+        const chunkIndex=ChunkIndexSchema.parse(chunkIdxJson);
+        const walkGraph=WalkGraphSchema.parse(walkJson);
+        const landmarkManifest=LandmarkManifestSchema.parse(lmJson);
+        setManifest(parsedManifest);
+        setLandmarks(landmarkManifest.landmarks);
+        setOverrides(initialOverrides);
+        document.title=`WanderPop — ${parsedManifest.cityName}`;
 
         const worldLayer = new CityWorldLayer(
           parsedManifest,
@@ -381,305 +360,304 @@ export const App: React.FC = () => {
         worldLayer.setAmbient(ambient);
         worldLayer.setClouds(clouds);
 
-        map.on('load', async () => {
-          if (cancelled) return;
-
-          // Optional Concelho de Alcobaça raised paper cutout overlay
-          if (parsedManifest.regionalOverlayUrl) {
-            try {
-              const ovRes = await fetch(parsedManifest.regionalOverlayUrl);
-              if (ovRes.ok) {
-                const geojson = await ovRes.json();
-                map.addSource('regional-paper-overlay', {
-                  type: 'geojson',
-                  data: geojson,
-                });
-                map.addLayer(
-                  {
-                    id: 'concelho-paper-shadow',
-                    type: 'line',
-                    source: 'regional-paper-overlay',
-                    filter: ['==', ['get', 'kind'], 'municipality'],
-                    maxzoom: 14.2,
-                    paint: {
-                      'line-color': '#9B876A',
-                      'line-width': 6,
-                      'line-blur': 4,
-                      'line-translate': [3, 4],
-                      'line-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0.45, 14.2, 0],
-                    },
-                  },
-                  'road-secondary-casing'
-                );
-                map.addLayer(
-                  {
-                    id: 'concelho-paper-cutout',
-                    type: 'fill',
-                    source: 'regional-paper-overlay',
-                    filter: ['==', ['get', 'kind'], 'municipality'],
-                    maxzoom: 14.2,
-                    paint: {
-                      'fill-color': '#F4EBD7',
-                      'fill-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0.55, 14.2, 0],
-                    },
-                  },
-                  'road-secondary-casing'
-                );
-                map.addLayer(
-                  {
-                    id: 'concelho-paper-edge',
-                    type: 'line',
-                    source: 'regional-paper-overlay',
-                    filter: ['==', ['get', 'kind'], 'municipality'],
-                    maxzoom: 14.2,
-                    paint: {
-                      'line-color': '#FAF4E6',
-                      'line-width': 2.2,
-                      'line-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0.85, 14.2, 0],
-                    },
-                  },
-                  'road-secondary-casing'
-                );
-              }
-            } catch {
-              // Non-fatal regional overlay
-            }
-          }
-
-          // Add Three.js custom layer in the same WebGL context
-          map.addLayer(worldLayer);
-
-          // Load original OSM building footprints overlay for ?debug=true spatial verification
-          if (parsedManifest.osmFootprintsUrl) {
-            try {
-              const fpRes = await fetch(parsedManifest.osmFootprintsUrl);
-              if (fpRes.ok) {
-                const fpGeo = await fpRes.json();
-                map.addSource('debug-osm-footprints', {
-                  type: 'geojson',
-                  data: fpGeo,
-                });
-                map.addLayer(
-                  {
-                    id: 'debug-osm-footprints-fill',
-                    type: 'fill',
-                    source: 'debug-osm-footprints',
-                    layout: {
-                      visibility: useWanderPopStore.getState().showOsmFootprintsDebug
-                        ? 'visible'
-                        : 'none',
-                    },
-                    paint: {
-                      // QA: blue = OSM, orange = Overture gap-fill, magenta = measured
-                      // from DGT LiDAR, grey = not rendered (no raised surface in LiDAR)
-                      'fill-color': [
-                        'case',
-                        ['==', ['get', 'rendered'], false],
-                        '#8a8a8a',
-                        ['==', ['get', 'footprintSource'], 'overture'],
-                        '#f08c00',
-                        ['==', ['get', 'footprintSource'], 'lidar'],
-                        '#e64980',
-                        '#00b4d8',
-                      ],
-                      'fill-opacity': 0.22,
-                    },
-                  },
-                  worldLayer.id
-                );
-                map.addLayer(
-                  {
-                    id: 'debug-osm-footprints-line',
-                    type: 'line',
-                    source: 'debug-osm-footprints',
-                    layout: {
-                      visibility: useWanderPopStore.getState().showOsmFootprintsDebug
-                        ? 'visible'
-                        : 'none',
-                    },
-                    paint: {
-                      'line-color': [
-                        'case',
-                        ['==', ['get', 'rendered'], false],
-                        '#6b6b6b',
-                        ['==', ['get', 'footprintSource'], 'overture'],
-                        '#c25e00',
-                        ['==', ['get', 'footprintSource'], 'lidar'],
-                        '#a61e4d',
-                        '#0077b6',
-                      ],
-                      'line-width': 2.2,
-                    },
-                  },
-                  worldLayer.id
-                );
-              }
-            } catch {
-              // Optional debug overlay
-            }
-
-            // LiDAR audit: raised planar surfaces with no footprint (possible missing buildings)
-            try {
-              const qaRes = await fetch(
-                `/city-data/${parsedManifest.cityId}/qa_uncovered_ndsm.geojson`
-              );
-              if (qaRes.ok && !cancelled) {
-                map.addSource('debug-qa-uncovered', { type: 'geojson', data: await qaRes.json() });
-                map.addLayer(
-                  {
-                    id: 'debug-qa-uncovered-fill',
-                    type: 'fill',
-                    source: 'debug-qa-uncovered',
-                    layout: {
-                      visibility: useWanderPopStore.getState().showOsmFootprintsDebug
-                        ? 'visible'
-                        : 'none',
-                    },
-                    paint: { 'fill-color': '#e03131', 'fill-opacity': 0.45 },
-                  },
-                  worldLayer.id
-                );
-              }
-            } catch {
-              // Optional QA overlay
-            }
-          }
-
-          // Add recurring traveler marker at regional scale (fades out cleanly as 3D traveler scales in)
-          const regMarkerEl = createRegionalTravelerSvg(
-            getLocaleStrings(useWanderPopStore.getState().locale).regionalTravelerAria
+        // MapLibre fetches the overlay independently of the traveler and controls.
+        if(parsedManifest.regionalOverlayUrl){
+          map.addSource('regional-paper-overlay', {
+            type: 'geojson',
+            data: parsedManifest.regionalOverlayUrl,
+          });
+          map.addLayer(
+            {
+              id: 'concelho-paper-shadow',
+              type: 'line',
+              source: 'regional-paper-overlay',
+              filter: ['==', ['get', 'kind'], 'municipality'],
+              maxzoom: 14.2,
+              paint: {
+                'line-color': '#9B876A',
+                'line-width': 6,
+                'line-blur': 4,
+                'line-translate': [3, 4],
+                'line-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0.45, 14.2, 0],
+              },
+            },
+            'road-secondary-casing'
           );
-          regMarkerEl.dataset.place=parsedManifest.cityName;
-          const enterCity = () => {
-            const startPose=worldLayer.routeFollower.getPose().atEnd?
-              worldLayer.restartWalkOnly():worldLayer.routeFollower.getPose();
-            worldLayer.queueReveal();
-            coordinator.beginApproachToCity({
-              lon: startPose.lon,
-              lat: startPose.lat,
-            });
-          };
-          regMarkerEl.addEventListener('click', enterCity);
-          regMarkerEl.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              enterCity();
-            }
-          });
+          map.addLayer(
+            {
+              id: 'concelho-paper-cutout',
+              type: 'fill',
+              source: 'regional-paper-overlay',
+              filter: ['==', ['get', 'kind'], 'municipality'],
+              maxzoom: 14.2,
+              paint: {
+                'fill-color': '#F4EBD7',
+                'fill-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0.55, 14.2, 0],
+              },
+            },
+            'road-secondary-casing'
+          );
+          map.addLayer(
+            {
+              id: 'concelho-paper-edge',
+              type: 'line',
+              source: 'regional-paper-overlay',
+              filter: ['==', ['get', 'kind'], 'municipality'],
+              maxzoom: 14.2,
+              paint: {
+                'line-color': '#FAF4E6',
+                'line-width': 2.2,
+                'line-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0.85, 14.2, 0],
+              },
+            },
+            'road-secondary-casing'
+          );
+        }
 
-          const regMarker = new maplibregl.Marker({
-            element: regMarkerEl,
-            anchor: 'bottom',
-          })
-            .setLngLat([parsedManifest.mapOrigin.lon, parsedManifest.mapOrigin.lat])
-            .addTo(map);
-          regionalMarkerRef.current = regMarker;
+        // Add Three.js custom layer in the same WebGL context
+        map.addLayer(worldLayer);
 
-          // Synchronize regional marker visibility so ONLY ONE traveler is ever visible
-          // Runs on every map 'move' (each follow frame), so only touch the DOM when a
-          // value actually changes to avoid ~120 style writes/recalcs per second.
-          let lastVisKey = '';
-          const syncRegionalMarkerVisibility = () => {
-            const z = map.getZoom();
-            const st = useWanderPopStore.getState();
-            const vis = computeTravelerVisibility(z, st.journeyState);
-            const opacity = String(Math.round(vis.regionalOpacity * 100) / 100);
-            const pointer =
-              vis.showRegional2d && vis.regionalOpacity > 0.15 ? 'auto' : 'none';
-            const key = `${opacity}|${vis.showRegional2d}|${pointer}`;
-            if (key === lastVisKey) return;
-            lastVisKey = key;
-            regMarkerEl.style.opacity = opacity;
-            regMarkerEl.style.display = vis.showRegional2d ? '' : 'none';
-            regMarkerEl.style.visibility = vis.showRegional2d ? 'visible' : 'hidden';
-            regMarkerEl.style.pointerEvents = pointer;
-            regMarkerEl.setAttribute('aria-hidden', String(!vis.showRegional2d));
-          };
-          syncMarkerRef.current = syncRegionalMarkerVisibility;
-          map.on('zoom', syncRegionalMarkerVisibility);
-          let macro=false;
-          let near=false;
-          const syncLens=()=>{
-            const z=map.getZoom(),p=map.getPitch(),next=z>17&&z<20.5&&p<69;
-            if(macro!==next){macro=next;setCloseUp(next)}
-            if(near!==(p>=70)){near=!near;setStreet(near)}
-          };
-          map.on('zoom',syncLens);
-          map.on('pitch',syncLens);
-          map.on('zoomend',()=>{
-            const st=useWanderPopStore.getState();
-            if(cityId!=='alcobaca')return;
-            if(map.getZoom()>=16.25 && st.journeyState==='REGIONAL_EXPLORE'){
-              if(st.routeStatus==='WALKING')st.pauseWalk('map');
-              st.setCameraFollowsTraveler(false);
-              st.setJourneyState('CITY_WALK');
-            }else if(map.getZoom()<13.4 && st.journeyState==='CITY_WALK'){
-              st.setSelectedBuilding(null);
-              st.resetWalkToIdle();
-              st.setJourneyState('REGIONAL_EXPLORE');
-            }
-          });
-          map.on('move', syncRegionalMarkerVisibility);
-          map.on('moveend', syncRegionalMarkerVisibility);
-          if(cityId==='alcobaca'){
-            const streets=streetGuide(walkGraph,worldLayer.projection);
-            guide.current=streets;
-            const discover=(lon:number,lat:number)=>{
-              if(reading.current||map.getZoom()<16.25)return;
-              const {x,y}=worldLayer.projection.lonLatToLocal(lon,lat,0);
-              if(Math.abs(x)>1500||Math.abs(y)>1550)return;
-              if(clock.current>=19.75)book.collect('night');
-              const stamp=visitStamp(x,y,map.getZoom());
-              if(stamp)book.collect(stamp);
-              if(map.getZoom()>=17.3){
-                const name=streets.at(x,y);
-                if(name)book.collect('streets',name);
-              }
-            };
-            map.on('moveend',()=>{const c=map.getCenter();discover(c.lng,c.lat)});
-            map.on('click',e=>discover(e.lngLat.lng,e.lngLat.lat));
-          }
-          syncRegionalMarkerVisibility();
-
-          // Click on walkable street in city mode -> walk there; Alt+Click in debug -> pick building
-          map.on('click', (e) => {
-            const st = useWanderPopStore.getState();
-            if (st.debugMode && e.originalEvent.altKey) {
-              worldLayer.pickBuildingAtScreen(
-                e.originalEvent.clientX,
-                e.originalEvent.clientY
+        // Load original OSM building footprints overlay for ?debug=true spatial verification
+        const addDebugLayers=async()=>{
+          if(!parsedManifest.osmFootprintsUrl)return;
+          try {
+            const fpRes = await fetch(parsedManifest.osmFootprintsUrl);
+            if (fpRes.ok) {
+              const fpGeo = await fpRes.json();
+              if(cancelled)return;
+              map.addSource('debug-osm-footprints', {
+                type: 'geojson',
+                data: fpGeo,
+              });
+              map.addLayer(
+                {
+                  id: 'debug-osm-footprints-fill',
+                  type: 'fill',
+                  source: 'debug-osm-footprints',
+                  layout: {
+                    visibility: useWanderPopStore.getState().showOsmFootprintsDebug
+                      ? 'visible'
+                      : 'none',
+                  },
+                  paint: {
+                    // QA: blue = OSM, orange = Overture gap-fill, magenta = measured
+                    // from DGT LiDAR, grey = not rendered (no raised surface in LiDAR)
+                    'fill-color': [
+                      'case',
+                      ['==', ['get', 'rendered'], false],
+                      '#8a8a8a',
+                      ['==', ['get', 'footprintSource'], 'overture'],
+                      '#f08c00',
+                      ['==', ['get', 'footprintSource'], 'lidar'],
+                      '#e64980',
+                      '#00b4d8',
+                    ],
+                    'fill-opacity': 0.22,
+                  },
+                },
+                worldLayer.id
               );
+              map.addLayer(
+                {
+                  id: 'debug-osm-footprints-line',
+                  type: 'line',
+                  source: 'debug-osm-footprints',
+                  layout: {
+                    visibility: useWanderPopStore.getState().showOsmFootprintsDebug
+                      ? 'visible'
+                      : 'none',
+                  },
+                  paint: {
+                    'line-color': [
+                      'case',
+                      ['==', ['get', 'rendered'], false],
+                      '#6b6b6b',
+                      ['==', ['get', 'footprintSource'], 'overture'],
+                      '#c25e00',
+                      ['==', ['get', 'footprintSource'], 'lidar'],
+                      '#a61e4d',
+                      '#0077b6',
+                    ],
+                    'line-width': 2.2,
+                  },
+                },
+                worldLayer.id
+              );
+            }
+          } catch {
+            // Optional debug overlay
+          }
+
+          // LiDAR audit: raised planar surfaces with no footprint (possible missing buildings)
+          try {
+            const qaRes = await fetch(
+              `/city-data/${parsedManifest.cityId}/qa_uncovered_ndsm.geojson`
+            );
+            if (qaRes.ok && !cancelled) {
+              const data=await qaRes.json();
+              if(cancelled)return;
+              map.addSource('debug-qa-uncovered', { type: 'geojson', data });
+              map.addLayer(
+                {
+                  id: 'debug-qa-uncovered-fill',
+                  type: 'fill',
+                  source: 'debug-qa-uncovered',
+                  layout: {
+                    visibility: useWanderPopStore.getState().showOsmFootprintsDebug
+                      ? 'visible'
+                      : 'none',
+                  },
+                  paint: { 'fill-color': '#e03131', 'fill-opacity': 0.45 },
+                },
+                worldLayer.id
+              );
+            }
+          } catch {
+            // Optional QA overlay
+          }
+        };
+        if(cfg.debugMode)void addDebugLayers();
+
+        // Add recurring traveler marker at regional scale (fades out cleanly as 3D traveler scales in)
+        const regMarkerEl = createRegionalTravelerSvg(
+          getLocaleStrings(useWanderPopStore.getState().locale).regionalTravelerAria
+        );
+        regMarkerEl.dataset.place=parsedManifest.cityName;
+        const enterCity = () => {
+          const startPose=worldLayer.routeFollower.getPose().atEnd?
+            worldLayer.restartWalkOnly():worldLayer.routeFollower.getPose();
+          worldLayer.queueReveal();
+          coordinator.beginApproachToCity({
+            lon: startPose.lon,
+            lat: startPose.lat,
+          });
+        };
+        regMarkerEl.addEventListener('click', enterCity);
+        regMarkerEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            enterCity();
+          }
+        });
+
+        const regMarker = new maplibregl.Marker({
+          element: regMarkerEl,
+          anchor: 'bottom',
+        })
+          .setLngLat([parsedManifest.mapOrigin.lon, parsedManifest.mapOrigin.lat])
+          .addTo(map);
+        regionalMarkerRef.current = regMarker;
+
+        // Synchronize regional marker visibility so ONLY ONE traveler is ever visible
+        // Runs on every map 'move' (each follow frame), so only touch the DOM when a
+        // value actually changes to avoid ~120 style writes/recalcs per second.
+        let lastVisKey = '';
+        const syncRegionalMarkerVisibility = () => {
+          const z = map.getZoom();
+          const st = useWanderPopStore.getState();
+          const vis = computeTravelerVisibility(z, st.journeyState);
+          const opacity = String(Math.round(vis.regionalOpacity * 100) / 100);
+          const pointer =
+            vis.showRegional2d && vis.regionalOpacity > 0.15 ? 'auto' : 'none';
+          const key = `${opacity}|${vis.showRegional2d}|${pointer}`;
+          if (key === lastVisKey) return;
+          lastVisKey = key;
+          regMarkerEl.style.opacity = opacity;
+          regMarkerEl.style.display = vis.showRegional2d ? '' : 'none';
+          regMarkerEl.style.visibility = vis.showRegional2d ? 'visible' : 'hidden';
+          regMarkerEl.style.pointerEvents = pointer;
+          regMarkerEl.setAttribute('aria-hidden', String(!vis.showRegional2d));
+        };
+        syncMarkerRef.current = syncRegionalMarkerVisibility;
+        map.on('zoom', syncRegionalMarkerVisibility);
+        let macro=false;
+        let near=false;
+        const syncLens=()=>{
+          const z=map.getZoom(),p=map.getPitch(),next=z>17&&z<20.5&&p<69;
+          if(macro!==next){macro=next;setCloseUp(next)}
+          if(near!==(p>=70)){near=!near;setStreet(near)}
+        };
+        map.on('zoom',syncLens);
+        map.on('pitch',syncLens);
+        const syncJourney=()=>{
+          const st=useWanderPopStore.getState();
+          if(cityId!=='alcobaca')return;
+          if(map.getZoom()>=16.25 && st.journeyState==='REGIONAL_EXPLORE'){
+            if(st.routeStatus==='WALKING')st.pauseWalk('map');
+            st.setCameraFollowsTraveler(false);
+            st.setJourneyState('CITY_WALK');
+          }else if(map.getZoom()<13.4 && st.journeyState==='CITY_WALK'){
+            st.setSelectedBuilding(null);
+            st.resetWalkToIdle();
+            st.setJourneyState('REGIONAL_EXPLORE');
+          }
+        };
+        map.on('zoomend',syncJourney);
+        // The user may already have zoomed while the 3D module was loading.
+        syncLens();
+        syncJourney();
+        map.on('move', syncRegionalMarkerVisibility);
+        map.on('moveend', syncRegionalMarkerVisibility);
+        if(cityId==='alcobaca'){
+          const streets=streetGuide(walkGraph,worldLayer.projection);
+          guide.current=streets;
+          const discover=(lon:number,lat:number)=>{
+            if(reading.current||map.getZoom()<16.25)return;
+            const {x,y}=worldLayer.projection.lonLatToLocal(lon,lat,0);
+            if(Math.abs(x)>1500||Math.abs(y)>1550)return;
+            if(clock.current>=19.75)book.collect('night');
+            const stamp=visitStamp(x,y,map.getZoom());
+            if(stamp)book.collect(stamp);
+            if(map.getZoom()>=17.3){
+              const name=streets.at(x,y);
+              if(name)book.collect('streets',name);
+            }
+          };
+          map.on('moveend',()=>{const c=map.getCenter();discover(c.lng,c.lat)});
+          map.on('click',e=>discover(e.lngLat.lng,e.lngLat.lat));
+        }
+        syncRegionalMarkerVisibility();
+
+        // Click on walkable street in city mode -> walk there; Alt+Click in debug -> pick building
+        map.on('click', (e) => {
+          const st = useWanderPopStore.getState();
+          if (st.debugMode && e.originalEvent.altKey) {
+            worldLayer.pickBuildingAtScreen(
+              e.originalEvent.clientX,
+              e.originalEvent.clientY
+            );
+            return;
+          }
+          if (st.journeyState === 'CITY_WALK' || st.journeyState === 'LANDMARK_FOCUS') {
+            setRouteUnavailable(false);
+            const picked=map.getZoom()>=16.25 && worldLayer.pickBuildingAtScreen(e.originalEvent.clientX,e.originalEvent.clientY,true);
+            if(map.getZoom()>=16.25&&worldLayer.played)return;
+            selectPlace(undefined);
+            if(picked) {
+              st.pauseWalk('inspect');
+              const lm=st.landmarks.find(l=>l.buildingIds?.includes(picked.id));
+              if(lm) { st.setSelectedBuilding(null); coordinator.focusOnLandmark(lm); }
+              else st.closeLandmarkPanel();
               return;
             }
-            if (st.journeyState === 'CITY_WALK' || st.journeyState === 'LANDMARK_FOCUS') {
-              setRouteUnavailable(false);
-              const picked=map.getZoom()>=16.25 && worldLayer.pickBuildingAtScreen(e.originalEvent.clientX,e.originalEvent.clientY,true);
-              if(map.getZoom()>=16.25&&worldLayer.played)return;
-              selectPlace(undefined);
-              if(picked) {
-                st.pauseWalk('inspect');
-                const lm=st.landmarks.find(l=>l.buildingIds?.includes(picked.id));
-                if(lm) { st.setSelectedBuilding(null); coordinator.focusOnLandmark(lm); }
-                else st.closeLandmarkPanel();
-                return;
-              }
-              st.setSelectedBuilding(null);
-              if (st.activeLandmarkId) {
-                st.closeLandmarkPanel();
-              }
-              const target=map.getZoom()>=16.25 ? worldLayer.streetTarget : null;
-              const site=target && st.landmarks.find(l=>!l.buildingIds?.length &&
-                Math.hypot((l.position.lon-target.lon)*85842,(l.position.lat-target.lat)*111319)<l.footprintRadiusM);
-              if(site){coordinator.focusOnLandmark(site);return}
-              setRouteUnavailable(!worldLayer.walkToLonLat(target?.lon??e.lngLat.lng, target?.lat??e.lngLat.lat));
+            st.setSelectedBuilding(null);
+            if (st.activeLandmarkId) {
+              st.closeLandmarkPanel();
             }
-          });
-          // Shared links use the same one-based numbers printed in the Views menu.
-          const index=Number(new URLSearchParams(location.search).get('view'))-1;
-          if(!cancelled && cityId==='alcobaca' && Number.isInteger(index) && views[index])visit(views[index]);
+            const target=map.getZoom()>=16.25 ? worldLayer.streetTarget : null;
+            const site=target && st.landmarks.find(l=>!l.buildingIds?.length &&
+              Math.hypot((l.position.lon-target.lon)*85842,(l.position.lat-target.lat)*111319)<l.footprintRadiusM);
+            if(site){coordinator.focusOnLandmark(site);return}
+            setRouteUnavailable(!worldLayer.walkToLonLat(target?.lon??e.lngLat.lng, target?.lat??e.lngLat.lat));
+          }
         });
+        // Shared links use the same one-based numbers printed in the Views menu.
+        const index=Number(new URLSearchParams(location.search).get('view'))-1;
+        if(!cancelled && cityId==='alcobaca' && Number.isInteger(index) && views[index])visit(views[index]);
+        panel?.remove();
       } catch (err) {
         if (!cancelled) {
+          panel?.remove();
           console.error('[WanderPop] Boot error:', err);
           setBootError(err instanceof Error ? err.message : String(err));
         }
@@ -694,6 +672,7 @@ export const App: React.FC = () => {
       cleanupCurrent();
     };
   }, [
+    initial,
     initialized,
     cityId,
     setManifest,
@@ -1143,7 +1122,9 @@ export const App: React.FC = () => {
         )}
         {bootError && (
           <div className="wp-error-banner" role="alert">
-            {bootError}
+            {locale==='en'?'Could not load the map.':'Não foi possível carregar o mapa.'}{' '}
+            <button type="button" onClick={()=>location.reload()}>{locale==='en'?'Try again':'Tentar novamente'}</button>
+            {useWanderPopStore.getState().debugMode&&<div>{bootError}</div>}
           </div>
         )}
 

@@ -12,8 +12,21 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
-      rel="stylesheet"
+      rel="stylesheet" media="print" onload="this.media='all'"
     />
+    <style>
+      html,body{margin:0;background:#e8d8bc}
+      #wp-start{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:none;color:#243f34;font:600 15px/1.5 system-ui,sans-serif}
+      #wp-start>div{display:grid;justify-items:center;gap:12px;padding:20px 26px;background:#fff9eb;border:1px solid #cbb796;border-radius:20px;box-shadow:0 6px 24px #49351e24}
+      #wp-start svg{display:block;width:72px;height:60px}
+      #wp-start.map-ready{align-items:start;padding-top:max(90px,calc(env(safe-area-inset-top) + 72px))}
+      #wp-start.map-ready>div{display:flex;flex-wrap:wrap;justify-content:center;padding:8px 14px;font-size:13px}
+      #wp-start.map-ready svg{width:32px;height:28px}
+      #wp-start path:last-child{animation:wp-pin 1.15s ease-in-out infinite alternate}
+      #wp-start button{pointer-events:auto;font:inherit;color:#fff;background:#224f43;padding:8px 16px;border:none;border-radius:20px;cursor:pointer}
+      @keyframes wp-pin{to{transform:translateY(-5px)}}
+      @media(prefers-reduced-motion:reduce){#wp-start path:last-child{animation:none}}
+    </style>
   </head>
   <body>
     <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -30,6 +43,32 @@
         </filter>
       </defs>
     </svg>
+    <div id="wp-start" role="status" aria-atomic="true">
+      <div>
+        <svg viewBox="0 0 72 60" aria-hidden="true">
+          <path fill="#90b5a1" d="M4 28 25 21 47 28 68 21V49L47 56 25 49 4 56Z"/>
+          <path fill="#d0dfb0" d="M25 21 47 28V56L25 49Z"/>
+          <path fill="none" stroke="#fff9eb" stroke-width="4" d="M4 48 25 35 47 42 68 29"/>
+          <path fill="none" stroke="#245345" stroke-width="2" stroke-linejoin="round" d="M4 28 25 21 47 28 68 21V49L47 56 25 49 4 56ZM25 21V49M47 28V56"/>
+          <path fill="#bd583b" stroke="#fff9eb" stroke-width="2" fill-rule="evenodd" d="M36 40C32 35 23 25 23 19A13 13 0 0 1 49 19C49 25 40 35 36 40ZM36 14A5 5 0 1 0 36 24A5 5 0 1 0 36 14Z"/>
+        </svg>
+        <span>A carregar o mapa…</span>
+        <button type="button" hidden>Tentar novamente</button>
+      </div>
+    </div>
+    <script>
+      {
+        const panel = document.getElementById('wp-start');
+        const retry = panel.querySelector('button');
+        if (new URLSearchParams(location.search).get('lang') === 'en') {
+          document.documentElement.lang = 'en';
+          panel.querySelector('span').textContent = 'Loading the map…';
+          retry.textContent = 'Try again';
+        }
+        retry.onclick = () => location.reload();
+        setTimeout(() => { if (panel.isConnected) retry.hidden = false }, 12000);
+      }
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

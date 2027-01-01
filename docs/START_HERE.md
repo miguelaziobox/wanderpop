@@ -6,14 +6,14 @@ Read wanderpop-city. Use `node tools/project-context.mjs city` or `node tools/pr
 
 - Windows PowerShell, npm.cmd, Vite 6 + React 19 + TypeScript + Zustand. MapLibre and Three.js share WebGL. Portuguese and English. Preview port 4187.
 - Alcobaça is the reference city. Óbidos is bundled with less coverage. 2,244 source buildings, 2,252 overview volumes, 43 places, 13 local stories, 42 views, 85 traffic circuits, ten city stamps and ten abbey stamps. Backpack open (bottom portrait, right landscape) → A pé, Conduzir, Voar, Vistas, Passaporte or Mais. Compass → axes and zoom.
-- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 251 tests.
+- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 254 tests.
 - Local metres east/north/up, GeoJSON longitude then latitude. Keep per-city coordinates and identifiers isolated. Pipeline rebuilds replace chunks. Check paths and protect hand edits before generating.
 
 ## Find the relevant code
 
 | Task | Start with |
 |---|---|
-| City registration and loading | tools/geo/run_pipeline.py, src/app/config.ts, src/schemas/citySchema.ts |
+| City and startup | index.html, src/main.tsx, src/mount.tsx, src/app/{startup,config}.ts, src/schemas/citySchema.ts, tools/geo/run_pipeline.py |
 | Camera, controls, translations | src/app/App.tsx, src/components/{BookLogo,TravelBag,Views,MapControls,CameraAxes}.tsx, travelBag.css, cameraAxes.css, public/travel-kit.webp, public/pop-up-book*.webp, src/locales |
 | Story | src/components/Story.tsx, storyChapters.ts, foundingChapters.ts, PaperStage.tsx, FoundingScene.tsx, StoryNave.ts. Both letters still award stamps. |
 | Interior | src/abbey/{Visit.tsx,interior,layout,church,cardStock,mouldings,furnishings,reveal}, docs/ABBEY_VISIT.md, docs/ABBEY_PLAN.svg, tests/unit/abbey.test.ts. |
@@ -35,11 +35,11 @@ Read wanderpop-city. Use `node tools/project-context.mjs city` or `node tools/pr
 Bare names under src/world. Run npm.cmd test and npm.cmd run build. Close out with the skill.
 
 ## Latest checkpoint
-<!-- task phase90-mobile -->
-2027-01-01 · all · done · Mobile performance
+<!-- task phase92-startup -->
+2027-01-01 · all · done · Faster startup
 
-Cull faces and trees. Optimize traffic.
+Inline loader. Start map before 3D. Skip debug data.
 
-**Checks** 251 tests and build OK. Chrome 3x CPU, phone 29 to 38 FPS, tablet 22 to 29.
+**Checks** 254 tests and build OK. Simulated slow map 5.4s to 2.4s. Retry OK.
 
 **Next** Local only. Device QA.

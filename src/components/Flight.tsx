@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {maxLift,type BalloonFlight,type FlightKey} from '@/world/BalloonFlight';
+import type {BalloonFlight,FlightKey} from '@/world/BalloonFlight';
 import type {CityWorldLayer} from '@/world/CityWorld';
 import {PadInputs} from './padInputs';
 import {DriveGestures} from './driveGestures';
@@ -99,7 +99,7 @@ export function Flight({world,flight,en,exit}:{world:CityWorldLayer;flight:Ballo
         aria-pressed={flight.fast||inputs.has('boost')} onClick={()=>{flight.fast=!flight.fast;setDash(readings(flight))}}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 7 7-7 7m10-14 7 7-7 7"/></svg>2×
       </button>
-      <div className="flight-gauge" aria-hidden="true"><i style={{height:dash.lift/maxLift*100+'%'}}/></div>
+      <div className="flight-gauge" aria-hidden="true"><i style={{height:dash.lift/flight.maxLift*100+'%'}}/></div>
       {pad('rise',en?'Climb':'Subir',0,'E')}
       {pad('lower',en?'Descend':'Descer',180,'Q')}
     </div>

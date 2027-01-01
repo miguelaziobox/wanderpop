@@ -1,10 +1,12 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import { App } from '@/app/App';
-import '@/styles.css';
+import {resolveRuntimeConfig} from './app/config';
+import {prepareMap} from './app/startup';
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+const initial=prepareMap(resolveRuntimeConfig());
+void import('./mount').then(({mount})=>mount(initial)).catch(error=>{
+  console.error('[WanderPop] Startup failed',error);
+  const panel=document.getElementById('wp-start');
+  if(!panel)return;
+  panel.querySelector('span')!.textContent=document.documentElement.lang==='en'
+    ?'Could not load the map.':'Não foi possível carregar o mapa.';
+  panel.querySelector('button')!.hidden=false;
+});

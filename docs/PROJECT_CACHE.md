@@ -424,3 +424,9 @@ Old-dataset backup (Phase 10): `C:\Users\b550xe\AppData\Local\Temp\claude\s\3928
 
 <!-- task phase90-mobile -->
 - 2027-01-01 · all · done · Mobile performance — Cull faces and trees. Optimize traffic. — 251 tests and build OK. Chrome 3x CPU, phone 29 to 38 FPS, tablet 22 to 29.
+
+<!-- task phase91-release -->
+- 2027-01-01 · all · done · Mobile release — Published 1aace77 to main and Vercel. — HTTP 200. JS, CSS and both manifests match dist.
+
+<!-- task phase92-startup -->
+- 2027-01-01 · all · done · Faster startup — Inline loader. Start map before 3D. Skip debug data. — 254 tests and build OK. Simulated slow map 5.4s to 2.4s. Retry OK.

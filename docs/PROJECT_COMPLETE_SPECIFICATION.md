@@ -1295,3 +1295,25 @@ Cull faces and trees. Optimize traffic.
 **Next** Local only. Device QA.
 
 **Files** src/world/{DrawRuns,BalloonFlight,ChunkManager,CityWorld,Groves,ObjectHints,PaperFootprint,PaperSky,StreetLife,Traffic}.ts, tests/unit/mobileRendering.test.ts, docs/START_HERE.md
+
+<!-- task phase91-release -->
+### 2027-01-01 · all · done · Mobile release
+
+Published 1aace77 to main and Vercel.
+
+**Checks** HTTP 200. JS, CSS and both manifests match dist.
+
+**Next** Physical device QA.
+
+**Files** Phase 90 code, tests and project records
+
+<!-- task phase92-startup -->
+### 2027-01-01 · all · done · Faster startup
+
+Inline loader. Start map before 3D. Skip debug data.
+
+**Checks** 254 tests and build OK. Simulated slow map 5.4s to 2.4s. Retry OK.
+
+**Next** Local only. Device QA.
+
+**Files** index.html, main, mount, startup, App, Flight, BalloonFlight, Campuses, campusKeys, cityZoom, ChunkManager, CityWorld, Places, startup tests and START_HERE

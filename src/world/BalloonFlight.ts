@@ -72,6 +72,7 @@ export class Airspace{
 }
 
 export class BalloonFlight{
+  readonly maxLift=maxLift;
   x=square.x;
   y=square.y;
   bearing=85;

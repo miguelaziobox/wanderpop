@@ -334,7 +334,7 @@ export class CityWorldLayer implements CustomLayerInterface {
     }
 
     // Build optional debug overlay for walkable pedestrian graph
-    this.buildWalkGraphDebug(walkGraphData);
+    if(useWanderPopStore.getState().debugMode)this.buildWalkGraphDebug(walkGraphData);
     this.walkGraphDebugGroup.visible = false;
     this.worldContentGroup.add(this.walkGraphDebugGroup);
 
