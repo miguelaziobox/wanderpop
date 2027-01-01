@@ -6,7 +6,7 @@ Read wanderpop-city. Use `node tools/project-context.mjs city` or `node tools/pr
 
 - Windows PowerShell, npm.cmd, Vite 6 + React 19 + TypeScript + Zustand. MapLibre and Three.js share WebGL. Portuguese and English. Preview port 4187.
 - Alcobaça is the reference city. Óbidos is bundled with less coverage. 2,244 source buildings, 2,252 overview volumes, 43 places, 13 local stories, 42 views, 85 traffic circuits, ten city stamps and ten abbey stamps. Backpack open (bottom portrait, right landscape) → A pé, Conduzir, Voar, Vistas, Passaporte or Mais. Compass → axes and zoom.
-- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 246 tests.
+- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 247 tests.
 - Local metres east/north/up, GeoJSON longitude then latitude. Keep per-city coordinates and identifiers isolated. Pipeline rebuilds replace chunks. Check paths and protect hand edits before generating.
 
 ## Find the relevant code
@@ -29,17 +29,17 @@ Read wanderpop-city. Use `node tools/project-context.mjs city` or `node tools/pr
 | Viajante | src/character/{Explorer.ts, Traveler.ts, explorer.svg}, src/materials/MaterialPalette.ts, tests/unit/explorer.test.ts |
 | People, vehicles, routing | StreetLife.ts, WalkSpace.ts, Traffic.ts, src/character/RouteFollower.ts |
 | Parks and sports | Parks.ts, Castle.ts, tools/geo/alcobaca_parks.py, src/components/Sports.tsx, match.ts, matchArt.ts, tests/unit/phase37.test.ts |
-| Touch and rendering | src/app/display.ts, src/components/{FullscreenButton.tsx,padInputs.ts}, src/styles.css, CityWorld.ts, ChunkManager.ts. Touch defers city detail to zoom 12 and streams four tiles at once. |
+| Touch and rendering | src/app/display.ts, src/components/{FullscreenButton.tsx,padInputs.ts}, src/styles.css, CityWorld.ts, ChunkManager.ts. Touch loads detail at zoom 12, streams four chunks and culls traffic and 224 m surface tiles. |
 | Regression | tests/unit, search feature name or phase number |
 
 Bare names under src/world. Run npm.cmd test and npm.cmd run build. Close out with the skill.
 
 ## Latest checkpoint
-<!-- task phase86-north-reference -->
-2026-12-26 · alcobaca · done · North square
+<!-- task phase88-mobile -->
+2027-01-01 · alcobaca · done · Mobile rendering
 
-Modelled portal, fountain, oculus and stepped terrace from three photos.
+Cull traffic and surface tiles on touch. Reuse stationary chunk scans.
 
-**Checks** 246 tests and build passed. Checked view 42 in Chrome.
+**Checks** 247 tests and build passed. Chrome touch emulation, same view, 35% fewer triangles.
 
-**Next** Check on tablet.
+**Next** Verify FPS on physical devices.

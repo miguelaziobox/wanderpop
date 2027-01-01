@@ -17,11 +17,16 @@ it('prioritises the nearest four tiles on touch screens while requests are outst
     new FoldScheduler(new UnfoldStateStore(),4),{},undefined,undefined,'simple',true);
   const fetchTile=vi.fn((_url:string)=>new Promise<Response>(()=>{}));
   vi.stubGlobal('fetch',fetchTile);
+  const scan=vi.spyOn(LocalGeoProjection,'haversineDistanceM');
   try{
     chunks.updateStreaming(origin.lon,origin.lat);
     chunks.updateStreaming(origin.lon,origin.lat);
+    expect(scan).toHaveBeenCalledTimes(index.chunks.length);
+    chunks.updateStreaming(origin.lon+.0001,origin.lat);
+    expect(scan).toHaveBeenCalledTimes(2*index.chunks.length);
     expect(fetchTile.mock.calls.map(([url])=>url)).toEqual(nearest.map(c=>c.url));
   }finally{
+    scan.mockRestore();
     vi.unstubAllGlobals();
     chunks.disposeAll();
   }

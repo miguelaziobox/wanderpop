@@ -1,6 +1,6 @@
 # WanderPop — Alcobaça: Complete Technical & Creative Build Specification
 
-**Updated 2026-12-26**
+**Updated 2027-01-01**
 Read [START_HERE.md](START_HERE.md) first. Sections 10.12–10.38 describe the app and its release configuration.
 **Repository root** `E:\_apps\WanderPop`  
 **Status** Production build and 180 automated checks across 32 files passed. Live browser checks for Phases 38–40 are pending. The project includes measured and estimated geometry.
@@ -1251,3 +1251,25 @@ Modelled portal, fountain, oculus and stepped terrace from three photos.
 **Next** Check on tablet.
 
 **Files** AbbeyNorth.ts, HouseChunkBuilder.ts, PublicRealm.ts, Views.tsx, frontages.test.ts, realm.test.ts, ABBEY_VISIT.md
+
+<!-- task phase87-release -->
+### 2026-12-26 · alcobaca · done · Production release
+
+Published 068f87e to GitHub main and Vercel.
+
+**Checks** View 42 HTTP 200. JS and CSS identical to dist.
+
+**Next** Physical tablet QA.
+
+**Files** Phase 85 and 86 changes
+
+<!-- task phase88-mobile -->
+### 2027-01-01 · alcobaca · done · Mobile rendering
+
+Cull traffic and surface tiles on touch. Reuse stationary chunk scans.
+
+**Checks** 247 tests and build passed. Chrome touch emulation, same view, 35% fewer triangles.
+
+**Next** Verify FPS on physical devices.
+
+**Files** CityWorld, StreetLife, TerrainMesh, terrainTiles, ChunkManager, phase22 and chunkState tests, START_HERE

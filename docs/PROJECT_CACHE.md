@@ -1,7 +1,7 @@
 # WanderPop project archive
 
 Read [START_HERE.md](START_HERE.md) first. For a short extract run `node tools/project-context.mjs find "phase 40"` from the project root. This archive preserves past decisions and checks. Use the latest checkpoint and the referenced code to confirm current behaviour.
-> **Maintenance rule:** after every task/update/creation, update this file (sections 3–9 as needed + append a line to §8 History) and the full specification. Last updated: 2026-12-26.
+> **Maintenance rule:** after every task/update/creation, update this file (sections 3–9 as needed + append a line to §8 History) and the full specification. Last updated: 2027-01-01.
 
 ## 1. What it is
 Browser app "WanderPop — Alcobaça": MapLibre GL map + Three.js (CustomLayer, shared WebGL context) 3D miniature of Alcobaça, Portugal, built from real data. Stack: Vite 6, React 19, TypeScript strict, zustand 5 (`useShallow` from `zustand/react/shallow`), MapLibre 5, Three 0.174, zod, vitest. Languages pt-PT / en (`src/locales`). The Git remote is [miguelaziobox/wanderpop](https://github.com/miguelaziobox/wanderpop).
@@ -412,3 +412,9 @@ Old-dataset backup (Phase 10): `C:\Users\b550xe\AppData\Local\Temp\claude\s\3928
 
 <!-- task phase86-north-reference -->
 - 2026-12-26 · alcobaca · done · North square — Modelled portal, fountain, oculus and stepped terrace from three photos. — 246 tests and build passed. Checked view 42 in Chrome.
+
+<!-- task phase87-release -->
+- 2026-12-26 · alcobaca · done · Production release — Published 068f87e to GitHub main and Vercel. — View 42 HTTP 200. JS and CSS identical to dist.
+
+<!-- task phase88-mobile -->
+- 2027-01-01 · alcobaca · done · Mobile rendering — Cull traffic and surface tiles on touch. Reuse stationary chunk scans. — 247 tests and build passed. Chrome touch emulation, same view, 35% fewer triangles.

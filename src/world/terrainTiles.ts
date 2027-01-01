@@ -1,5 +1,13 @@
 import * as THREE from 'three';
 
+// Tile vertices and the view are both in city-local metres.
+export function cullSurfaceTiles(group:THREE.Group,view:THREE.Frustum){
+  for(const child of group.children){
+    const box=(child as THREE.Mesh).geometry.boundingBox;
+    child.visible=!box||view.intersectsBox(box);
+  }
+}
+
 /** Shared attributes with tight per-tile bounds for frustum culling and raycasts. */
 export function surfaceTiles(source:THREE.BufferGeometry, size=512): THREE.BufferGeometry[] {
   const pos=source.getAttribute('position');

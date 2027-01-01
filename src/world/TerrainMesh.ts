@@ -1,4 +1,4 @@
-import { surfaceTiles } from './terrainTiles';
+import { cullSurfaceTiles, surfaceTiles } from './terrainTiles';
 import * as THREE from 'three';
 import type { TerrainGrid } from '@/schemas/citySchema';
 import { LocalGeoProjection } from '@/geo/projections';
@@ -59,7 +59,7 @@ export class LayeredPaperTerrain {
    * Build progressive coarse (LOD2) + full (LOD3/4/5) terrain meshes and cardboard edge skirt
    * from a validated DGT `TerrainGrid`.
    */
-  loadGrid(grid: TerrainGrid, projection: LocalGeoProjection): void {
+  loadGrid(grid: TerrainGrid, projection: LocalGeoProjection, tileSize=512): void {
     this.dispose();
     this.grid = grid;
 
@@ -75,7 +75,7 @@ export class LayeredPaperTerrain {
     const coarseGeo = this.buildGridGeometry(grid, 2);
     const skirtGeo = this.buildPerimeterSkirt(grid, 3.5);
 
-    const tiles=surfaceTiles(fineGeo);
+    const tiles=surfaceTiles(fineGeo,tileSize);
     this.disposableGeos.push(...tiles, coarseGeo, skirtGeo);
 
     this.fineMesh = new THREE.Group();
@@ -244,6 +244,10 @@ export class LayeredPaperTerrain {
       lodBand === 'LOD5_LANDMARK_FOCUS';
     this.fineMesh.visible = useFine;
     this.coarseMesh.visible = !useFine;
+  }
+
+  cullTiles(view: THREE.Frustum): void {
+    if(this.fineMesh?.visible)cullSurfaceTiles(this.fineMesh,view);
   }
 
   dispose(): void {

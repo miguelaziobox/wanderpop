@@ -257,6 +257,16 @@ export class StreetLife {
   }
   update(x:number,y:number,dt:number,range=450,visibility=1){
     this.traffic.advance(dt);
+    return this.syncInstances(x,y,range,visibility);
+  }
+  // Local metres. Include the roof, rotating chassis and animated limbs.
+  private bounds=new THREE.Sphere();
+  syncInstances(x:number,y:number,range:number,visibility:number,view?:THREE.Frustum){
+    const outside=(x:number,y:number,z:number,car:boolean)=>{
+      this.bounds.center.set(x,y,z+.9);
+      this.bounds.radius=car?3:1.6;
+      return !view!.intersectsSphere(this.bounds);
+    };
     this.cars.count=this.walkers.count=0;
     this.carSources.length=0;
     const o=this.o;
@@ -268,8 +278,10 @@ export class StreetLife {
         if(i%7===1||i%11===5)continue;
         const X=-217+i*2.83,Y=-55-i*2.07;
         if(taken(X,Y))continue;
+        const z=this.ground(X,Y)+.12;
+        if(view&&outside(X,Y,z,true))continue;
         o.rotation.set(0,0,.94+(i%3?0:Math.PI),'ZYX');
-        o.position.set(X,Y,this.ground(X,Y)+.12);
+        o.position.set(X,Y,z);
         o.scale.set(.84+.11*Math.cos(i),.89,.9).multiplyScalar(visibility);
         o.updateMatrix();
         const c=palette[i%3?(i%2?1:4):i%palette.length];
@@ -278,7 +290,7 @@ export class StreetLife {
       }
     }
     for(const {x:u,y:v,matrix,color} of this.parking){
-      if(taken(u,v))continue;
+      if(taken(u,v)||(view&&outside(u,v,matrix.elements[14],true)))continue;
       const distance=Math.hypot(u-x,v-y);
       const scale=visibility*(1-THREE.MathUtils.smoothstep(distance,360,485));
       if(scale<=0||Math.abs(u-x)>range+12||Math.abs(v-y)>range+12)continue;
@@ -289,13 +301,15 @@ export class StreetLife {
     for(const agent of this.traffic.agents){
         const {x:X,y:Y,dx,dy,v,d,r,j}=agent;
         if(Math.abs(X-x)>range||Math.abs(Y-y)>range)continue;
+        const step=Math.sin(d*4.82)*Math.min(1,v),s=visibility;
+        const z=r.width?this.road(X,Y)+.006:this.ground(X,Y)+.174-.067*step*step;
+        if(view&&outside(X,Y,z,!!r.width))continue;
         const mesh=r.width?this.cars:this.walkers;
         if(r.width)this.carSources[mesh.count]=agent;
         const a=Math.atan2(dy,dx);
-        const step=Math.sin(d*4.82)*Math.min(1,v),s=visibility;
         const slope=r.width?(this.road(X+dx,Y+dy)-this.road(X-dx,Y-dy))*.5:0;
         o.rotation.set(0,r.width?-Math.atan(slope):0,a,'ZYX');
-        o.position.set(X,Y,r.width?this.road(X,Y)+.006:this.ground(X,Y)+.174-.067*step*step);
+        o.position.set(X,Y,z);
         const chassis=agent.chassis;
         if(r.width)o.scale.set(s*(.84+.18*chassis),s*.92,s*.91);
         else o.scale.setScalar(s*(.96+r.seed*.14));
@@ -305,8 +319,12 @@ export class StreetLife {
         mesh.setMatrixAt(mesh.count++,o.matrix);
     }
     for(const mesh of [this.cars,this.walkers]){
-      mesh.instanceMatrix.needsUpdate=true;
-      mesh.geometry.attributes.outfit.needsUpdate=true;
+      if(!mesh.count)continue;
+      for(const attr of [mesh.instanceMatrix,mesh.geometry.attributes.outfit as THREE.InstancedBufferAttribute]){
+        attr.clearUpdateRanges();
+        attr.addUpdateRange(0,mesh.count*attr.itemSize);
+        attr.needsUpdate=true;
+      }
     }
     return this.cars.count+this.walkers.count;
   }

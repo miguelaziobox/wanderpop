@@ -799,3 +799,23 @@ Modelled portal, fountain, oculus and stepped terrace from three photos.
 - Commands — npm.cmd test, npm.cmd run build, node output/north86d.cjs alcobaca86
 - Outcome — 246 tests and build passed. Checked view 42 in Chrome.
 - Next — Check on tablet.
+
+<!-- task phase87-release -->
+### 2026-12-26 · alcobaca · done · Production release
+
+Published 068f87e to GitHub main and Vercel.
+
+- Files — Phase 85 and 86 changes
+- Commands — git push origin main, node -e production fetch and Buffer.equals
+- Outcome — View 42 HTTP 200. JS and CSS identical to dist.
+- Next — Physical tablet QA.
+
+<!-- task phase88-mobile -->
+### 2027-01-01 · alcobaca · done · Mobile rendering
+
+Cull traffic and surface tiles on touch. Reuse stationary chunk scans.
+
+- Files — CityWorld, StreetLife, TerrainMesh, terrainTiles, ChunkManager, phase22 and chunkState tests, START_HERE
+- Commands — npm.cmd test, npm.cmd run build, node output/mobile88.cjs before, node output/mobile88.cjs final
+- Outcome — 247 tests and build passed. Chrome touch emulation, same view, 35% fewer triangles.
+- Next — Verify FPS on physical devices.

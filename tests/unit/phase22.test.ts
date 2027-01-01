@@ -36,6 +36,26 @@ describe('continuous traffic',()=>{
     }
     life.dispose();
   });
+  it('clips traffic for rendering without removing agents or losing car selection',()=>{
+    const life=new StreetLife(data,()=>0);
+    const total=life.update(0,0,0,2000);
+    const target=life.carSources.find(Boolean)!;
+    const view=new THREE.Frustum().setFromProjectionMatrix(
+      new THREE.Matrix4().makeOrthographic(target.x-50,target.x+50,target.y+50,target.y-50,-50,50));
+    const visible=life.syncInstances(0,0,2000,1,view);
+    expect(visible).toBeLessThan(total);
+    const cars=life.root.children[0] as THREE.InstancedMesh;
+    const matrix=new THREE.Matrix4();
+    expect(life.carSources).toContain(target);
+    life.carSources.forEach((source,i)=>{
+      if(!source)return;
+      cars.getMatrixAt(i,matrix);
+      expect(matrix.elements[12]).toBeCloseTo(source.x);
+      expect(matrix.elements[13]).toBeCloseTo(source.y);
+    });
+    expect(life.syncInstances(0,0,2000,1)).toBe(total);
+    life.dispose();
+  });
   it('does not drop whole routes when the camera reveals more than 180 cars',()=>{
     const life=new StreetLife(data,()=>0);
     life.update(0,0,.1,2000);

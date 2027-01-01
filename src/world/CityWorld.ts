@@ -26,7 +26,7 @@ import {StreetLife} from './StreetLife';
 import {StreetClearance} from './StreetClearance';
 import { squareDetails } from './HouseChunkBuilder';
 import { Groves } from './Groves';
-import { surfaceTiles } from './terrainTiles';
+import { cullSurfaceTiles, surfaceTiles } from './terrainTiles';
 import { hash01 } from './houseFit';
 import * as THREE from 'three';
 import maplibregl, {
@@ -88,6 +88,7 @@ export interface CityWorldOptions {
  */
 export class CityWorldLayer implements CustomLayerInterface {
   private readonly touch=touchDisplay();
+  private readonly surfaceTileSize=this.touch?224:512;
   private deferredHouses?:LandmarkRecord[];
   private deferredInlays=false;
   readonly id = 'wanderpop-3d-world';
@@ -223,6 +224,7 @@ export class CityWorldLayer implements CustomLayerInterface {
   private lastProjMatrix = new THREE.Matrix4();
   // Reused per frame to avoid GC churn in render()
   private readonly tmpModelMatrix = new THREE.Matrix4();
+  private readonly localFrustum = new THREE.Frustum();
   private readonly tmpMainMatrix = new THREE.Matrix4();
   private readonly tmpRotationX = new THREE.Matrix4().makeRotationAxis(
     new THREE.Vector3(1, 0, 0),
@@ -577,7 +579,7 @@ export class CityWorldLayer implements CustomLayerInterface {
     this.drivingSegments=this.streetSegments.filter(segment=>!segment.pedestrian);
     this.streetTiles=[];
     const connect=grade?makeRoadNetwork(graph,this.projection,roadGrade(grid,this.projection),this.realmData?.surfaces??{},this.clearance):null;
-    this.terrain.loadGrid(grid,this.projection);
+    this.terrain.loadGrid(grid,this.projection,this.surfaceTileSize);
     const ground=(x:number,y:number)=>this.terrain.sampleElevationAtLocal(x,y,true);
     const {casingVerts,surfaceVerts,pavement,laneCoords,vehicleEnd}=connect?connect(ground):buildDrapedRoadVertices(
       graph,this.projection,(x,y)=>this.terrain.sampleElevationAtLocal(x,y),this.terrain.getInnerBounds(6),
@@ -598,7 +600,7 @@ export class CityWorldLayer implements CustomLayerInterface {
         polygonOffsetFactor: grade?0:-3,
         polygonOffsetUnits: -3,
       });
-      for(const tile of surfaceTiles(cGeo)) {
+      for(const tile of surfaceTiles(cGeo,this.surfaceTileSize)) {
         this.drapedRoadGeos.push(tile);
         this.drapedRoadsGroup.add(new THREE.Mesh(tile, cMat));
       }
@@ -622,7 +624,7 @@ export class CityWorldLayer implements CustomLayerInterface {
         polygonOffsetUnits: -4,
       });
       if(this.manifest.terrainGridUrl?.endsWith('/urban_grid.json')) this.materials.shadeRoad(sMat);
-      for(const tile of surfaceTiles(sGeo)) {
+      for(const tile of surfaceTiles(sGeo,this.surfaceTileSize)) {
         this.drapedRoadGeos.push(tile);
         const surface=new THREE.Mesh(tile,sMat);
         this.streetTiles.push(surface);
@@ -640,7 +642,7 @@ export class CityWorldLayer implements CustomLayerInterface {
       if(this.disposed)return;
       const geo=groundInlays(data,(x,y)=>this.terrain.sampleElevationAtLocal(x,y,true));
       const mat=this.materials.groundInlayMaterial();
-      for(const tile of surfaceTiles(geo,384)){
+      for(const tile of surfaceTiles(geo,this.touch?this.surfaceTileSize:384)){
         this.drapedRoadGeos.push(tile);
         const mesh=new THREE.Mesh(tile,mat);
         mesh.receiveShadow=true;
@@ -1348,6 +1350,7 @@ export class CityWorldLayer implements CustomLayerInterface {
     this.chunkManager.root.visible=zoom>=14;
     // 1. Stream chunks when zooming into city approach (zoom >= 13.4)
     if(zoom<13.4){if(this.realm)this.realm.root.visible=false;if(this.life)this.life.root.visible=false}
+    let streetFocus: {x:number;y:number}|undefined;
     if (zoom >= 13.4) {
       const center = this.map.getCenter();
       const focus=this.projection.lonLatToLocal(center.lng,center.lat,0);
@@ -1370,8 +1373,12 @@ export class CityWorldLayer implements CustomLayerInterface {
       if(this.life){
         this.life.root.visible=zoom>15.85 && this.terrain.root.visible;
         const animate=(!!this.driver||this.ambient&&!store.prefersReducedMotion)&&!document.hidden;
-        const range=(pitch>=70?460:80)+Math.max(this.map.getCanvas().clientWidth,this.map.getCanvas().clientHeight)*2.65*60350/2**zoom;
-        if(this.life.root.visible && this.life.update(focus.x,focus.y,animate?(this.driver?Math.min(.15,rawDtMs/1000):dtSec):0,range,THREE.MathUtils.smoothstep(zoom,15.85,16.55)) && animate)this.map.triggerRepaint();
+        if(this.life.root.visible){
+          streetFocus=focus;
+          this.life.traffic.advance(animate?(this.driver?Math.min(.15,rawDtMs/1000):dtSec):0);
+          // Keep the simulation ticking even when the next car is still off screen.
+          if(animate)this.map.triggerRepaint();
+        }
       }
       this.keyLight.shadow.intensity=(.87-.26*overcast)*THREE.MathUtils.smoothstep(zoom,16.9,18);
       this.worldContentGroup.position.y=flight?-(flight.z+5.6):-(tour?.z??this.driver?.z??this.terrain.sampleElevationAtLocal(focus.x,focus.y));
@@ -1562,6 +1569,22 @@ export class CityWorldLayer implements CustomLayerInterface {
     }
     this.lastProjMatrix.copy(this.camera.projectionMatrix);
     this.hasProjMatrix = true;
+
+    // Flat tiles have large bounding spheres. Test their actual local boxes
+    // against the final lens, including cockpit and walking cameras.
+    if(this.touch&&this.terrain.root.visible){
+      this.worldContentGroup.updateMatrix();
+      this.localFrustum.setFromProjectionMatrix(
+        this.tmpMainMatrix.multiplyMatrices(this.lastProjMatrix,this.worldContentGroup.matrix));
+      this.terrain.cullTiles(this.localFrustum);
+      if(this.drapedRoadsGroup.visible)cullSurfaceTiles(this.drapedRoadsGroup,this.localFrustum);
+    }
+    if(streetFocus&&this.life){
+      const canvas=this.map.getCanvas();
+      const range=(pitch>=70?460:80)+Math.max(canvas.clientWidth,canvas.clientHeight)*2.65*60350/2**zoom;
+      this.life.syncInstances(streetFocus.x,streetFocus.y,range,THREE.MathUtils.smoothstep(zoom,15.85,16.55),
+        this.touch?this.localFrustum:undefined);
+    }
 
     // 8. Render Three.js into MapLibre's shared WebGL context
     this.renderer.resetState();

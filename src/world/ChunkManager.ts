@@ -119,6 +119,7 @@ export class ChunkManager {
     }
   }
   private overview?: CityOverview;
+  private lastScan?: {lon:number;lat:number};
   private coverageDirty = false;
   private ghost=ghostPaper();
   private revealTime=0;
@@ -463,6 +464,12 @@ export class ChunkManager {
       this.coverageDirty=false;
     }
     if(wide) return;
+    // Ambient animation repaints the same map. A completed request invalidates
+    // this scan so the next four tiles can load even with a stationary camera.
+    if(this.compact&&!this.retryAfter.size){
+      if(this.lastScan?.lon===focusLon&&this.lastScan.lat===focusLat)return;
+      this.lastScan={lon:focusLon,lat:focusLat};
+    }
     const pending:{entry:ChunkIndexEntry;dist:number}[]=[];
     const now=performance.now();
     for (const entry of this.chunkIndex.chunks) {
@@ -617,6 +624,7 @@ export class ChunkManager {
       if(this.compact)this.retryAfter.set(entry.chunkId,performance.now()+5000);
       this.scheduler.stateStore.setChunkState(entry.chunkId, 'UNREQUESTED');
     } finally {
+      this.lastScan=undefined;
       this.inFlight.delete(entry.chunkId);
       this.onLoadingCountChange?.(this.inFlight.size);
     }
