@@ -418,3 +418,9 @@ Old-dataset backup (Phase 10): `C:\Users\b550xe\AppData\Local\Temp\claude\s\3928
 
 <!-- task phase88-mobile -->
 - 2027-01-01 · alcobaca · done · Mobile rendering — Cull traffic and surface tiles on touch. Reuse stationary chunk scans. — 247 tests and build passed. Chrome touch emulation, same view, 35% fewer triangles.
+
+<!-- task phase89-release -->
+- 2027-01-01 · all · done · Mobile release — Published ca5ebc0 to main and Vercel. — HTTP 200. JS, CSS and both manifests match dist.
+
+<!-- task phase90-mobile -->
+- 2027-01-01 · all · done · Mobile performance — Cull faces and trees. Optimize traffic. — 251 tests and build OK. Chrome 3x CPU, phone 29 to 38 FPS, tablet 22 to 29.

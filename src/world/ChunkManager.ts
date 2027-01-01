@@ -1,3 +1,4 @@
+import {cullDrawRuns} from './DrawRuns';
 import {bridgeReturn,fitStreetLot} from './StreetLots';
 import {districtBuildings} from './MarketDistrict';
 import { CityOverview, ghostPaper } from './PaperFootprint';
@@ -267,6 +268,17 @@ export class ChunkManager {
       if (c.isBaked) n++;
     }
     return n;
+  }
+
+  cullBuildings(view:THREE.Frustum){
+    this.overview?.cull(view);
+    if(this.wasWide||!this.houseKit)return;
+    const {motion,assemblyClock,storyFold}=this.houseKit.material.userData;
+    const folding=storyFold.value>0||motion.x<(motion.w<0?4.36:1.04);
+    this.visitDetailedGeometry((g,x,y)=>{
+      const start=g.getAttribute('assembledAt')?.getX(0)??-10;
+      cullDrawRuns(g,folding||assemblyClock.value-start<3.1?undefined:view,x,y);
+    });
   }
 
   visitDetailedGeometry(visit:(geometry:THREE.BufferGeometry,x:number,y:number)=>void){

@@ -69,7 +69,13 @@ export class PaperSky {
       }
     `
   }));
-  constructor(){this.mesh.frustumCulled=false;this.mesh.renderOrder=-10000}
+  constructor(depthTest=false){
+    this.mesh.frustumCulled=false;
+    // At far depth, opaque city pixels can reject the cloud shader early.
+    // Transparent buildings still blend over the sky afterwards.
+    this.mesh.material.depthTest=depthTest;
+    this.mesh.renderOrder=depthTest?10000:-10000;
+  }
   update(pitch:number,bearing:number,fov:number,aspect:number,hour:number,zoom:number){
     this.mesh.visible=pitch>60&&zoom>15;
     const rad=Math.PI/180,k=Math.tan(fov*rad*.5);

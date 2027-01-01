@@ -6,7 +6,7 @@ Read wanderpop-city. Use `node tools/project-context.mjs city` or `node tools/pr
 
 - Windows PowerShell, npm.cmd, Vite 6 + React 19 + TypeScript + Zustand. MapLibre and Three.js share WebGL. Portuguese and English. Preview port 4187.
 - Alcobaça is the reference city. Óbidos is bundled with less coverage. 2,244 source buildings, 2,252 overview volumes, 43 places, 13 local stories, 42 views, 85 traffic circuits, ten city stamps and ten abbey stamps. Backpack open (bottom portrait, right landscape) → A pé, Conduzir, Voar, Vistas, Passaporte or Mais. Compass → axes and zoom.
-- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 247 tests.
+- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 251 tests.
 - Local metres east/north/up, GeoJSON longitude then latitude. Keep per-city coordinates and identifiers isolated. Pipeline rebuilds replace chunks. Check paths and protect hand edits before generating.
 
 ## Find the relevant code
@@ -29,17 +29,17 @@ Read wanderpop-city. Use `node tools/project-context.mjs city` or `node tools/pr
 | Viajante | src/character/{Explorer.ts, Traveler.ts, explorer.svg}, src/materials/MaterialPalette.ts, tests/unit/explorer.test.ts |
 | People, vehicles, routing | StreetLife.ts, WalkSpace.ts, Traffic.ts, src/character/RouteFollower.ts |
 | Parks and sports | Parks.ts, Castle.ts, tools/geo/alcobaca_parks.py, src/components/Sports.tsx, match.ts, matchArt.ts, tests/unit/phase37.test.ts |
-| Touch and rendering | src/app/display.ts, src/components/{FullscreenButton.tsx,padInputs.ts}, src/styles.css, CityWorld.ts, ChunkManager.ts. Touch loads detail at zoom 12, streams four chunks and culls traffic and 224 m surface tiles. |
+| Touch and rendering | src/app/display.ts, src/components/{FullscreenButton.tsx,padInputs.ts}, src/styles.css, CityWorld.ts, ChunkManager.ts, DrawRuns.ts. Touch loads detail at zoom 12, streams four chunks and culls static faces. Preserve fullIndices for balloon clearance. |
 | Regression | tests/unit, search feature name or phase number |
 
 Bare names under src/world. Run npm.cmd test and npm.cmd run build. Close out with the skill.
 
 ## Latest checkpoint
-<!-- task phase88-mobile -->
-2027-01-01 · alcobaca · done · Mobile rendering
+<!-- task phase90-mobile -->
+2027-01-01 · all · done · Mobile performance
 
-Cull traffic and surface tiles on touch. Reuse stationary chunk scans.
+Cull faces and trees. Optimize traffic.
 
-**Checks** 247 tests and build passed. Chrome touch emulation, same view, 35% fewer triangles.
+**Checks** 251 tests and build OK. Chrome 3x CPU, phone 29 to 38 FPS, tablet 22 to 29.
 
-**Next** Verify FPS on physical devices.
+**Next** Local only. Device QA.

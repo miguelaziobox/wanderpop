@@ -3,9 +3,9 @@ import type {XY} from './PublicRealm';
 type Route={pts:XY[];width:number;speed:number;length:number;lengths:number[];seed:number;count:number};
 export type Body={x:number;y:number;dx:number;dy:number;v:number;id:number;car:boolean};
 type Turn={x:number;y:number;dx:number;dy:number;radius:number;remaining:number};
-type Agent=Body&{turn?:Turn;yieldTo?:Body;retreated:number;r:Route;d:number;j:number;goal:number;future:Body[];ready:boolean;wait:number;dir:number;paint:number;chassis:number};
+type Agent=Body&{minX:number;maxX:number;minY:number;maxY:number;turn?:Turn;yieldTo?:Body;retreated:number;r:Route;d:number;j:number;goal:number;future:Body[];ready:boolean;wait:number;dir:number;paint:number;chassis:number};
 
-function locate(actor:Agent,offset=0,a:Body=actor){
+function locate(actor:Agent,offset=0,a:Body=actor,segment=0){
   const {pts,lengths,length}=actor.r;
   const turn=actor.turn;
   if(turn){
@@ -14,12 +14,19 @@ function locate(actor:Agent,offset=0,a:Body=actor){
       a.dx=turn.dx*c-turn.dy*s;a.dy=turn.dy*c+turn.dx*s;
       a.x=turn.x+turn.radius*(a.dy-turn.dy);
       a.y=turn.y+turn.radius*(turn.dx-a.dx);
-      return;
+      return 0;
     }
     offset-=turn.remaining;
   }
   const d=(actor.d+offset*actor.dir+length)%length;
   let lo=1,hi=lengths.length-1;
+  // Forecast samples are usually on the same segment or the next one.
+  // Keep the lower-bound search for seams, turns and short segments.
+  if(segment && lengths[segment-1]<d){
+    if(d<=lengths[segment])lo=hi=segment;
+    else if(d<=lengths[segment+1])lo=hi=segment+1;
+    else lo=segment+1;
+  }
   while(lo<hi){
     const mid=(lo+hi)>>1;
     if(lengths[mid]<d)lo=mid+1;else hi=mid;
@@ -28,6 +35,7 @@ function locate(actor:Agent,offset=0,a:Body=actor){
   a.dx=(pts[lo][0]-u)/len;a.dy=(pts[lo][1]-v)/len;
   a.x=u+a.dx*(d-lengths[lo-1]);a.y=v+a.dy*(d-lengths[lo-1]);
   a.dx*=actor.dir;a.dy*=actor.dir;
+  return lo;
 }
 
 // Short reservations along the actual lane, including the turn after a junction.
@@ -46,9 +54,14 @@ const horizon=19;
 function forecast(a:Agent){
   if(a.ready)return;
   a.ready=true;
+  let segment=0;
+  a.minX=a.maxX=a.x;
+  a.minY=a.maxY=a.y;
   for(let i=1;i<=horizon;i++){
     const p=a.future[i]??={x:0,y:0,dx:0,dy:0,id:a.id,v:0,car:a.car};
-    locate(a,a.yieldTo?-Math.min(3,i*.24):i*a.r.speed*.16,p);
+    segment=locate(a,a.yieldTo?-Math.min(3,i*.24):i*a.r.speed*.16,p,segment);
+    a.minX=Math.min(a.minX,p.x);a.maxX=Math.max(a.maxX,p.x);
+    a.minY=Math.min(a.minY,p.y);a.maxY=Math.max(a.maxY,p.y);
   }
 }
 function brake(a:Agent,dist:number){
@@ -59,11 +72,16 @@ function encounter(a:Agent,b:Agent){
   const x=b.x-a.x,y=b.y-a.y;
   if(x*x+y*y>(a.car||b.car?565:39))return;
   forecast(a);forecast(b);
+  // A car fits inside a 2.5 m radius and a walker inside 0.54 m.
+  // Reject disjoint paths before comparing the 20 x 20 sample pairs.
+  const pad=a.car&&b.car?5:a.car||b.car?3.1:.75;
+  if(a.minX>b.maxX+pad||a.maxX<b.minX-pad||a.minY>b.maxY+pad||a.maxY<b.minY-pad)return;
   // Earliest occupied distance on each route. If already in the conflict
   // zone, finish crossing. Otherwise give precedence to the earlier arrival.
   let ia=99,ib=99;
   for(let i=0;i<=horizon;i++){
     const p=i?a.future[i]:a;
+    if(p.x>b.maxX+pad||p.x<b.minX-pad||p.y>b.maxY+pad||p.y<b.minY-pad)continue;
     if((p.x-b.x)**2+(p.y-b.y)**2>(b.car?28:8)**2)continue;
     for(let j=0;j<=horizon&&j<ib;j++){
       if(overlap(p,j?b.future[j]:b)){
@@ -97,7 +115,7 @@ export class Traffic {
     for(const r of routes){
       if(!r.length)continue;
       for(let j=0;j<r.count;j++){
-        const a:Agent={id:this.agents.length,r,j,d:r.length*((r.seed+j/r.count)%1),v:r.speed,
+        const a:Agent={minX:0,maxX:0,minY:0,maxY:0,id:this.agents.length,r,j,d:r.length*((r.seed+j/r.count)%1),v:r.speed,
           wait:0,retreated:0,dir:1,paint:this.agents.length*5,chassis:(Math.floor(43*r.seed)+j)%3*.5,future:[],ready:false,goal:r.speed,x:0,y:0,dx:1,dy:0,car:!!r.width};
         // Some OSM circuits share long stretches of the same lane.
         for(let i=0;i<32;i++){

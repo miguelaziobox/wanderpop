@@ -123,7 +123,10 @@ export class ObjectHints {
   private dismiss=(e:PointerEvent)=>{
     if(this.expanded&&!this.choices.contains(e.target as Node)&&!this.expanded.el.contains(e.target as Node))this.closeChoices();
   };
-  private trees:Target[]=[];
+  private trees:(Target&{tile:{visible:boolean}})[]=[];
+  private treeTiles:{box:T.Box3;visible:boolean}[]=[];
+  private treeView=new T.Frustum();
+  private houses=new WeakMap<BuildingRecord,Target|null>();
   private p=new T.Vector4();
   private matrix=new T.Matrix4();
   private instance=new T.Matrix4();
@@ -221,7 +224,17 @@ export class ObjectHints {
     container.addEventListener('pointercancel',this.leave);
   }
   setTrees(points:number[][],ground:Ground){
-    this.trees=points.map(([x,y,h],i)=>({key:'tree'+i,kind:'leaves',x,y,z:ground(x,y)+Math.min(18,h)*.88}));
+    const tiles=new Map<string,{box:T.Box3;visible:boolean}>();
+    const point=new T.Vector3();
+    this.trees=points.map(([x,y,h],i)=>{
+      const key=Math.floor(x/100)+','+Math.floor(y/100);
+      let tile=tiles.get(key);
+      if(!tile){tile={box:new T.Box3(),visible:true};tiles.set(key,tile)}
+      const z=ground(x,y)+Math.min(18,h)*.88;
+      tile.box.expandByPoint(point.set(x,y,z));
+      return {key:'tree'+i,kind:'leaves',x,y,z,tile};
+    });
+    this.treeTiles=[...tiles.values()];
   }
   clear(){
     this.leave();
@@ -316,11 +329,23 @@ export class ObjectHints {
       const m=this.instance.elements,car=sources?.[i];
       add({x:m[12],y:m[13],z:m[14]+1.72,kind:'car',key:car?'car'+car.id:'park'+i,car},true);
     }
-    if(zoom>=18.3)for(const t of this.trees)add(t,true);
+    if(zoom>=18.3){
+      // Keep input order for overlapping tap targets, but skip projecting
+      // thousands of points whose entire tile lies outside the screen.
+      this.treeView.setFromProjectionMatrix(this.matrix);
+      for(const tile of this.treeTiles)tile.visible=this.treeView.intersectsBox(tile.box);
+      for(const t of this.trees)if(t.tile.visible)add(t,true);
+    }
     if(zoom>=18.6)for(const building of buildings){
-      if(placeForBuilding(building.id))continue;
-      const {x,y}=local(...building.centroid);
-      add({key:building.id,kind:'house',x,y,z:building.heightM+1});
+      let target=this.houses.get(building);
+      if(target===undefined){
+        const {x,y}=local(...building.centroid);
+        target=placeForBuilding(building.id)?null:{
+          key:building.id,kind:'house',x,y,z:ground(x,y)+(building.heightM+1)
+        };
+        this.houses.set(building,target);
+      }
+      if(target)add(target,true);
     }
     for(const b of occupied){
       let label=show||b.target.kind==='place'||b.target.kind==='discovery'?targetName(b.target,en):caption(b.target.kind,en);

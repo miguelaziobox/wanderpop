@@ -26,6 +26,7 @@ import {StreetLife} from './StreetLife';
 import {StreetClearance} from './StreetClearance';
 import { squareDetails } from './HouseChunkBuilder';
 import { Groves } from './Groves';
+import {cullDrawRuns} from './DrawRuns';
 import { cullSurfaceTiles, surfaceTiles } from './terrainTiles';
 import { hash01 } from './houseFit';
 import * as THREE from 'three';
@@ -106,7 +107,7 @@ export class CityWorldLayer implements CustomLayerInterface {
   private keyLight=new THREE.DirectionalLight();
   private sky=new THREE.HemisphereLight();
   private rim=new THREE.DirectionalLight();
-  private backdrop=new PaperSky();
+  private backdrop=new PaperSky(this.touch);
   readonly surprises=new Surprises();
   private hints?:ObjectHints;
   private showHints=false;
@@ -695,7 +696,7 @@ export class CityWorldLayer implements CustomLayerInterface {
         this.chunkManager.setOverview(overview);
         {
           const trees=streetObstacles(this.space,this.clearance,this.projection,data);
-          this.groves=new Groves(trees,(x,y)=>this.terrain.sampleElevationAtLocal(x,y));
+          this.groves=new Groves(trees,(x,y)=>this.terrain.sampleElevationAtLocal(x,y),this.touch?150:300);
           this.hintTrees=trees;
           this.hints?.setTrees(trees,(x,y)=>this.terrain.sampleElevationAtLocal(x,y));
           this.chunkManager.root.add(this.groves.root);
@@ -1572,10 +1573,17 @@ export class CityWorldLayer implements CustomLayerInterface {
 
     // Flat tiles have large bounding spheres. Test their actual local boxes
     // against the final lens, including cockpit and walking cameras.
-    if(this.touch&&this.terrain.root.visible){
+    if(this.touch&&this.chunkManager.root.visible){
       this.worldContentGroup.updateMatrix();
       this.localFrustum.setFromProjectionMatrix(
         this.tmpMainMatrix.multiplyMatrices(this.lastProjMatrix,this.worldContentGroup.matrix));
+      if(this.groves?.root.visible)this.groves.cull(this.localFrustum);
+      this.chunkManager.cullBuildings(this.localFrustum);
+      if(this.realm?.root.visible){
+        const {x,w}=this.realm.reveal;
+        const view=w<0&&x<3.2?undefined:this.localFrustum;
+        for(const mesh of this.realm.root.children)cullDrawRuns((mesh as THREE.Mesh).geometry,view);
+      }
       this.terrain.cullTiles(this.localFrustum);
       if(this.drapedRoadsGroup.visible)cullSurfaceTiles(this.drapedRoadsGroup,this.localFrustum);
     }

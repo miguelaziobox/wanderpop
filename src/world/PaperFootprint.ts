@@ -289,9 +289,9 @@ export function ghostPaper(){
   });
 }
 
-/** A single indexed mesh. Only rebuild the index when the streaming set changes. */
+/** A single indexed mesh. Preserve transparent face order as coverage changes. */
 export class CityOverview {
-  private ranges = new Map<string,[number,number]>();
+  private ranges = new Map<string,{start:number;end:number;box:THREE.Box3;covered:boolean;visible:boolean}>();
   private index: THREE.BufferAttribute;
   readonly mesh: THREE.Mesh<THREE.BufferGeometry,THREE.MeshLambertMaterial>;
   constructor(data:Record<string,[number,number,Rings][]>, sample:(x:number,y:number)=>number) {
@@ -310,7 +310,9 @@ export class CityOverview {
         const z=rings[0].map(([x,y])=>sample(x,y));
         paperFootprint(rings,Math.min(...z)+min-.2,Math.max(...z)+height,'#f8ead2','#e1c59e',face);
       }
-      this.ranges.set(key,[start,positions.length/3]);
+      const box=new THREE.Box3(),point=new THREE.Vector3();
+      for(let j=start*3;j<positions.length;j+=3)box.expandByPoint(point.fromArray(positions,j));
+      this.ranges.set(key,{start,end:positions.length/3,box,covered:false,visible:true});
     }
     const geo=new THREE.BufferGeometry();
     geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
@@ -322,10 +324,25 @@ export class CityOverview {
     this.mesh.raycast=()=>undefined;
   }
   update(loaded:ReadonlyMap<string,unknown>) {
-    let count=0;
-    for(const [key,[a,b]] of this.ranges) if(!loaded.has(key)) {
-      for(let i=a;i<b;i++) this.index.array[count++]=i;
+    for(const [key,r] of this.ranges)r.covered=loaded.has(key);
+    this.rebuild();
+  }
+  cull(view:THREE.Frustum){
+    let dirty=false;
+    for(const r of this.ranges.values()){
+      if(r.covered)continue;
+      const visible=view.intersectsBox(r.box);
+      if(visible!==r.visible){r.visible=visible;dirty=true}
     }
+    if(dirty)this.rebuild();
+  }
+  private rebuild(){
+    let count=0;
+    for(const r of this.ranges.values())if(!r.covered&&r.visible){
+      for(let i=r.start;i<r.end;i++)this.index.array[count++]=i;
+    }
+    this.index.clearUpdateRanges();
+    if(count)this.index.addUpdateRange(0,count);
     this.index.needsUpdate=true;
     this.mesh.geometry.setDrawRange(0,count);
   }

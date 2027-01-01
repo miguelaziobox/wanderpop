@@ -1,3 +1,4 @@
+import {fullIndices} from './DrawRuns';
 import type {BufferGeometry} from 'three';
 import type {Ground,XY} from './PublicRealm';
 
@@ -40,7 +41,7 @@ export class Airspace{
   include(geometry:BufferGeometry,x:number,y:number){
     if(this.scanned.has(geometry)||!geometry.index)return;
     this.scanned.add(geometry);
-    const p=geometry.getAttribute('position'),ids=geometry.index.array;
+    const p=geometry.getAttribute('position'),ids=fullIndices(geometry)!;
     for(let n=0;n<ids.length;n+=3){
       const a=ids[n],b=ids[n+1],c=ids[n+2];
       const z=Math.max(p.getZ(a),p.getZ(b),p.getZ(c));

@@ -37,7 +37,7 @@ function template(){
   return geo;
 }
 
-/** One shared crossed-card template, culled in 300 metre groups. */
+/** One shared crossed-card template, culled in spatial groups. */
 export class Groves {
   private branch?:{mesh:THREE.InstancedMesh;index:number;base:THREE.Matrix4};
   private tilt=new THREE.Matrix4();
@@ -65,10 +65,10 @@ export class Groves {
   root=new THREE.Group();
   private geo=template();
   private paper=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
-  constructor(points:number[][],sample:(x:number,y:number)=>number){
+  constructor(points:number[][],sample:(x:number,y:number)=>number,size=300){
     const groups=new Map<string,number[][]>();
     for(const pt of points){
-      const k=Math.floor(pt[0]/300)+','+Math.floor(pt[1]/300);
+      const k=Math.floor(pt[0]/size)+','+Math.floor(pt[1]/size);
       if(!groups.has(k))groups.set(k,[]);
       groups.get(k)!.push(pt);
     }
@@ -87,6 +87,13 @@ export class Groves {
       });
       mesh.castShadow=mesh.receiveShadow=true;
       this.root.add(mesh);
+    }
+  }
+  cull(view:THREE.Frustum){
+    for(const obj of this.root.children){
+      const mesh=obj as THREE.InstancedMesh;
+      if(!mesh.boundingBox)mesh.computeBoundingBox();
+      mesh.visible=mesh===this.branch?.mesh||view.intersectsBox(mesh.boundingBox!);
     }
   }
   dispose(){

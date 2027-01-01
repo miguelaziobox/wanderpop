@@ -261,6 +261,9 @@ export class StreetLife {
   }
   // Local metres. Include the roof, rotating chassis and animated limbs.
   private bounds=new THREE.Sphere();
+  // The road mesh is fixed for the lifetime of this simulation. Reuse exact
+  // heights while traffic is stopped, including reduced-motion camera pans.
+  private heights=new WeakMap<object,{x:number;y:number;z:number}>();
   syncInstances(x:number,y:number,range:number,visibility:number,view?:THREE.Frustum){
     const outside=(x:number,y:number,z:number,car:boolean)=>{
       this.bounds.center.set(x,y,z+.9);
@@ -302,7 +305,13 @@ export class StreetLife {
         const {x:X,y:Y,dx,dy,v,d,r,j}=agent;
         if(Math.abs(X-x)>range||Math.abs(Y-y)>range)continue;
         const step=Math.sin(d*4.82)*Math.min(1,v),s=visibility;
-        const z=r.width?this.road(X,Y)+.006:this.ground(X,Y)+.174-.067*step*step;
+        let sample=this.heights.get(agent);
+        if(!sample||sample.x!==X||sample.y!==Y){
+          const z=r.width?this.road(X,Y)+.006:this.ground(X,Y)+.174;
+          if(sample){sample.x=X;sample.y=Y;sample.z=z}
+          else{sample={x:X,y:Y,z};this.heights.set(agent,sample)}
+        }
+        const z=r.width?sample.z:sample.z-.067*step*step;
         if(view&&outside(X,Y,z,!!r.width))continue;
         const mesh=r.width?this.cars:this.walkers;
         if(r.width)this.carSources[mesh.count]=agent;

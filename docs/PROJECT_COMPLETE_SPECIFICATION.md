@@ -1273,3 +1273,25 @@ Cull traffic and surface tiles on touch. Reuse stationary chunk scans.
 **Next** Verify FPS on physical devices.
 
 **Files** CityWorld, StreetLife, TerrainMesh, terrainTiles, ChunkManager, phase22 and chunkState tests, START_HERE
+
+<!-- task phase89-release -->
+### 2027-01-01 · all · done · Mobile release
+
+Published ca5ebc0 to main and Vercel.
+
+**Checks** HTTP 200. JS, CSS and both manifests match dist.
+
+**Next** Physical device QA.
+
+**Files** Phase 88 code, tests and project records
+
+<!-- task phase90-mobile -->
+### 2027-01-01 · all · done · Mobile performance
+
+Cull faces and trees. Optimize traffic.
+
+**Checks** 251 tests and build OK. Chrome 3x CPU, phone 29 to 38 FPS, tablet 22 to 29.
+
+**Next** Local only. Device QA.
+
+**Files** src/world/{DrawRuns,BalloonFlight,ChunkManager,CityWorld,Groves,ObjectHints,PaperFootprint,PaperSky,StreetLife,Traffic}.ts, tests/unit/mobileRendering.test.ts, docs/START_HERE.md
