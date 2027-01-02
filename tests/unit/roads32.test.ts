@@ -10,7 +10,9 @@ import {PublicRealm,reserveGardenWalks} from '@/world/PublicRealm';
 import {StreetLife} from '@/world/StreetLife';
 import {fitStreetLot,streetLot,fitOverview} from '@/world/StreetLots';
 import {blocks,districtBuildings} from '@/world/MarketDistrict';
+import {panoramaParking,panoramaPoint,panoramaCars,panoramaDeck,oldPanoramaLot} from '@/world/Panorama';
 import {pedroCars} from '@/world/PedroQuarter';
+import {venues} from '@/world/Venues';
 import {HouseLibrary} from '@/world/houseLibrary';
 import {buildHouseChunk} from '@/world/HouseChunkBuilder';
 import {mkdirSync,readdirSync} from 'node:fs';
@@ -76,11 +78,34 @@ it('joins both EN 8 roundabout slips to the IC9 approach without routing walkers
   }
 });
 
+it('moves the Panorama cars out of the garden and keeps the rear lane open',()=>{
+  const hall=read('chunks/c_-1_10').buildings.find((b:BuildingRecord)=>b.id==='osm_way_280914529');
+  const ring=fitStreetLot(hall,proj).footprint[0];
+  const front=venues[hall.id].front;
+  const a=proj.lonLatToLocal(...ring[front]),b=proj.lonLatToLocal(...ring[front+1]);
+  // The main entrance faces the west garden, opposite the car park.
+  expect(a.y-b.y).toBeGreaterThan(40);
+  expect(Math.max(a.x,b.x)).toBeLessThan(-88);
+  const before=read('ground34').cars as [number,number,number][];
+  const after=panoramaParking(before);
+  expect(before.filter(([x,y])=>oldPanoramaLot(x,y))).toHaveLength(34);
+  expect(after.some(([x,y])=>oldPanoramaLot(x,y))).toBe(false);
+  expect(panoramaCars.length).toBeGreaterThan(24);
+  for(const [x,y] of panoramaCars){
+    expect(panoramaDeck(x,y)).toBe(true);
+    expect(x).toBeGreaterThan(-5); // Continente side, east of the building
+  }
+  for(let v=-16;v<=69;v++)expect(panoramaDeck(...panoramaPoint(67,v))).toBe(true);
+  for(const v of [8,62])for(let u=43;u<=56;u++)expect(panoramaDeck(...panoramaPoint(u,v))).toBe(true);
+  expect(panoramaDeck(...panoramaPoint(0,86))).toBe(false);
+  expect(panoramaDeck(...panoramaPoint(0,-12))).toBe(false);
+});
+
 it('checks the full Alcobaca driving network',()=>{
   const graph:WalkGraph=read('pedestrian_graph'),extra=read('extra_roads'),realm=read('realm');
   realm.groundDetails=read('ground34');
   realm.groundDetails.pedro=true;
-  realm.groundDetails.cars.push(...pedroCars);
+  realm.groundDetails.cars=[...panoramaParking(realm.groundDetails.cars),...pedroCars];
   graph.nodes.push(...extra.nodes);graph.edges.push(...extra.edges);
   const grid:TerrainGrid=read('urban_grid');
   gradeArcade(grid);gradeWestFront(grid);gradeCourts(grid);
@@ -198,6 +223,10 @@ it('checks the full Alcobaca driving network',()=>{
   streetObstacles(space,clearance,proj,read("groves"));
   const props=new PublicRealm(realm,ground,clearance,undefined,space,surface);
   const life=new StreetLife(realm,ground,space,deck);
+  expect(panoramaCars.filter(([x,y])=>!space.clear(x,y,.4)).length).toBeGreaterThan(28);
+  expect(space.freeLine(panoramaPoint(67,-16),panoramaPoint(67,69),1.25)).toBe(true);
+  expect(space.freeLine(panoramaPoint(44,8),panoramaPoint(56,8),1.25)).toBe(true);
+  expect(space.freeLine(panoramaPoint(-118,34.5),panoramaPoint(-46,34.5),.6)).toBe(true);
   // Reuse the full terrain, road surfaces, trees, street furniture and traffic.
   const guard=new CameraGuard(overview,ground);
   for(const [name,,lon,lat,,,bearing] of cityViews.slice(2)){

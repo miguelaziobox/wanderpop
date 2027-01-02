@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {oldPanoramaLot} from './Panorama';
 import type {Ground} from './PublicRealm';
 
 // Output of tools/geo/alcobaca_ground.py. Each face belongs to one terrain
@@ -10,6 +11,7 @@ export function groundInlays(data:Uint16Array,ground:Ground){
   let at=0;
   for(let i=0;i<data.length;i+=7){
     const type=data[i];
+    if((type===5||type===7||type===8||type===10)&&oldPanoramaLot(data[i+1]/16-1680,data[i+2]/16-1760))continue;
     for(let j=1;j<=5;j+=2){
       const u=data[i+j],v=data[i+j+1],key=(type*65536+u)*65536+v;
       let id=ids.get(key);
@@ -27,7 +29,7 @@ export function groundInlays(data:Uint16Array,ground:Ground){
   const geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.Float32BufferAttribute(xyz,3));
   geo.setAttribute('finish',new THREE.Uint8BufferAttribute(kind,1));
-  geo.setIndex(new THREE.BufferAttribute(index,1));
+  geo.setIndex(new THREE.BufferAttribute(index.subarray(0,at),1));
   geo.computeVertexNormals();
   return geo;
 }

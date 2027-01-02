@@ -1,6 +1,6 @@
 # WanderPop — Alcobaça: Complete Technical & Creative Build Specification
 
-**Updated 2027-01-01**
+**Updated 2027-01-02**
 Read [START_HERE.md](START_HERE.md) first. Sections 10.12–10.38 describe the app and its release configuration.
 **Repository root** `E:\_apps\WanderPop`  
 **Status** Production build and 180 automated checks across 32 files passed. Live browser checks for Phases 38–40 are pending. The project includes measured and estimated geometry.
@@ -1394,3 +1394,25 @@ View 50, pinned bag, centred entry, map tools, touch compass, crossing and turni
 **Next** Physical device QA. Live e5090e1.
 
 **Files** Cemetery, PublicRealm, AlcobacaRows, RowDetails, Driver, Traffic, CameraCoordinator, App, TravelBag, Views, MapControls, FullscreenButton, CameraAxes, CSS, tests, street review
+
+<!-- task phase100-release -->
+### 2027-01-01 · alcobaca · done · Cemetery release
+
+Published 2e9d1e8 to main and Vercel. View 50, touch and driving.
+
+**Checks** 14 assets matched. Touch, view 50 and throttle OK at 390 and 960 px.
+
+**Next** Physical device QA.
+
+**Files** Production release of phase 99
+
+<!-- task phase101-panorama -->
+### 2027-01-02 · alcobaca · done · Panorama
+
+West garden and entrance, east parking by Continente. Views 51–52.
+
+**Checks** 263 tests and build OK. Checked 390 and 960 px.
+
+**Next** Local only. Live 2e9d1e8.
+
+**Files** Panorama.ts, CityWorld, PublicRealm, GroundInlays, LevelGround, Places, Venues, Views, roads32 tests, street review

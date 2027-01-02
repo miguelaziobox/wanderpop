@@ -1,5 +1,6 @@
 import {CameraGuard} from './CameraGuard';
 import {touchDisplay} from '@/app/display';
+import {panoramaDeck,panoramaParking} from './Panorama';
 import {pedroCars} from './PedroQuarter';
 import {placeForBuilding,placeByKey,openSpace} from './Places';
 import {groundInlays} from './GroundInlays';
@@ -563,7 +564,9 @@ export class CityWorldLayer implements CustomLayerInterface {
   /** Absolute road height in local metres. Paths and off-road points return undefined. */
   sampleDrivingSurface(x:number,y:number){
     const z=this.paving?.(x,y,true);
-    return Number.isFinite(z)?z:undefined;
+    if(Number.isFinite(z))return z;
+    if(this.realmData?.groundDetails&&panoramaDeck(x,y))return this.terrain.sampleElevationAtLocal(x,y,true)+.068;
+    return undefined;
   }
 
   private buildDrapedRoads(grid:TerrainGrid,grade:boolean): void {
@@ -677,7 +680,7 @@ export class CityWorldLayer implements CustomLayerInterface {
       }
 
       if(urban) this.materials.addGroundShade();
-      if(realm&&details)realm.groundDetails={...details,pedro:true,cars:[...details.cars,...pedroCars]};
+      if(realm&&details)realm.groundDetails={...details,pedro:true,cars:[...panoramaParking(details.cars),...pedroCars]};
       this.realmData=realm;
       this.terrainLod.setHasMeasuredDgtTerrain(true);
       this.buildDrapedRoads(grid,urban&&this.manifest.cityId==='alcobaca');

@@ -1,8 +1,9 @@
 import type {TerrainGrid} from '@/schemas/citySchema';
 import type {XY} from './PublicRealm';
+import {panoramaLocal} from './Panorama';
 
 // Combined outlines of Praça 25 de Abril and its parking (1124300989,
-// 459593529), then the Panorama forecourt and western lot (276546403).
+// 459593529), then the Panorama forecourt and western garden (276546403).
 // Datum in local metres, estimated from nearby survey cells.
 const sites:{rim:XY[];level:number}[]=[
   {rim:[[-224,-49],[-194,-87],[-162,-111],[-135,-133],[-128,-133],[-114,57],[-135,56]],level:-.51},
@@ -34,6 +35,18 @@ export function levelGround(grid:TerrainGrid){
         grid.elevationsM[i]+=(level-grid.elevationsM[i])*mix;
         pads.push({i,level,mix});
       }
+    }
+    // The survey climbs towards Continente. Spread that rise across the
+    // whole east lot instead of leaving a steep lip under the outer bays.
+    for(let y=126;y<=143;y++)for(let x=-5;x<=7;x++){
+      const [u,v]=panoramaLocal(x*8,y*8);
+      const distance=Math.max(51-u,u-81,-4-v,v-71,0);
+      if(distance>=13)continue;
+      const t=1-distance/13,mix=t*t*(3-2*t);
+      const level=-5.72+Math.max(0,u-45)*.13;
+      const i=(y+220)*grid.cols+x+210;
+      grid.elevationsM[i]+=(level-grid.elevationsM[i])*mix;
+      pads.push({i,level,mix});
     }
   }
   // Also constrain the spline controls and restore the flat core after

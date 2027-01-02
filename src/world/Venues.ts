@@ -11,7 +11,7 @@ export const venues:Record<string,Venue|Culture>={
   osm_way_509684682:{kind:'hospital',height:9.28,wall:'#f4d18c',roof:'#c46244',front:3},
   osm_way_278570740:{kind:'health',height:7.3,wall:'#fff4db',roof:'#c9bdab',front:2},
   osm_way_276655840:{kind:'cinema',height:10.4,wall:'#f4dfbb',roof:'#bda789',front:0},
-  osm_way_280914529:{kind:'panorama',height:11.2,wall:'#aa573d',roof:'#afaaa3',front:7}
+  osm_way_280914529:{kind:'panorama',height:11.2,wall:'#aa573d',roof:'#afaaa3',front:4}
 };
 const glass='#48606a',dark='#343d3a',blue='#464f74';
 function panel(m:Cards,x:number,z:number,w:number,h:number){
@@ -95,7 +95,7 @@ export function venueModel(site:Venue|Culture,rings:Rings,base:number,top:number
       }
     }else{
       // Rust-coloured folded screen, with a glazed lobby below the name.
-      const lobby=i===front||i===0;
+      const lobby=i===front;
       if(w>12)for(let k=1;k<w-1;k+=1.35){
         m.box(k-w/2,-.08,lobby?4.7:.6,.11,.14,h-(lobby?5:1),'#ce7752');
       }
@@ -106,6 +106,9 @@ export function venueModel(site:Venue|Culture,rings:Rings,base:number,top:number
       }
       if(i===front){
         sign(m,{name:'PANORAMA',band:'#92432e'},5.57,w,.54);
+      }
+      // Skylights follow the long axis of the hall, independent of the entrance.
+      if(i===7){
         const lid=m.part(capTravel);
         for(let j=1;j<=6;j++){
           lid.box(0,j*9,h,47,1.84,.31,dark);

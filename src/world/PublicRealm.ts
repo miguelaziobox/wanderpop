@@ -1,4 +1,5 @@
 import {parkDetails} from './Parks';
+import {panoramaGround} from './Panorama';
 import {cemetery} from './Cemetery';
 import {casteloWall,hillsideStreets,vieiraParapet} from './AlcobacaStreets';
 import {rinoGate} from './Palacete';
@@ -246,7 +247,10 @@ export class PublicRealm {
     schoolGrounds(m,g,clearance);
     if(data.groundDetails?.pedro)pedroGround(m,g);
     // The cemetery registers whole rows and walls, avoiding per-face colliders.
-    if(data.groundDetails)cemetery(cards(false,false),g,space);
+    if(data.groundDetails){
+      cemetery(cards(false,false),g,space);
+      panoramaGround(m,g);
+    }
     casteloWall(m,g);
     hillsideStreets(m,g,this.paving,cards(true));
     for(const [id,x,y] of data.art){

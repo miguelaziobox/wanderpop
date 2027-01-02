@@ -5,8 +5,8 @@ Read wanderpop-city. Use `node tools/project-context.mjs city` or `node tools/pr
 ## Active baseline
 
 - Windows PowerShell, npm.cmd, Vite 6 + React 19 + TypeScript + Zustand. MapLibre and Three.js share WebGL. Portuguese and English. Preview port 4187.
-- Alcobaça reference, Óbidos bundled. 2,244 source buildings, 2,259 overview volumes, 43 places, 13 local stories, 50 views, 85 traffic circuits, ten city stamps and ten abbey stamps. Backpack pinned until toggled. Drag compass or tap for axes and zoom. Weather and language by hints.
-- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 262 tests.
+- Alcobaça reference, Óbidos bundled. 2,244 source buildings, 2,259 overview volumes, 43 places, 13 local stories, 52 views, 85 traffic circuits, ten city stamps and ten abbey stamps. Backpack pinned until toggled. Drag compass or tap for axes and zoom. Weather and language by hints.
+- Vercel production tracks GitHub main at wanderpop-lemon.vercel.app. Node 24 builds to dist. 263 tests.
 - Local metres east/north/up, GeoJSON longitude then latitude. Isolate city IDs and coordinates. Protect hand edits before rebuilding chunks.
 
 ## Find the relevant code
@@ -28,18 +28,18 @@ Read wanderpop-city. Use `node tools/project-context.mjs city` or `node tools/pr
 | 3D balloon | BalloonFlight.ts, Balloon.ts, CityWorld.ts, src/components/{Flight.tsx,flight.css}, tests/unit/balloon.test.ts |
 | Viajante | src/character/{Explorer.ts, Traveler.ts, explorer.svg}, src/materials/MaterialPalette.ts, tests/unit/explorer.test.ts |
 | People, vehicles, routing | StreetLife.ts, WalkSpace.ts, Traffic.ts, src/character/RouteFollower.ts |
-| Parks and sports | Cemetery.ts, Parks.ts, Castle.ts, tools/geo/alcobaca_parks.py, src/components/Sports.tsx, match.ts, matchArt.ts, tests/unit/phase37.test.ts |
+| Parks and sports | Panorama.ts, Cemetery.ts, Parks.ts, Castle.ts, tools/geo/alcobaca_parks.py, src/components/Sports.tsx, match.ts, matchArt.ts, tests/unit/phase37.test.ts |
 | Touch and rendering | src/app/display.ts, src/components/{FullscreenButton.tsx,padInputs.ts}, src/styles.css, CityWorld.ts, ChunkManager.ts, DrawRuns.ts. Touch loads detail at zoom 12, streams four chunks and culls static faces. Preserve fullIndices for balloon clearance. |
 | Regression | tests/unit, search feature name or phase number |
 
 Bare names under src/world. npm.cmd test, npm.cmd run build, skill closeout.
 
 ## Latest checkpoint
-<!-- task phase99-cemetery -->
-2027-01-01 · alcobaca · done · Cemetery and controls
+<!-- task phase101-panorama -->
+2027-01-02 · alcobaca · done · Panorama
 
-View 50, pinned bag, centred entry, map tools, touch compass, crossing and turning fixes.
+West garden and entrance, east parking by Continente. Views 51–52.
 
-**Checks** 262 tests, build and touch emulation OK.
+**Checks** 263 tests and build OK. Checked 390 and 960 px.
 
-**Next** Physical device QA. Live e5090e1.
+**Next** Local only. Live 2e9d1e8.

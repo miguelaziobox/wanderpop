@@ -53,6 +53,8 @@ export const views = [
   ['Rua Maria e Oliveira','Rua Maria e Oliveira',-8.9831945,39.5497977,19.9,51,-19],
   ['Avenida dos Combatentes','Avenida dos Combatentes',-8.9757157,39.5495283,19.03,49,-23],
   ['Cemitério de Alcobaça','Alcobaça Cemetery',-8.96974,39.55322,18.58,54,23],
+  ['Panorama · Jardim e entrada','Panorama · Entrance garden',-8.979700,39.558100,17.78,49,69],
+  ['Panorama · Estacionamento','Panorama · Car park',-8.978591,39.558272,18.28,37,-102],
 ] as const;
 export type View = (typeof views)[number];
 

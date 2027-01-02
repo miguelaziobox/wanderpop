@@ -929,3 +929,23 @@ View 50, pinned bag, centred entry, map tools, touch compass, crossing and turni
 - Commands — npm.cmd test, npm.cmd run build, node output/touch99.cjs, git diff --check
 - Outcome — 262 tests, build and touch emulation OK.
 - Next — Physical device QA. Live e5090e1.
+
+<!-- task phase100-release -->
+### 2027-01-01 · alcobaca · done · Cemetery release
+
+Published 2e9d1e8 to main and Vercel. View 50, touch and driving.
+
+- Files — Production release of phase 99
+- Commands — git push origin main, npm.cmd run build, node output/live100.mjs, node output/touch100.cjs
+- Outcome — 14 assets matched. Touch, view 50 and throttle OK at 390 and 960 px.
+- Next — Physical device QA.
+
+<!-- task phase101-panorama -->
+### 2027-01-02 · alcobaca · done · Panorama
+
+West garden and entrance, east parking by Continente. Views 51–52.
+
+- Files — Panorama.ts, CityWorld, PublicRealm, GroundInlays, LevelGround, Places, Venues, Views, roads32 tests, street review
+- Commands — npm.cmd test, npm.cmd run build, node output/views101.cjs final101
+- Outcome — 263 tests and build OK. Checked 390 and 960 px.
+- Next — Local only. Live 2e9d1e8.

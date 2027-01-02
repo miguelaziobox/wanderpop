@@ -1,7 +1,7 @@
 # WanderPop project archive
 
 Read [START_HERE.md](START_HERE.md) first. For a short extract run `node tools/project-context.mjs find "phase 40"` from the project root. This archive preserves past decisions and checks. Use the latest checkpoint and the referenced code to confirm current behaviour.
-> **Maintenance rule:** after every task/update/creation, update this file (sections 3–9 as needed + append a line to §8 History) and the full specification. Last updated: 2027-01-01.
+> **Maintenance rule:** after every task/update/creation, update this file (sections 3–9 as needed + append a line to §8 History) and the full specification. Last updated: 2027-01-02.
 
 ## 1. What it is
 Browser app "WanderPop — Alcobaça": MapLibre GL map + Three.js (CustomLayer, shared WebGL context) 3D miniature of Alcobaça, Portugal, built from real data. Stack: Vite 6, React 19, TypeScript strict, zustand 5 (`useShallow` from `zustand/react/shallow`), MapLibre 5, Three 0.174, zod, vitest. Languages pt-PT / en (`src/locales`). The Git remote is [miguelaziobox/wanderpop](https://github.com/miguelaziobox/wanderpop).
@@ -451,3 +451,9 @@ Old-dataset backup (Phase 10): `C:\Users\b550xe\AppData\Local\Temp\claude\s\3928
 
 <!-- task phase99-cemetery -->
 - 2027-01-01 · alcobaca · done · Cemetery and controls — View 50, pinned bag, centred entry, map tools, touch compass, crossing and turning fixes. — 262 tests, build and touch emulation OK.
+
+<!-- task phase100-release -->
+- 2027-01-01 · alcobaca · done · Cemetery release — Published 2e9d1e8 to main and Vercel. View 50, touch and driving. — 14 assets matched. Touch, view 50 and throttle OK at 390 and 960 px.
+
+<!-- task phase101-panorama -->
+- 2027-01-02 · alcobaca · done · Panorama — West garden and entrance, east parking by Continente. Views 51–52. — 263 tests and build OK. Checked 390 and 960 px.
